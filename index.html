@@ -38,6 +38,10 @@
         background: #f4f1ea;
       }
 
+      body:not(.mode-company) {
+        overflow: auto;
+      }
+
       body.mode-company::before,
       body.mode-company::after {
         display: none;
@@ -338,6 +342,91 @@
       .track-stats b, .track-stats strong { display: block; }
       .track-stats b { font-family: "Courier New", monospace; font-size: 8px; }
       .track-stats strong { font-family: "Courier New", monospace; font-size: 12px; }
+
+      .audio-lab {
+        display: none;
+        padding: 48px max(5vw,24px) 90px;
+        color: #e8e1d8;
+        background: #0c0b0c;
+        border-top: 1px solid rgba(217,44,44,.32);
+      }
+
+      body:not(.mode-company) .audio-lab { display: block; }
+
+      .audio-lab-inner {
+        width: min(940px,100%);
+        margin: 0 auto;
+      }
+
+      .audio-lab h2 {
+        margin: 0 0 10px;
+        font-size: clamp(24px,3vw,38px);
+        letter-spacing: .04em;
+      }
+
+      .audio-lab-intro {
+        margin: 0 0 24px;
+        color: #a9a09a;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .audio-lab-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .audio-lab input[type="file"] {
+        max-width: 100%;
+        color: #d2c8c0;
+        font: 13px "Courier New", monospace;
+      }
+
+      .audio-lab audio {
+        width: min(460px,100%);
+        height: 38px;
+      }
+
+      .audio-lab button {
+        min-height: 40px;
+        padding: 0 18px;
+        border: 1px solid #aa3035;
+        color: #f6e8e4;
+        background: #54191d;
+        font: 700 12px "Courier New", monospace;
+        letter-spacing: .08em;
+        cursor: pointer;
+      }
+
+      .audio-lab button:disabled {
+        cursor: wait;
+        opacity: .6;
+      }
+
+      .audio-waveform {
+        display: block;
+        width: 100%;
+        height: 110px;
+        margin-top: 22px;
+        border: 1px solid rgba(217,44,44,.22);
+        background: #100e0f;
+      }
+
+      .audio-result {
+        min-height: 24px;
+        margin: 16px 0 0;
+        color: #d6a5a0;
+        font: 13px/1.7 "Courier New", monospace;
+      }
+
+      .audio-privacy {
+        margin: 8px 0 0;
+        color: #837b77;
+        font-size: 11px;
+        line-height: 1.7;
+      }
 
       .stage {
         position: relative;
