@@ -24,8 +24,10 @@
         overflow: hidden;
         color: var(--ink);
         background:
-          radial-gradient(circle at 72% 42%, rgba(125, 55, 55, 0.16), transparent 18rem),
-          linear-gradient(115deg, #08090a 0 52%, #111 52% 53%, #090909 53%);
+          radial-gradient(circle at 72% 42%, rgba(125, 55, 55, 0.34), transparent 14rem),
+          radial-gradient(circle at 30% 70%, rgba(48, 8, 12, 0.38), transparent 22rem),
+          repeating-linear-gradient(90deg, rgba(255,255,255,.018) 0 1px, transparent 1px 8px),
+          linear-gradient(115deg, #050606 0 52%, #151212 52% 53%, #070707 53%);
         font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
         transition: background 4s ease, color 4s ease;
       }
@@ -47,8 +49,11 @@
         inset: 0;
         z-index: 20;
         pointer-events: none;
-        background: repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px);
+        background:
+          repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 1px, transparent 1px 4px),
+          linear-gradient(90deg, transparent 0 49.7%, rgba(190,32,40,.08) 49.8% 50.2%, transparent 50.3%);
         mix-blend-mode: screen;
+        animation: scan-jitter 5s steps(1) infinite;
       }
 
       body::after {
@@ -57,10 +62,12 @@
         inset: -20%;
         z-index: 21;
         pointer-events: none;
-        opacity: .12;
-        background: radial-gradient(circle, rgba(255,255,255,.12) 0 1px, transparent 1.5px);
-        background-size: 4px 4px;
-        animation: noise .18s steps(2) infinite;
+        opacity: .18;
+        background:
+          radial-gradient(ellipse at 68% 30%, transparent 0 24%, rgba(0,0,0,.82) 67%),
+          radial-gradient(circle, rgba(255,255,255,.16) 0 1px, transparent 1.5px);
+        background-size: 100% 100%, 4px 4px;
+        animation: noise .12s steps(2) infinite;
       }
 
       .screen {
@@ -181,7 +188,7 @@
         align-items: center;
         gap: 12px;
         margin: 0 0 22px;
-        color: var(--red);
+        color: #c94449;
         font-family: "Courier New", monospace;
         font-size: clamp(11px,.85vw,14px);
         font-weight: 700;
@@ -230,6 +237,7 @@
         color: rgba(217,44,44,.56);
         clip-path: inset(58% 0 20%);
         transform: translateX(-7px);
+        filter: blur(.2px);
         transition: opacity 4s ease;
       }
 
@@ -237,6 +245,7 @@
         margin-left: .92em;
         color: transparent;
         -webkit-text-stroke: clamp(1px,.12vw,2px) var(--ink);
+        text-shadow: 5px 0 0 rgba(217,44,44,.35), -3px 2px 0 rgba(94,0,8,.6);
         font-family: Impact, Haettenschweiler, "Arial Black", sans-serif;
         font-size: .76em;
         line-height: .95;
@@ -343,8 +352,11 @@
         width: clamp(260px,31vw,520px);
         aspect-ratio: 1;
         border-radius: 50%;
-        background: repeating-linear-gradient(0deg,rgba(9,9,9,.18) 0 3px,transparent 3px 10px),
-                    radial-gradient(circle,#ede7d5 0 48%,#d4b4a1 49% 58%,#8d3b34 59% 62%,#171719 63%);
+        border: 1px solid rgba(220,96,96,.18);
+        background:
+          repeating-linear-gradient(0deg,rgba(9,9,9,.36) 0 3px,transparent 3px 10px),
+          radial-gradient(circle,#dad2c1 0 42%,#9f6d62 43% 58%,#501719 59% 64%,#141416 65%);
+        box-shadow: 0 0 70px rgba(173,36,43,.18), inset 0 0 55px rgba(0,0,0,.82);
         transition: all 4s ease;
       }
 
@@ -353,20 +365,25 @@
         z-index: 2;
         width: clamp(180px,20vw,330px);
         height: clamp(330px,57vh,620px);
-        filter: drop-shadow(18px 12px 18px rgba(0,0,0,.6));
+        filter: grayscale(.55) contrast(1.12) drop-shadow(18px 12px 18px rgba(0,0,0,.72));
         animation: sway 5s ease-in-out infinite;
         transition: filter 4s ease;
       }
 
       body.phase-two {
         background:
-          radial-gradient(ellipse at 75% 42%,rgba(133,74,77,.24),transparent 22rem),
-          linear-gradient(115deg,#232326 0 52%,#373033 52% 53%,#1c1c20 53%);
+          radial-gradient(ellipse at 75% 42%,rgba(133,74,77,.38),transparent 18rem),
+          radial-gradient(circle at 20% 20%,rgba(117,10,18,.25),transparent 14rem),
+          linear-gradient(115deg,#171617 0 52%,#2a2022 52% 53%,#111 53%);
       }
 
       body.phase-two .eyebrow { color:#d99a70; }
       body.phase-two .character { filter:grayscale(.62) saturate(.6) drop-shadow(0 20px 20px rgba(0,0,0,.38)); }
       body.phase-two .sun { filter:saturate(.7); opacity:.78; }
+      body.phase-two .rhythmos::after {
+        text-shadow: 9px 0 rgba(217,44,44,.18);
+        transform: translateX(-14px) skewX(-3deg);
+      }
       body.phase-two .track-card {
         color:#d3c7c0;
         border-color:rgba(204,167,155,.22);
@@ -375,13 +392,18 @@
 
       body.phase-three {
         background:
-          radial-gradient(circle at 72% 42%,rgba(125,55,55,.16),transparent 18rem),
-          linear-gradient(115deg,#08090a 0 52%,#111 52% 53%,#090909 53%);
+          radial-gradient(circle at 72% 42%,rgba(125,55,55,.42),transparent 14rem),
+          radial-gradient(circle at 34% 72%,rgba(120,12,18,.24),transparent 18rem),
+          linear-gradient(115deg,#030303 0 52%,#0d0909 52% 53%,#050505 53%);
       }
 
       body.phase-three .eyebrow { color:var(--red); }
       body.phase-three .character { filter:grayscale(1) brightness(.48) contrast(1.2) drop-shadow(0 18px 22px rgba(0,0,0,.62)); }
-      body.phase-three .rhythmos::after { opacity:1; }
+      body.phase-three .rhythmos::after {
+        opacity:1;
+        text-shadow: 14px 1px rgba(217,44,44,.28), -8px -2px rgba(96,8,12,.42);
+        clip-path: polygon(0 18%,100% 18%,100% 32%,0 32%,0 54%,100% 54%,100% 68%,0 68%);
+      }
       body.phase-three .track-card {
         color:#ded1c8;
         border-color:rgba(198,52,52,.42);
@@ -528,6 +550,12 @@
       }
       @keyframes noise {
         50% { transform:translate(2%,-1%); }
+      }
+      @keyframes scan-jitter {
+        0%,92%,100% { transform:translateY(0); opacity:1; }
+        93% { transform:translateY(5px); opacity:.72; }
+        95% { transform:translateX(-3px); opacity:.88; }
+        97% { transform:translateY(-2px); opacity:.65; }
       }
 
       @media (max-width:760px) {
