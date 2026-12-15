@@ -1,41 +1,1052 @@
 <!doctype html>
-<html>
+<html lang="ja">
   <head>
-    <meta cherset="UTF-8">
-    <title>Rhythmos | HES</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Touch the Rhythmos</title>
+    <style>
+      :root {
+        --ink: #f2f0e8;
+        --paper: #d8d3c5;
+        --red: #d92c2c;
+        --cyan: #67e6d4;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+      }
+
+      body {
+        overflow: hidden;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 72% 42%, rgba(125, 55, 55, 0.16), transparent 18rem),
+          linear-gradient(115deg, #08090a 0 52%, #111 52% 53%, #090909 53%);
+        font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        z-index: 20;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.025) 0,
+          rgba(255, 255, 255, 0.025) 1px,
+          transparent 1px,
+          transparent 4px
+        );
+        mix-blend-mode: screen;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: -20%;
+        z-index: 21;
+        pointer-events: none;
+        opacity: 0.12;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E");
+        animation: noise 0.18s steps(2) infinite;
+      }
+
+      .screen {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        min-height: 560px;
+        isolation: isolate;
+      }
+
+      .topbar {
+        position: absolute;
+        top: 28px;
+        left: 4.2vw;
+        right: 4.2vw;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-family: "Courier New", monospace;
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+
+      .topbar::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -14px;
+        height: 1px;
+        background: linear-gradient(90deg, rgba(242, 240, 232, 0.7), rgba(242, 240, 232, 0.05));
+      }
+
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: rgba(242, 240, 232, 0.62);
+      }
+
+      .status i {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--cyan);
+        box-shadow: 0 0 12px var(--cyan);
+        animation: blink 2.2s steps(1) infinite;
+      }
+
+      .main {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: minmax(320px, 54%) 46%;
+        align-items: center;
+        padding: 7vh 4.2vw 5vh;
+      }
+
+      .copy {
+        position: relative;
+        z-index: 3;
+        padding-left: 2vw;
+      }
+
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 22px;
+        color: var(--red);
+        font-family: "Courier New", monospace;
+        font-size: clamp(11px, 0.85vw, 14px);
+        font-weight: 700;
+        letter-spacing: 0.38em;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 44px;
+        height: 2px;
+        background: var(--red);
+      }
+
+      h1 {
+        position: relative;
+        margin: 0;
+        font-size: clamp(54px, 7.4vw, 118px);
+        line-height: 0.78;
+        letter-spacing: -0.075em;
+        text-transform: uppercase;
+      }
+
+      h1 span {
+        display: block;
+      }
+
+      h1 .touch {
+        font-size: 0.43em;
+        line-height: 1;
+        letter-spacing: 0.44em;
+        margin: 0 0 10px 0.08em;
+        color: var(--paper);
+      }
+
+      h1 .rhythmos {
+        position: relative;
+        font-family: Impact, Haettenschweiler, "Arial Black", sans-serif;
+        font-weight: 900;
+      }
+
+      h1 .rhythmos::after {
+        content: "RHYTHMOS";
+        position: absolute;
+        left: 3px;
+        top: 2px;
+        z-index: -1;
+        color: rgba(217, 44, 44, 0.56);
+        clip-path: inset(58% 0 20%);
+        transform: translateX(-7px);
+        animation: glitch 3.8s steps(1) infinite;
+      }
+
+      h1 .hell {
+        margin-left: 0.92em;
+        color: transparent;
+        -webkit-text-stroke: clamp(1px, 0.12vw, 2px) var(--ink);
+        font-family: Impact, Haettenschweiler, "Arial Black", sans-serif;
+        font-size: 0.76em;
+        line-height: 0.95;
+        letter-spacing: 0.05em;
+      }
+
+      .subtitle {
+        margin: 24px 0 0 0.55em;
+        color: rgba(242, 240, 232, 0.58);
+        font-family: "Courier New", monospace;
+        font-size: clamp(10px, 0.78vw, 13px);
+        letter-spacing: 0.34em;
+      }
+
+      .stage {
+        position: relative;
+        height: 68vh;
+        min-height: 430px;
+        display: grid;
+        place-items: center;
+      }
+
+      .sun {
+        position: absolute;
+        width: clamp(260px, 31vw, 520px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background:
+          repeating-linear-gradient(
+            0deg,
+            rgba(9, 9, 9, 0.18) 0,
+            rgba(9, 9, 9, 0.18) 3px,
+            transparent 3px,
+            transparent 10px
+          ),
+          radial-gradient(circle, #ede7d5 0 48%, #d4b4a1 49% 58%, #8d3b34 59% 62%, #171719 63%);
+        filter: drop-shadow(0 0 45px rgba(220, 175, 155, 0.12));
+        opacity: 0.82;
+        animation: pulse 3.6s ease-in-out infinite;
+      }
+
+      .sun::before,
+      .sun::after {
+        content: "";
+        position: absolute;
+        left: -15%;
+        width: 130%;
+        height: 2px;
+        background: rgba(235, 232, 220, 0.8);
+      }
+
+      .sun::before {
+        top: 34%;
+        transform: rotate(-7deg);
+      }
+
+      .sun::after {
+        top: 68%;
+        transform: rotate(4deg);
+      }
+
+      .character {
+        position: relative;
+        z-index: 2;
+        width: clamp(180px, 20vw, 330px);
+        height: clamp(330px, 57vh, 620px);
+        align-self: end;
+        filter: drop-shadow(18px 12px 18px rgba(0, 0, 0, 0.6));
+        transform-origin: 50% 100%;
+        animation: sway 5s ease-in-out infinite;
+      }
+
+      .hood {
+        position: absolute;
+        left: 50%;
+        top: 2%;
+        width: 62%;
+        height: 44%;
+        transform: translateX(-50%);
+        border-radius: 48% 48% 36% 36%;
+        background: linear-gradient(135deg, #242527 0%, #09090a 78%);
+        box-shadow: inset 12px 2px 18px rgba(255, 255, 255, 0.025);
+      }
+
+      .hood::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 30%;
+        width: 68%;
+        height: 56%;
+        transform: translateX(-50%);
+        border-radius: 48%;
+        background:
+          radial-gradient(ellipse at 50% 34%, #090909 0 17%, transparent 18%),
+          radial-gradient(ellipse at 50% 60%, #121212 0 44%, #050505 70%);
+        box-shadow: 0 14px 12px #050505;
+      }
+
+      .eyes {
+        position: absolute;
+        z-index: 3;
+        left: 50%;
+        top: 31%;
+        width: 42%;
+        height: 5%;
+        transform: translateX(-50%);
+        background:
+          linear-gradient(90deg, transparent 0 12%, #e73a32 12% 18%, transparent 18% 82%, #e73a32 82% 88%, transparent 88%);
+        filter: blur(0.3px);
+        box-shadow: 0 0 12px rgba(231, 58, 50, 0.7);
+      }
+
+      .body {
+        position: absolute;
+        left: 50%;
+        bottom: -2%;
+        width: 74%;
+        height: 67%;
+        transform: translateX(-50%);
+        clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%);
+        background: linear-gradient(100deg, #111214 0 34%, #25262a 35% 42%, #0b0c0d 43% 100%);
+      }
+
+      .body::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        top: 2%;
+        width: 2px;
+        height: 70%;
+        background: linear-gradient(rgba(255, 255, 255, 0.12), transparent);
+      }
+
+      .controls {
+        position: absolute;
+        z-index: 6;
+        right: 4.2vw;
+        bottom: 4.8vh;
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+
+      #start {
+        position: relative;
+        width: clamp(190px, 15vw, 248px);
+        height: clamp(58px, 6vh, 72px);
+        border: 1px solid rgba(242, 240, 232, 0.48);
+        border-radius: 0;
+        color: var(--ink);
+        background: rgba(10, 10, 11, 0.75);
+        font-family: "Courier New", monospace;
+        font-size: clamp(12px, 0.85vw, 14px);
+        font-weight: 700;
+        letter-spacing: 0.32em;
+        cursor: pointer;
+        overflow: hidden;
+        transition: 180ms ease;
+      }
+
+      #start::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 3px;
+        background: var(--red);
+        transition: width 250ms ease;
+      }
+
+      #start:hover,
+      #start:focus-visible {
+        outline: none;
+        border-color: var(--ink);
+        background: var(--ink);
+        color: #101011;
+        transform: translateY(-3px);
+      }
+
+      #start:hover::before,
+      #start:focus-visible::before {
+        width: 100%;
+      }
+
+      .key {
+        width: 38px;
+        height: 38px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(242, 240, 232, 0.24);
+        border-radius: 50%;
+        color: rgba(242, 240, 232, 0.54);
+        font-family: "Courier New", monospace;
+        font-size: 11px;
+      }
+
+      .warning {
+        position: absolute;
+        z-index: 10;
+        left: 50%;
+        top: 50%;
+        width: min(560px, 80vw);
+        transform: translate(-50%, -50%);
+        text-align: center;
+        font-family: "Courier New", monospace;
+        font-size: clamp(18px, 2vw, 28px);
+        letter-spacing: 0.18em;
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .screen.activated {
+        animation: screen-hit 1.2s steps(1);
+      }
+
+      .screen.activated .warning {
+        animation: warning 1.8s steps(1) forwards;
+      }
+
+      .screen.activated .main {
+        animation: panic 1.2s steps(2);
+      }
+
+      @keyframes noise {
+        0% { transform: translate(0, 0); }
+        25% { transform: translate(2%, -3%); }
+        50% { transform: translate(-3%, 2%); }
+        75% { transform: translate(3%, 4%); }
+        100% { transform: translate(-2%, -4%); }
+      }
+
+      @keyframes blink {
+        0%, 92% { opacity: 1; }
+        93%, 100% { opacity: 0.18; }
+      }
+
+      @keyframes pulse {
+        0%, 100% { transform: scale(1); filter: brightness(0.9); }
+        50% { transform: scale(1.025); filter: brightness(1.12); }
+      }
+
+      @keyframes sway {
+        0%, 100% { transform: rotate(-0.6deg) translateY(0); }
+        50% { transform: rotate(0.8deg) translateY(-5px); }
+      }
+
+      @keyframes glitch {
+        0%, 88%, 100% { transform: translateX(-7px); opacity: 0.56; }
+        89% { transform: translateX(11px); opacity: 0.9; }
+        91% { transform: translateX(-15px); opacity: 0.2; }
+      }
+
+      @keyframes screen-hit {
+        0%, 100% { filter: none; }
+        12% { filter: invert(1) contrast(2); }
+        14% { filter: grayscale(1) contrast(3); }
+        36% { filter: hue-rotate(130deg) contrast(1.8); }
+        40% { filter: none; }
+      }
+
+      @keyframes panic {
+        0%, 100% { transform: none; }
+        8% { transform: translate(-12px, 2px); }
+        12% { transform: translate(8px, -5px); }
+        16% { transform: none; }
+        34% { transform: translate(5px, 1px); }
+        38% { transform: translate(-7px, 4px); }
+        42% { transform: none; }
+      }
+
+      @keyframes warning {
+        0%, 18%, 42%, 100% { opacity: 0; }
+        20%, 38% { opacity: 0.9; text-shadow: 5px 0 #d92c2c, -5px 0 #67e6d4; }
+      }
+
+      /* The title starts as a bright rhythm game and slowly loses its polish. */
+      :root {
+        --ink: #31264b;
+        --paper: #fff8f1;
+        --red: #ff5b91;
+        --cyan: #31bfd0;
+      }
+
+      body {
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 78% 12%, rgba(255, 255, 255, 0.9), transparent 28rem),
+          linear-gradient(135deg, #ffe9f0, #fff5cc 54%, #d9f9f4);
+        transition: color 3s ease, background 4s ease;
+      }
+
+      body::before {
+        background: radial-gradient(rgba(99, 77, 134, 0.13) 1px, transparent 1px);
+        background-size: 24px 24px;
+        opacity: 0.4;
+        mix-blend-mode: multiply;
+      }
+
+      body::after {
+        opacity: 0;
+        transition: opacity 4s ease;
+      }
+
+      .topbar {
+        color: #66577f;
+      }
+
+      .topbar::after {
+        background: linear-gradient(90deg, rgba(102, 87, 127, 0.45), rgba(102, 87, 127, 0.04));
+        transition: background 3s ease;
+      }
+
+      .status {
+        color: #66577f;
+        transition: color 3s ease;
+      }
+
+      .status i {
+        background: #61ce8b;
+        box-shadow: 0 0 12px rgba(97, 206, 139, 0.55);
+      }
+
+      .eyebrow {
+        color: #ed5593;
+        transition: color 3s ease;
+      }
+
+      .eyebrow::before {
+        background: currentColor;
+      }
+
+      h1 .touch {
+        color: #6f5c99;
+        transition: color 3s ease;
+      }
+
+      h1 .rhythmos {
+        color: #ff5f9c;
+        text-shadow: 3px 4px 0 #ffd36d, 6px 7px 0 rgba(79, 205, 211, 0.55);
+        transition: color 3s ease, text-shadow 3s ease;
+      }
+
+      h1 .rhythmos::after {
+        display: none;
+      }
+
+      h1 .hell {
+        margin-left: 0.18em;
+        color: #7555b8;
+        -webkit-text-stroke: 0;
+        font-family: inherit;
+        font-size: 0.45em;
+        line-height: 1;
+        letter-spacing: 0.19em;
+        text-shadow: 2px 2px 0 #ffd36d;
+        transition: color 3s ease, text-shadow 3s ease, letter-spacing 3s ease;
+      }
+
+      .subtitle {
+        color: #75668c;
+        letter-spacing: 0.2em;
+        transition: color 3s ease;
+      }
+
+      .sun {
+        border: 7px solid rgba(255, 255, 255, 0.82);
+        background: radial-gradient(circle at 38% 34%, #fffbd1 0 10%, #ffcf69 11% 62%, #ffa6a0 63% 100%);
+        box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.24), 0 0 65px rgba(255, 186, 98, 0.42);
+        opacity: 0.92;
+        transition: background 4s ease, box-shadow 4s ease, opacity 4s ease;
+      }
+
+      .sun::before,
+      .sun::after {
+        height: 8px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.68);
+        transition: background 4s ease, height 4s ease;
+      }
+
+      .character {
+        filter: drop-shadow(12px 14px 0 rgba(115, 82, 166, 0.16));
+        transition: filter 4s ease;
+      }
+
+      .hood {
+        border: 5px solid #fff4f5;
+        border-radius: 48% 48% 40% 40%;
+        background: linear-gradient(135deg, #ff9fc4, #c187ee 78%);
+        box-shadow: inset 12px 2px 18px rgba(255, 255, 255, 0.35), 0 8px 18px rgba(93, 61, 138, 0.2);
+        transition: background 4s ease, border-color 4s ease, border-radius 4s ease;
+      }
+
+      .hood::after {
+        top: 28%;
+        width: 70%;
+        height: 59%;
+        border-radius: 48% 48% 44% 44%;
+        background: #ffe4c7;
+        box-shadow: inset 0 -7px 0 rgba(237, 165, 166, 0.2);
+        transition: background 4s ease, box-shadow 4s ease;
+      }
+
+      .eyes {
+        top: 31%;
+        height: 7%;
+        background: radial-gradient(ellipse, #5c426d 0 43%, transparent 48%) 13% 50% / 27% 100% no-repeat,
+          radial-gradient(ellipse, #5c426d 0 43%, transparent 48%) 87% 50% / 27% 100% no-repeat;
+        filter: none;
+        box-shadow: none;
+        transition: background 4s ease, filter 4s ease, box-shadow 4s ease;
+      }
+
+      .body {
+        clip-path: polygon(24% 0, 76% 0, 100% 100%, 0 100%);
+        border-radius: 35% 35% 0 0;
+        background: linear-gradient(100deg, #62d7cf 0 34%, #fff0a7 35% 42%, #78c8ee 43% 100%);
+        transition: background 4s ease, clip-path 4s ease;
+      }
+
+      .body::after {
+        width: 18%;
+        height: 18%;
+        left: 41%;
+        top: 17%;
+        border-radius: 50%;
+        background: #fff5d5;
+        box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.24);
+        transition: background 4s ease, box-shadow 4s ease;
+      }
+
+      #start {
+        border: 0;
+        border-radius: 999px;
+        color: white;
+        background: linear-gradient(100deg, #ff6ba1, #a56ee8);
+        box-shadow: 0 7px 0 #8155bd, 0 12px 24px rgba(138, 83, 171, 0.2);
+        font-family: inherit;
+        letter-spacing: 0.18em;
+        transition: 180ms ease, background 3s ease, box-shadow 3s ease;
+      }
+
+      #start::before {
+        display: none;
+      }
+
+      #start:hover,
+      #start:focus-visible {
+        border: 0;
+        color: white;
+        background: linear-gradient(100deg, #ff6ba1, #a56ee8);
+        box-shadow: 0 3px 0 #8155bd, 0 8px 18px rgba(138, 83, 171, 0.3);
+        transform: translateY(3px);
+      }
+
+      .key {
+        border-color: rgba(102, 87, 127, 0.28);
+        color: #75668c;
+        transition: color 3s ease, border-color 3s ease;
+      }
+
+      .warning {
+        color: #ffdfd9;
+        text-shadow: 0 0 18px rgba(255, 68, 68, 0.5);
+        transition: color 3s ease;
+      }
+
+      body.phase-one {
+        background:
+          radial-gradient(ellipse at 78% 12%, rgba(255, 255, 255, 0.6), transparent 28rem),
+          linear-gradient(135deg, #f8dce8, #e8e4d1 54%, #d8e6e1);
+      }
+
+      body.phase-one .status,
+      body.phase-one .topbar,
+      body.phase-one .subtitle {
+        color: #777078;
+      }
+
+      body.phase-one .status i {
+        background: #e8a447;
+        box-shadow: 0 0 10px rgba(232, 164, 71, 0.45);
+      }
+
+      body.phase-one .sun {
+        filter: saturate(0.7);
+      }
+
+      body.phase-one .character {
+        animation-duration: 3.4s;
+      }
+
+      body.phase-two {
+        --ink: #e7e1d8;
+        --paper: #c4bcb4;
+        --red: #d99a70;
+        color: #e7e1d8;
+        background:
+          radial-gradient(ellipse at 75% 42%, rgba(133, 74, 77, 0.24), transparent 22rem),
+          linear-gradient(115deg, #232326 0 52%, #373033 52% 53%, #1c1c20 53%);
+      }
+
+      body.phase-two::before {
+        opacity: 0.18;
+        mix-blend-mode: screen;
+      }
+
+      body.phase-two::after {
+        opacity: 0.035;
+      }
+
+      body.phase-two .topbar,
+      body.phase-two .status,
+      body.phase-two .subtitle,
+      body.phase-two h1 .touch {
+        color: #c4bcb4;
+      }
+
+      body.phase-two .topbar::after {
+        background: linear-gradient(90deg, rgba(242, 240, 232, 0.42), rgba(242, 240, 232, 0.03));
+      }
+
+      body.phase-two .eyebrow {
+        color: #d99a70;
+      }
+
+      body.phase-two .sun {
+        border-color: rgba(224, 201, 175, 0.5);
+        background: radial-gradient(circle at 38% 34%, #d6c1a8 0 10%, #986d65 62%, #543d43 100%);
+        box-shadow: 0 0 55px rgba(153, 94, 92, 0.18);
+        opacity: 0.7;
+      }
+
+      body.phase-two .sun::before,
+      body.phase-two .sun::after {
+        background: rgba(37, 31, 33, 0.68);
+      }
+
+      body.phase-two .hood {
+        border-color: #272326;
+        background: linear-gradient(135deg, #494044, #191719 78%);
+      }
+
+      body.phase-two .hood::after {
+        background: #9e8174;
+        box-shadow: inset 0 -7px 0 rgba(31, 24, 25, 0.35);
+      }
+
+      body.phase-two .eyes {
+        background: radial-gradient(ellipse, #7d2428 0 43%, transparent 48%) 13% 50% / 27% 100% no-repeat,
+          radial-gradient(ellipse, #7d2428 0 43%, transparent 48%) 87% 50% / 27% 100% no-repeat;
+        box-shadow: 0 0 10px rgba(190, 53, 56, 0.35);
+      }
+
+      body.phase-two .body {
+        background: linear-gradient(100deg, #242326 0 34%, #4b3939 35% 42%, #19181b 43% 100%);
+      }
+
+      body.phase-two .body::after {
+        background: #302326;
+        box-shadow: 0 0 0 5px rgba(210, 180, 160, 0.08);
+      }
+
+      body.phase-two #start {
+        color: #eee5dd;
+        background: #40363a;
+        box-shadow: 0 4px 0 #251f22;
+      }
+
+      body.phase-two .key {
+        color: #c4bcb4;
+        border-color: rgba(242, 240, 232, 0.24);
+      }
+
+      body.phase-two .warning {
+        opacity: 0.18;
+      }
+
+      body.phase-three {
+        --ink: #f2f0e8;
+        --paper: #d8d3c5;
+        --red: #d92c2c;
+        --cyan: #67e6d4;
+        color: #f2f0e8;
+        background:
+          radial-gradient(circle at 72% 42%, rgba(125, 55, 55, 0.16), transparent 18rem),
+          linear-gradient(115deg, #08090a 0 52%, #111 52% 53%, #090909 53%);
+      }
+
+      body.phase-three::before {
+        background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px);
+        opacity: 1;
+        mix-blend-mode: screen;
+      }
+
+      body.phase-three::after {
+        opacity: 0.12;
+      }
+
+      body.phase-three .eyebrow {
+        color: var(--red);
+      }
+
+      body.phase-three h1 .rhythmos {
+        color: var(--ink);
+        text-shadow: none;
+      }
+
+      body.phase-three h1 .rhythmos::after {
+        display: block;
+      }
+
+      body.phase-three h1 .hell {
+        color: transparent;
+        -webkit-text-stroke: clamp(1px, 0.12vw, 2px) var(--ink);
+        font-family: Impact, Haettenschweiler, "Arial Black", sans-serif;
+        font-size: 0.76em;
+        letter-spacing: 0.05em;
+        text-shadow: none;
+      }
+
+      body.phase-three .sun {
+        border-color: transparent;
+        background:
+          repeating-linear-gradient(0deg, rgba(9, 9, 9, 0.18) 0 3px, transparent 3px 10px),
+          radial-gradient(circle, #ede7d5 0 48%, #d4b4a1 49% 58%, #8d3b34 59% 62%, #171719 63%);
+        box-shadow: none;
+        opacity: 0.82;
+      }
+
+      body.phase-three .sun::before,
+      body.phase-three .sun::after {
+        height: 2px;
+        border-radius: 0;
+        background: rgba(235, 232, 220, 0.8);
+      }
+
+      body.phase-three .character {
+        filter: drop-shadow(18px 12px 18px rgba(0, 0, 0, 0.6));
+        animation-duration: 5s;
+      }
+
+      body.phase-three .hood {
+        border-color: transparent;
+        border-radius: 48% 48% 36% 36%;
+        background: linear-gradient(135deg, #242527 0%, #09090a 78%);
+        box-shadow: inset 12px 2px 18px rgba(255, 255, 255, 0.025);
+      }
+
+      body.phase-three .hood::after {
+        top: 30%;
+        width: 68%;
+        height: 56%;
+        border-radius: 48%;
+        background:
+          radial-gradient(ellipse at 50% 34%, #090909 0 17%, transparent 18%),
+          radial-gradient(ellipse at 50% 60%, #121212 0 44%, #050505 70%);
+        box-shadow: 0 14px 12px #050505;
+      }
+
+      body.phase-three .eyes {
+        height: 5%;
+        background: linear-gradient(90deg, transparent 0 12%, #e73a32 12% 18%, transparent 18% 82%, #e73a32 82% 88%, transparent 88%);
+        filter: blur(0.3px);
+        box-shadow: 0 0 12px rgba(231, 58, 50, 0.7);
+      }
+
+      body.phase-three .body {
+        clip-path: polygon(28% 0, 72% 0, 100% 100%, 0 100%);
+        background: linear-gradient(100deg, #111214 0 34%, #25262a 35% 42%, #0b0c0d 43% 100%);
+      }
+
+      body.phase-three .body::after {
+        left: 50%;
+        top: 2%;
+        width: 2px;
+        height: 70%;
+        border-radius: 0;
+        background: linear-gradient(rgba(255, 255, 255, 0.12), transparent);
+        box-shadow: none;
+      }
+
+      body.phase-three #start {
+        border: 1px solid rgba(242, 240, 232, 0.48);
+        border-radius: 0;
+        color: var(--ink);
+        background: rgba(10, 10, 11, 0.75);
+        box-shadow: none;
+        font-family: "Courier New", monospace;
+        letter-spacing: 0.32em;
+      }
+
+      body.phase-three .key {
+        border-color: rgba(242, 240, 232, 0.24);
+        color: rgba(242, 240, 232, 0.54);
+      }
+
+      body.phase-three .warning {
+        opacity: 0.72;
+      }
+
+      body.phase-three #start:hover,
+      body.phase-three #start:focus-visible {
+        border-color: var(--ink);
+        color: #101011;
+        background: var(--ink);
+        transform: translateY(-3px);
+      }
+
+      @media (max-width: 760px) {
+        body { overflow: auto; }
+        .screen { min-height: 620px; }
+        .topbar { top: 20px; }
+        .topbar .status { display: none; }
+        .main {
+          grid-template-columns: 58% 42%;
+          padding-inline: 5vw;
+        }
+        .copy { padding-left: 0; }
+        h1 { font-size: clamp(48px, 15vw, 72px); }
+        .subtitle { letter-spacing: 0.18em; }
+        .stage { height: 62vh; }
+        .sun { width: 62vw; }
+        .character { width: 31vw; }
+        .controls { right: 5vw; bottom: 3vh; }
+        .key { display: none; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div class="main">
-    <h1 id="replace1">
-      <strong>
-        Rhythmos<br>
-        Hell<br>
-        from<br>
-        Endless Sunshine
-      </strong>
-    </h1>
-    <button id="r0"></button>
-    </div>
+    <main class="screen" id="screen">
+      <header class="topbar">
+        <span>RHYTHMOS CLUB // VOL.01</span>
+        <span class="status"><i></i> GOOD VIBES ONLY</span>
+      </header>
+
+      <section class="main">
+        <div class="copy">
+          <p class="eyebrow">LET'S PLAY!</p>
+          <h1 id="title">
+            <span class="touch">TOUCH THE</span>
+            <span class="rhythmos">RHYTHMOS</span>
+            <span class="hell">SUNSHINE</span>
+          </h1>
+          <p class="subtitle">♪ TAP INTO THE SUNSHINE</p>
+        </div>
+
+        <div class="stage" aria-hidden="true">
+          <div class="sun"></div>
+          <div class="character">
+            <div class="hood"></div>
+            <div class="eyes"></div>
+            <div class="body"></div>
+          </div>
+        </div>
+      </section>
+
+      <div class="warning" id="warning">KEEP THE BEAT</div>
+
+      <div class="controls">
+        <span class="key">SP</span>
+        <button id="start" type="button">START GAME</button>
+      </div>
+    </main>
 
     <script>
-  let isLoggedIn = false; // 最初は false にしておく
-  const messageEl = document.getElementById("replace1");
-  const triggerBtn = document.getElementById("r0");
+      const screen = document.getElementById("screen");
+      const startButton = document.getElementById("start");
+      const title = document.getElementById("title");
+      const subtitle = document.querySelector(".subtitle");
+      const eyebrow = document.querySelector(".eyebrow");
+      const status = document.querySelector(".status");
+      const warning = document.getElementById("warning");
+      let activated = false;
+      let phase = 0;
 
-  // ボタンが押されたのを検知する
-  triggerBtn.addEventListener("click", () => {
-    // すでにフラグが立っていたら何もしない（二重置換防止）
-    if (isLoggedIn) return;
+      function enterPhase(nextPhase) {
+        if (nextPhase <= phase) return;
+        phase = nextPhase;
+        document.body.classList.remove("phase-one", "phase-two", "phase-three");
+        document.body.classList.add(["", "phase-one", "phase-two", "phase-three"][phase]);
 
-    isLoggedIn = true; // フラグを立てる
+        if (phase === 1) {
+          subtitle.textContent = "♪ ENDLESS SUNSHINE / TRACK 01";
+          status.lastChild.textContent = "  TRACK LOADING";
+        } else if (phase === 2) {
+          eyebrow.textContent = "RHYTHM ANALYSIS";
+          title.querySelector(".hell").textContent = "HELL";
+          subtitle.textContent = "ENDLESS SUNSHINE / 00:00:01";
+          status.lastChild.textContent = "  SIGNAL UNSTABLE";
+          warning.textContent = "DON'T MISS A BEAT";
+        } else {
+          eyebrow.textContent = "NO SIGNAL";
+          subtitle.textContent = "IT'S STILL LISTENING";
+          status.lastChild.textContent = "  SIGNAL LOST";
+          warning.textContent = "KEEP THE BEAT";
+          startButton.textContent = "LISTEN";
+        }
+      }
 
-    if (isLoggedIn && messageEl) {
-      messageEl.textContent = messageEl.textContent
-        .replace("Hell", "take you")
-        .replace("from", "to")
-        .replace("Endless Sunshine", "Endless hell");
-    }
-  });
-</script>
+      function playWarningTone() {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+
+        const context = new AudioContext();
+        const gain = context.createGain();
+        gain.gain.setValueAtTime(0.0001, context.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.12, context.currentTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 1.15);
+        gain.connect(context.destination);
+
+        [55, 82.4, 110].forEach((frequency, index) => {
+          const oscillator = context.createOscillator();
+          oscillator.type = index === 1 ? "square" : "sawtooth";
+          oscillator.frequency.setValueAtTime(frequency, context.currentTime);
+          oscillator.frequency.exponentialRampToValueAtTime(
+            frequency * 0.55,
+            context.currentTime + 1.1
+          );
+          oscillator.connect(gain);
+          oscillator.start(context.currentTime + index * 0.05);
+          oscillator.stop(context.currentTime + 1.2);
+        });
+      }
+
+      function activate() {
+        if (activated) return;
+        activated = true;
+        enterPhase(3);
+        screen.classList.remove("activated");
+        void screen.offsetWidth;
+        screen.classList.add("activated");
+        playWarningTone();
+
+        window.setTimeout(() => {
+          screen.classList.remove("activated");
+          activated = false;
+        }, 1900);
+      }
+
+      window.setTimeout(() => enterPhase(1), 6000);
+      window.setTimeout(() => enterPhase(2), 12000);
+      window.setTimeout(() => enterPhase(3), 20000);
+
+      startButton.addEventListener("click", activate);
+      window.addEventListener("keydown", (event) => {
+        if (event.code === "Space" || event.code === "Enter") {
+          event.preventDefault();
+          activate();
+        }
+      });
+    </script>
   </body>
 </html>
