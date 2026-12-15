@@ -497,9 +497,9 @@
       }
 
       .tool-card input,
-      .tool-card select {
+      .tool-card select,
+      .tool-card textarea {
         min-width: 0;
-        height: 40px;
         padding: 0 10px;
         border: 1px solid rgba(232,225,216,.25);
         border-radius: 0;
@@ -508,9 +508,30 @@
         font: 14px "Courier New",monospace;
       }
 
+      .tool-card input,
+      .tool-card select { height: 40px; }
+
+      .tool-card textarea {
+        width: 100%;
+        min-height: 78px;
+        padding: 10px;
+        resize: vertical;
+      }
+
       .tool-card input[type="number"] { width: 110px; }
       .tool-card input[type="range"] { width: min(280px,100%); padding: 0; }
       .tool-card select { width: 68px; }
+      .tool-card input[type="color"] { width: 58px; padding: 4px; }
+      .tool-card input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        margin: 0 5px 0 0;
+        accent-color: #bd2d32;
+        vertical-align: middle;
+      }
+
+      .text-tool-fields label { flex: 1 1 260px; }
+      .password-result-fields #password-result { flex: 1 1 240px; width: auto; }
 
       .tool-card button {
         min-height: 40px;
@@ -524,6 +545,7 @@
       }
 
       .tool-card button:hover { background: #78252a; }
+      .tool-card button:disabled { cursor: wait; opacity: .6; }
 
       .tool-result {
         min-height: 22px;
@@ -535,9 +557,35 @@
       .tool-card-wide { grid-column: 1 / -1; }
 
       .tool-value {
+        display: inline-block;
         color: #f0c4bd;
         font: 700 24px "Courier New",monospace;
       }
+
+      .qr-output {
+        width: 220px;
+        height: 220px;
+        display: grid;
+        place-items: center;
+        margin-top: 16px;
+        padding: 8px;
+        background: #fff;
+      }
+
+      .qr-output:empty::after {
+        content: "QR PREVIEW";
+        color: #777;
+        font: 11px "Courier New",monospace;
+      }
+
+      .qr-output canvas,
+      .qr-output img {
+        display: block;
+        max-width: 100%;
+        max-height: 100%;
+      }
+
+      .everyday-heading { margin-top: 64px; }
 
       .stage {
         position: relative;
@@ -976,6 +1024,210 @@
               <button id="note-play" type="button">基準音を再生</button>
             </div>
             <p class="tool-result" id="note-result" role="status" aria-live="polite">MIDIノート番号から音名と周波数を変換します。</p>
+          </article>
+        </div>
+
+        <div class="everyday-heading">
+          <p class="eyebrow">EVERYDAY UTILITIES</p>
+          <h2>GENERAL TOOLBOX</h2>
+          <p class="tools-intro">音楽制作とは関係なく使える、日常向けの小さなツール10種。</p>
+        </div>
+        <div class="tool-grid">
+          <article class="tool-card everyday-card">
+            <h3>01 / STOPWATCH</h3>
+            <div class="tool-fields">
+              <span class="tool-value" id="stopwatch-display">00:00.0</span>
+              <button id="stopwatch-toggle" type="button" aria-pressed="false">開始</button>
+              <button id="stopwatch-reset" type="button">リセット</button>
+            </div>
+            <p class="tool-result" id="stopwatch-result" role="status" aria-live="polite">ストップウォッチ待機中</p>
+          </article>
+
+          <article class="tool-card everyday-card">
+            <h3>02 / WORLD CLOCK</h3>
+            <div class="tool-fields">
+              <label>タイムゾーン<select id="clock-zone">
+                <option value="local">この端末</option>
+                <option value="Asia/Tokyo">東京</option>
+                <option value="America/Los_Angeles">ロサンゼルス</option>
+                <option value="America/New_York">ニューヨーク</option>
+                <option value="Europe/London">ロンドン</option>
+                <option value="Europe/Paris">パリ</option>
+                <option value="Asia/Seoul">ソウル</option>
+                <option value="Australia/Sydney">シドニー</option>
+              </select></label>
+              <span class="tool-value" id="clock-display">--:--:--</span>
+            </div>
+            <p class="tool-result" id="clock-result" aria-live="off">現在時刻</p>
+          </article>
+
+          <article class="tool-card everyday-card">
+            <h3>03 / DATE DIFFERENCE</h3>
+            <div class="tool-fields">
+              <label>開始日<input id="date-from" type="date"></label>
+              <label>終了日<input id="date-to" type="date"></label>
+              <button id="date-calculate" type="button">日数を計算</button>
+            </div>
+            <p class="tool-result" id="date-result" role="status" aria-live="polite">2つの日付の間隔を計算します。</p>
+          </article>
+
+          <article class="tool-card everyday-card">
+            <h3>04 / LENGTH CONVERTER</h3>
+            <div class="tool-fields">
+              <label>変換元<input id="length-input" type="number" step="any" value="1"></label>
+              <label>単位<select id="length-from">
+                <option value="m">m</option><option value="km">km</option><option value="cm">cm</option>
+                <option value="mm">mm</option><option value="mi">mi</option><option value="ft">ft</option><option value="in">in</option>
+              </select></label>
+              <label>変換先<select id="length-to">
+                <option value="km">km</option><option value="m">m</option><option value="cm">cm</option>
+                <option value="mm">mm</option><option value="mi">mi</option><option value="ft">ft</option><option value="in">in</option>
+              </select></label>
+              <button id="length-convert" type="button">変換</button>
+            </div>
+            <p class="tool-result" id="length-result" role="status" aria-live="polite">1 m = 0.001 km</p>
+          </article>
+
+          <article class="tool-card everyday-card">
+            <h3>05 / TEMPERATURE</h3>
+            <div class="tool-fields">
+              <label>温度<input id="temperature-input" type="number" step="any" value="20"></label>
+              <label>変換元<select id="temperature-from">
+                <option value="C">°C</option><option value="F">°F</option><option value="K">K</option>
+              </select></label>
+              <label>変換先<select id="temperature-to">
+                <option value="F">°F</option><option value="C">°C</option><option value="K">K</option>
+              </select></label>
+              <button id="temperature-convert" type="button">変換</button>
+            </div>
+            <p class="tool-result" id="temperature-result" role="status" aria-live="polite">20 °C = 68 °F</p>
+          </article>
+
+          <article class="tool-card everyday-card">
+            <h3>06 / COLOR INSPECTOR</h3>
+            <div class="tool-fields">
+              <label>カラー<input id="color-input" type="color" value="#bd2d32"></label>
+              <span class="tool-value" id="color-preview" aria-hidden="true"></span>
+              <button id="color-copy" type="button">HEXをコピー</button>
+            </div>
+            <p class="tool-result" id="color-result" role="status" aria-live="polite">#BD2D32 / RGB 189, 45, 50</p>
+          </article>
+
+          <article class="tool-card everyday-card tool-card-wide">
+            <h3>07 / TEXT TOOLKIT</h3>
+            <div class="tool-fields text-tool-fields">
+              <label>テキスト<textarea id="text-source" rows="3" placeholder="テキストを入力"></textarea></label>
+              <label>変換結果<textarea id="text-output" rows="3" readonly placeholder="変換結果"></textarea></label>
+            </div>
+            <div class="tool-fields">
+              <button id="text-upper" type="button">大文字</button>
+              <button id="text-lower" type="button">小文字</button>
+              <button id="text-trim" type="button">前後の空白を削除</button>
+              <button id="text-copy" type="button">結果をコピー</button>
+            </div>
+            <p class="tool-result" id="text-count" role="status" aria-live="polite">0文字 / 0語</p>
+          </article>
+
+          <article class="tool-card everyday-card tool-card-wide">
+            <h3>08 / PASSWORD GENERATOR</h3>
+            <div class="tool-fields">
+              <label>文字数<input id="password-length" type="number" min="8" max="64" value="16"></label>
+              <label><span><input id="password-upper" type="checkbox" checked> 大文字</span></label>
+              <label><span><input id="password-lower" type="checkbox" checked> 小文字</span></label>
+              <label><span><input id="password-number" type="checkbox" checked> 数字</span></label>
+              <label><span><input id="password-symbol" type="checkbox"> 記号</span></label>
+              <button id="password-generate" type="button">生成</button>
+            </div>
+            <div class="tool-fields password-result-fields">
+              <input id="password-result" type="text" readonly aria-label="生成されたパスワード">
+              <button id="password-copy" type="button">コピー</button>
+            </div>
+            <p class="tool-result" id="password-status" role="status" aria-live="polite">暗号学的乱数を使って端末内で生成します。</p>
+          </article>
+
+          <article class="tool-card everyday-card">
+            <h3>09 / DICE & COIN</h3>
+            <div class="tool-fields">
+              <label>サイコロ<select id="dice-sides">
+                <option value="4">D4</option><option value="6" selected>D6</option><option value="8">D8</option>
+                <option value="10">D10</option><option value="12">D12</option><option value="20">D20</option>
+              </select></label>
+              <label>個数<input id="dice-count" type="number" min="1" max="10" value="1"></label>
+              <button id="dice-roll" type="button">振る</button>
+              <button id="coin-flip" type="button">コインを投げる</button>
+            </div>
+            <p class="tool-result" id="random-result" role="status" aria-live="polite">結果はここに表示されます。</p>
+          </article>
+
+          <article class="tool-card everyday-card">
+            <h3>10 / RANDOM PICKER</h3>
+            <label>候補（1行に1つ）<textarea id="picker-options" rows="4" placeholder="候補を入力&#10;例：赤&#10;青&#10;緑"></textarea></label>
+            <div class="tool-fields">
+              <button id="picker-draw" type="button">ランダムに選ぶ</button>
+            </div>
+            <p class="tool-result" id="picker-result" role="status" aria-live="polite">候補から1つを選びます。</p>
+          </article>
+        </div>
+
+        <div class="everyday-heading">
+          <p class="eyebrow">MORE UTILITIES</p>
+          <h2>QUICK TOOLS</h2>
+          <p class="tools-intro">文章・データの整形や共有に使える追加ツール5種。</p>
+        </div>
+        <div class="tool-grid">
+          <article class="tool-card everyday-card tool-card-wide">
+            <h3>11 / JSON FORMATTER</h3>
+            <div class="tool-fields text-tool-fields">
+              <label>JSON入力<textarea id="json-source" rows="4" placeholder='{"name":"Nexus","active":true}'></textarea></label>
+              <label>出力<textarea id="json-output" rows="4" readonly placeholder="整形結果"></textarea></label>
+            </div>
+            <div class="tool-fields">
+              <button id="json-pretty" type="button">整形</button>
+              <button id="json-minify" type="button">圧縮</button>
+            </div>
+            <p class="tool-result" id="json-status" role="status" aria-live="polite">JSONを検証・整形します。</p>
+          </article>
+
+          <article class="tool-card everyday-card">
+            <h3>12 / URL ENCODER</h3>
+            <label>テキスト<textarea id="url-source" rows="4" placeholder="URLの一部またはテキスト"></textarea></label>
+            <div class="tool-fields">
+              <button id="url-encode" type="button">エンコード</button>
+              <button id="url-decode" type="button">デコード</button>
+            </div>
+            <label>結果<textarea id="url-output" rows="3" readonly></textarea></label>
+            <p class="tool-result" id="url-status" role="status" aria-live="polite">URIコンポーネント単位で変換します。</p>
+          </article>
+
+          <article class="tool-card everyday-card">
+            <h3>13 / BASE64 TEXT</h3>
+            <label>テキスト<textarea id="base64-source" rows="4" placeholder="UTF-8テキスト"></textarea></label>
+            <div class="tool-fields">
+              <button id="base64-encode" type="button">Base64化</button>
+              <button id="base64-decode" type="button">テキストに戻す</button>
+            </div>
+            <label>結果<textarea id="base64-output" rows="3" readonly></textarea></label>
+            <p class="tool-result" id="base64-status" role="status" aria-live="polite">日本語を含むUTF-8テキストに対応します。</p>
+          </article>
+
+          <article class="tool-card everyday-card">
+            <h3>14 / UUID GENERATOR</h3>
+            <div class="tool-fields">
+              <button id="uuid-generate" type="button">UUID v4を生成</button>
+              <button id="uuid-copy" type="button">コピー</button>
+            </div>
+            <label>UUID<input id="uuid-output" type="text" readonly></label>
+            <p class="tool-result" id="uuid-status" role="status" aria-live="polite">暗号学的乱数を使って端末内で生成します。</p>
+          </article>
+
+          <article class="tool-card everyday-card">
+            <h3>15 / QR CODE</h3>
+            <label>埋め込むテキスト<textarea id="qr-source" rows="3" placeholder="URLや短いテキスト"></textarea></label>
+            <div class="tool-fields">
+              <button id="qr-generate" type="button">QRコードを作成</button>
+            </div>
+            <div class="qr-output" id="qr-output" role="img" aria-label="生成されたQRコード"></div>
+            <p class="tool-result" id="qr-status" role="status" aria-live="polite">入力データはQR画像に変換して端末内に表示します。</p>
           </article>
         </div>
       </div>
@@ -1694,6 +1946,440 @@ analyze_audio(_audio_samples, _audio_sample_rate)
           noteResult.textContent = `基準音を再生中: ${frequency.toFixed(2)} Hz`;
         } catch (error) {
           noteResult.textContent = `再生エラー: ${error.message}`;
+        }
+      });
+
+      const stopwatchDisplay = document.getElementById("stopwatch-display");
+      const stopwatchToggle = document.getElementById("stopwatch-toggle");
+      const stopwatchResult = document.getElementById("stopwatch-result");
+      let stopwatchRunning = false;
+      let stopwatchElapsed = 0;
+      let stopwatchStartedAt = 0;
+      let stopwatchInterval;
+
+      function renderStopwatch() {
+        const elapsed = stopwatchElapsed + (stopwatchRunning ? performance.now() - stopwatchStartedAt : 0);
+        const totalTenths = Math.floor(elapsed / 100);
+        const minutes = Math.floor(totalTenths / 600).toString().padStart(2, "0");
+        const seconds = (Math.floor(totalTenths / 10) % 60).toString().padStart(2, "0");
+        const tenths = totalTenths % 10;
+        stopwatchDisplay.textContent = `${minutes}:${seconds}.${tenths}`;
+      }
+
+      stopwatchToggle.addEventListener("click", () => {
+        stopwatchRunning = !stopwatchRunning;
+        if (stopwatchRunning) {
+          stopwatchStartedAt = performance.now();
+          stopwatchInterval = window.setInterval(renderStopwatch, 40);
+          stopwatchToggle.textContent = "一時停止";
+          stopwatchResult.textContent = "計測中";
+        } else {
+          stopwatchElapsed += performance.now() - stopwatchStartedAt;
+          window.clearInterval(stopwatchInterval);
+          stopwatchToggle.textContent = "再開";
+          stopwatchResult.textContent = "一時停止中";
+          renderStopwatch();
+        }
+        stopwatchToggle.setAttribute("aria-pressed", String(stopwatchRunning));
+      });
+
+      document.getElementById("stopwatch-reset").addEventListener("click", () => {
+        stopwatchRunning = false;
+        stopwatchElapsed = 0;
+        window.clearInterval(stopwatchInterval);
+        stopwatchToggle.textContent = "開始";
+        stopwatchToggle.setAttribute("aria-pressed", "false");
+        stopwatchResult.textContent = "ストップウォッチ待機中";
+        renderStopwatch();
+      });
+
+      const clockZone = document.getElementById("clock-zone");
+      const clockDisplay = document.getElementById("clock-display");
+      const clockResult = document.getElementById("clock-result");
+
+      function updateWorldClock() {
+        const zone = clockZone.value;
+        const options = { hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" };
+        if (zone !== "local") options.timeZone = zone;
+        try {
+          const now = new Date();
+          const timeParts = new Intl.DateTimeFormat("ja-JP", options).formatToParts(now);
+          clockDisplay.textContent = timeParts
+            .filter(part => ["hour", "minute", "second"].includes(part.type))
+            .map(part => part.value)
+            .join(":");
+          const dateOptions = { year: "numeric", month: "long", day: "numeric", weekday: "short" };
+          if (zone !== "local") dateOptions.timeZone = zone;
+          clockResult.textContent = new Intl.DateTimeFormat("ja-JP", dateOptions).format(now);
+        } catch (error) {
+          clockDisplay.textContent = "--:--:--";
+          clockResult.textContent = `時刻取得エラー: ${error.message}`;
+        }
+      }
+
+      clockZone.addEventListener("change", updateWorldClock);
+      updateWorldClock();
+      window.setInterval(updateWorldClock, 1000);
+
+      const dateFrom = document.getElementById("date-from");
+      const dateTo = document.getElementById("date-to");
+      const dateResult = document.getElementById("date-result");
+      const localToday = new Date();
+      localToday.setMinutes(localToday.getMinutes() - localToday.getTimezoneOffset());
+      const todayValue = localToday.toISOString().slice(0, 10);
+      dateFrom.value = todayValue;
+      dateTo.value = todayValue;
+
+      document.getElementById("date-calculate").addEventListener("click", () => {
+        if (!dateFrom.value || !dateTo.value) {
+          dateResult.textContent = "エラー: 2つの日付を入力してください。";
+          return;
+        }
+        const from = Date.parse(`${dateFrom.value}T00:00:00Z`);
+        const to = Date.parse(`${dateTo.value}T00:00:00Z`);
+        if (!Number.isFinite(from) || !Number.isFinite(to)) {
+          dateResult.textContent = "エラー: 有効な日付を入力してください。";
+          return;
+        }
+        const days = Math.abs(to - from) / 86400000;
+        dateResult.textContent = `${days}日間の差（両端を含む場合 ${days + 1}日）`;
+      });
+
+      const lengthUnits = { mm: 0.001, cm: 0.01, m: 1, km: 1000, in: 0.0254, ft: 0.3048, mi: 1609.344 };
+      document.getElementById("length-convert").addEventListener("click", () => {
+        const value = document.getElementById("length-input").valueAsNumber;
+        const from = document.getElementById("length-from").value;
+        const to = document.getElementById("length-to").value;
+        const result = document.getElementById("length-result");
+        if (!Number.isFinite(value)) {
+          result.textContent = "エラー: 数値を入力してください。";
+          return;
+        }
+        const converted = value * lengthUnits[from] / lengthUnits[to];
+        result.textContent = `${value} ${from} = ${Number(converted.toPrecision(8))} ${to}`;
+      });
+
+      document.getElementById("temperature-convert").addEventListener("click", () => {
+        const value = document.getElementById("temperature-input").valueAsNumber;
+        const from = document.getElementById("temperature-from").value;
+        const to = document.getElementById("temperature-to").value;
+        const result = document.getElementById("temperature-result");
+        if (!Number.isFinite(value)) {
+          result.textContent = "エラー: 数値を入力してください。";
+          return;
+        }
+        const celsius = from === "C" ? value : from === "F" ? (value - 32) * 5 / 9 : value - 273.15;
+        if (celsius < -273.15) {
+          result.textContent = "エラー: 絶対零度より低い温度です。";
+          return;
+        }
+        const converted = to === "C" ? celsius : to === "F" ? celsius * 9 / 5 + 32 : celsius + 273.15;
+        result.textContent = `${value} °${from} = ${converted.toFixed(2)} ${to === "K" ? "K" : `°${to}`}`;
+      });
+
+      const colorInput = document.getElementById("color-input");
+      const colorResult = document.getElementById("color-result");
+      const colorPreview = document.getElementById("color-preview");
+
+      function updateColorInfo() {
+        const hex = colorInput.value.toUpperCase();
+        const channels = hex.slice(1).match(/.{2}/g).map(channel => parseInt(channel, 16));
+        const linear = channels.map(channel => {
+          const value = channel / 255;
+          return value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4;
+        });
+        const luminance = linear[0] * 0.2126 + linear[1] * 0.7152 + linear[2] * 0.0722;
+        const whiteContrast = 1.05 / (luminance + 0.05);
+        const blackContrast = (luminance + 0.05) / 0.05;
+        colorPreview.style.backgroundColor = hex;
+        colorPreview.style.width = "48px";
+        colorPreview.style.height = "36px";
+        colorPreview.style.border = "1px solid rgba(255,255,255,.4)";
+        colorResult.textContent = `${hex} / RGB ${channels.join(", ")} / contrast ${Math.max(whiteContrast, blackContrast).toFixed(2)}:1`;
+      }
+
+      colorInput.addEventListener("input", updateColorInfo);
+      updateColorInfo();
+      document.getElementById("color-copy").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(colorInput.value.toUpperCase());
+          colorResult.textContent = `${colorInput.value.toUpperCase()} をコピーしました。`;
+        } catch (error) {
+          colorResult.textContent = `コピーできません: ${error.message}`;
+        }
+      });
+
+      const textSource = document.getElementById("text-source");
+      const textOutput = document.getElementById("text-output");
+      const textCount = document.getElementById("text-count");
+
+      function updateTextCount() {
+        const text = textSource.value;
+        const words = text.trim() ? text.trim().split(/\s+/u).length : 0;
+        textCount.textContent = `${Array.from(text).length}文字 / ${words}語`;
+      }
+
+      textSource.addEventListener("input", updateTextCount);
+      document.getElementById("text-upper").addEventListener("click", () => {
+        textOutput.value = textSource.value.toLocaleUpperCase();
+      });
+      document.getElementById("text-lower").addEventListener("click", () => {
+        textOutput.value = textSource.value.toLocaleLowerCase();
+      });
+      document.getElementById("text-trim").addEventListener("click", () => {
+        textOutput.value = textSource.value.trim();
+      });
+      document.getElementById("text-copy").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(textOutput.value);
+          textCount.textContent = "変換結果をコピーしました。";
+        } catch (error) {
+          textCount.textContent = `コピーできません: ${error.message}`;
+        }
+      });
+
+      const passwordResult = document.getElementById("password-result");
+      const passwordStatus = document.getElementById("password-status");
+
+      function secureRandomBelow(maximum) {
+        if (!window.crypto || typeof window.crypto.getRandomValues !== "function") {
+          throw new Error("安全な乱数を利用できません。HTTPSまたはlocalhostで開いてください。");
+        }
+        const limit = Math.floor(256 / maximum) * maximum;
+        const byte = new Uint8Array(1);
+        do {
+          window.crypto.getRandomValues(byte);
+        } while (byte[0] >= limit);
+        return byte[0] % maximum;
+      }
+
+      function randomIndex(maximum) {
+        if (window.crypto && typeof window.crypto.getRandomValues === "function") {
+          return secureRandomBelow(maximum);
+        }
+        return Math.floor(Math.random() * maximum);
+      }
+
+      document.getElementById("password-generate").addEventListener("click", () => {
+        const length = document.getElementById("password-length").valueAsNumber;
+        const groups = [
+          document.getElementById("password-upper").checked ? "ABCDEFGHIJKLMNOPQRSTUVWXYZ" : "",
+          document.getElementById("password-lower").checked ? "abcdefghijklmnopqrstuvwxyz" : "",
+          document.getElementById("password-number").checked ? "0123456789" : "",
+          document.getElementById("password-symbol").checked ? "!@#$%^&*()-_=+[]{}?" : ""
+        ].filter(Boolean);
+        if (!Number.isInteger(length) || length < 8 || length > 64) {
+          passwordStatus.textContent = "エラー: 8〜64文字で指定してください。";
+          return;
+        }
+        if (groups.length === 0) {
+          passwordStatus.textContent = "エラー: 文字種を1つ以上選んでください。";
+          return;
+        }
+        try {
+          const alphabet = groups.join("");
+          const characters = groups.map(group => group[secureRandomBelow(group.length)]);
+          while (characters.length < length) characters.push(alphabet[secureRandomBelow(alphabet.length)]);
+          for (let index = characters.length - 1; index > 0; index -= 1) {
+            const swapIndex = secureRandomBelow(index + 1);
+            [characters[index], characters[swapIndex]] = [characters[swapIndex], characters[index]];
+          }
+          passwordResult.value = characters.join("");
+          passwordStatus.textContent = `${length}文字のパスワードを端末内で生成しました。`;
+        } catch (error) {
+          passwordStatus.textContent = `生成エラー: ${error.message}`;
+        }
+      });
+
+      document.getElementById("password-copy").addEventListener("click", async () => {
+        if (!passwordResult.value) {
+          passwordStatus.textContent = "先にパスワードを生成してください。";
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(passwordResult.value);
+          passwordStatus.textContent = "パスワードをコピーしました。";
+        } catch (error) {
+          passwordStatus.textContent = `コピーできません: ${error.message}`;
+        }
+      });
+
+      const randomResult = document.getElementById("random-result");
+      document.getElementById("dice-roll").addEventListener("click", () => {
+        const sides = Number(document.getElementById("dice-sides").value);
+        const count = document.getElementById("dice-count").valueAsNumber;
+        if (!Number.isInteger(count) || count < 1 || count > 10) {
+          randomResult.textContent = "エラー: サイコロは1〜10個で指定してください。";
+          return;
+        }
+        const rolls = Array.from({ length: count }, () => randomIndex(sides) + 1);
+        randomResult.textContent = `D${sides}: ${rolls.join(" + ")} = ${rolls.reduce((sum, roll) => sum + roll, 0)}`;
+      });
+
+      document.getElementById("coin-flip").addEventListener("click", () => {
+        randomResult.textContent = randomIndex(2) === 0 ? "コイン: 表" : "コイン: 裏";
+      });
+
+      document.getElementById("picker-draw").addEventListener("click", () => {
+        const options = document.getElementById("picker-options").value
+          .split(/\r?\n/u)
+          .map(option => option.trim())
+          .filter(Boolean);
+        if (options.length === 0) {
+          document.getElementById("picker-result").textContent = "エラー: 候補を1つ以上入力してください。";
+          return;
+        }
+        const selected = options[randomIndex(options.length)];
+        document.getElementById("picker-result").textContent = `選ばれた候補: ${selected}`;
+      });
+
+      const jsonSource = document.getElementById("json-source");
+      const jsonOutput = document.getElementById("json-output");
+      const jsonStatus = document.getElementById("json-status");
+
+      function transformJson(indent) {
+        try {
+          const parsed = JSON.parse(jsonSource.value);
+          jsonOutput.value = JSON.stringify(parsed, null, indent);
+          jsonStatus.textContent = indent === 0 ? "有効なJSONを圧縮しました。" : "有効なJSONを整形しました。";
+        } catch (error) {
+          jsonStatus.textContent = `JSONエラー: ${error.message}`;
+        }
+      }
+
+      document.getElementById("json-pretty").addEventListener("click", () => transformJson(2));
+      document.getElementById("json-minify").addEventListener("click", () => transformJson(0));
+
+      const urlSource = document.getElementById("url-source");
+      const urlOutput = document.getElementById("url-output");
+      const urlStatus = document.getElementById("url-status");
+
+      document.getElementById("url-encode").addEventListener("click", () => {
+        urlOutput.value = encodeURIComponent(urlSource.value);
+        urlStatus.textContent = "URIコンポーネントとしてエンコードしました。";
+      });
+
+      document.getElementById("url-decode").addEventListener("click", () => {
+        try {
+          urlOutput.value = decodeURIComponent(urlSource.value);
+          urlStatus.textContent = "デコードしました。";
+        } catch (error) {
+          urlStatus.textContent = `URLデコードエラー: ${error.message}`;
+        }
+      });
+
+      const base64Source = document.getElementById("base64-source");
+      const base64Output = document.getElementById("base64-output");
+      const base64Status = document.getElementById("base64-status");
+
+      document.getElementById("base64-encode").addEventListener("click", () => {
+        try {
+          const bytes = new TextEncoder().encode(base64Source.value);
+          let binary = "";
+          for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+            binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
+          }
+          base64Output.value = btoa(binary);
+          base64Status.textContent = "UTF-8テキストをBase64に変換しました。";
+        } catch (error) {
+          base64Status.textContent = `エンコードエラー: ${error.message}`;
+        }
+      });
+
+      document.getElementById("base64-decode").addEventListener("click", () => {
+        try {
+          const binary = atob(base64Source.value.replace(/\s+/gu, ""));
+          const bytes = Uint8Array.from(binary, character => character.charCodeAt(0));
+          base64Output.value = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+          base64Status.textContent = "Base64をUTF-8テキストに戻しました。";
+        } catch (error) {
+          base64Status.textContent = `デコードエラー: ${error.message}`;
+        }
+      });
+
+      const uuidOutput = document.getElementById("uuid-output");
+      const uuidStatus = document.getElementById("uuid-status");
+      document.getElementById("uuid-generate").addEventListener("click", () => {
+        try {
+          if (!window.crypto || typeof window.crypto.getRandomValues !== "function") {
+            throw new Error("安全な乱数を利用できません。HTTPSまたはlocalhostで開いてください。");
+          }
+          const bytes = window.crypto.getRandomValues(new Uint8Array(16));
+          bytes[6] = (bytes[6] & 0x0f) | 0x40;
+          bytes[8] = (bytes[8] & 0x3f) | 0x80;
+          const hex = Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("");
+          uuidOutput.value = `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`;
+          uuidStatus.textContent = "UUID v4を端末内で生成しました。";
+        } catch (error) {
+          uuidStatus.textContent = `生成エラー: ${error.message}`;
+        }
+      });
+
+      async function copyUtilityText(value, statusElement, label) {
+        try {
+          if (!navigator.clipboard) throw new Error("このブラウザーではクリップボードを利用できません。");
+          await navigator.clipboard.writeText(value);
+          statusElement.textContent = `${label}をコピーしました。`;
+        } catch (error) {
+          statusElement.textContent = `コピーエラー: ${error.message}`;
+        }
+      }
+
+      document.getElementById("uuid-copy").addEventListener("click", () => {
+        if (!uuidOutput.value) {
+          uuidStatus.textContent = "先にUUIDを生成してください。";
+          return;
+        }
+        copyUtilityText(uuidOutput.value, uuidStatus, "UUID");
+      });
+
+      let qrCodePromise;
+      function loadQRCodeLibrary() {
+        if (window.QRCode) return Promise.resolve(window.QRCode);
+        if (!qrCodePromise) {
+          qrCodePromise = new Promise((resolve, reject) => {
+            const script = document.createElement("script");
+            script.src = "https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js";
+            script.onload = () => window.QRCode
+              ? resolve(window.QRCode)
+              : reject(new Error("QRライブラリを初期化できませんでした。"));
+            script.onerror = () => reject(new Error("QRライブラリを読み込めませんでした。"));
+            document.head.append(script);
+          }).catch(error => {
+            qrCodePromise = undefined;
+            throw error;
+          });
+        }
+        return qrCodePromise;
+      }
+
+      document.getElementById("qr-generate").addEventListener("click", async event => {
+        const content = document.getElementById("qr-source").value.trim();
+        const output = document.getElementById("qr-output");
+        const status = document.getElementById("qr-status");
+        const button = event.currentTarget;
+        if (!content) {
+          status.textContent = "QR化するテキストを入力してください。";
+          return;
+        }
+        button.disabled = true;
+        status.textContent = "QRコードを作成しています…";
+        try {
+          const QRCode = await loadQRCodeLibrary();
+          output.replaceChildren();
+          new QRCode(output, {
+            text: content,
+            width: 204,
+            height: 204,
+            colorDark: "#171315",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.M
+          });
+          status.textContent = "QRコードを作成しました。入力内容は端末内で処理されています。";
+        } catch (error) {
+          status.textContent = `QR作成エラー: ${error.message}`;
+        } finally {
+          button.disabled = false;
         }
       });
 
