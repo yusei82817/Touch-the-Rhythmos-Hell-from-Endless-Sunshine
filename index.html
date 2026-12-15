@@ -1493,23 +1493,23 @@
 
       <section class="main">
         <div class="copy">
-          <p class="eyebrow">LET'S PLAY!</p>
+          <p class="eyebrow">NEW RELEASE</p>
           <h1 id="title">
             <span class="touch">TOUCH THE</span>
             <span class="rhythmos">RHYTHMOS</span>
             <span class="hell">SUNSHINE</span>
           </h1>
-          <p class="subtitle">♪ TAP INTO THE SUNSHINE</p>
+          <p class="subtitle">♪ A NEW MUSICAL WORLD</p>
           <aside class="track-card" aria-label="Selected track">
             <div class="record-art" aria-hidden="true"></div>
             <div class="track-copy">
-              <span class="track-label" id="track-label">NOW SELECTED / TRACK 01</span>
+              <span class="track-label" id="track-label">FEATURED RELEASE / 01</span>
               <strong id="track-name">Endless Sunshine</strong>
-              <span class="track-artist" id="track-artist">RHYTHMOS ORIGINAL / NEO POP</span>
+              <span class="track-artist" id="track-artist">RHYTHMOS ORIGINAL / NEON POP</span>
             </div>
             <div class="track-stats">
-              <span><b>BPM</b><strong id="track-bpm">168</strong></span>
-              <span><b>LEVEL</b><strong id="track-level">12</strong></span>
+              <span><b>GENRE</b><strong id="track-bpm">POP</strong></span>
+              <span><b>FORMAT</b><strong id="track-level">DIGITAL</strong></span>
             </div>
           </aside>
         </div>
@@ -1578,142 +1578,7 @@
         </div>
       </section>
 
-      <section class="playfield" aria-label="Rhythm game preview">
-        <div class="playfield-head">
-          <span class="live"><i></i><span id="play-state">FREE PLAY PREVIEW</span></span>
-          <span id="score">SCORE 000000</span>
-          <span id="combo">COMBO 000</span>
-        </div>
-        <div class="lane-board" aria-hidden="true">
-          <div class="lane"><i class="note-gem"></i></div>
-          <div class="lane"><i class="note-gem"></i></div>
-          <div class="lane"><i class="note-gem"></i></div>
-          <div class="lane"><i class="note-gem"></i></div>
-          <div class="lane"><i class="note-gem"></i></div>
-          <div class="hit-line"></div>
-          <div class="lane-keys"><span>A</span><span>S</span><span>D</span><span>J</span><span>K</span></div>
-        </div>
-      </section>
-
-      <div class="warning" id="warning">KEEP THE BEAT</div>
-
-      <div class="controls">
-        <span class="key">SP</span>
-        <button id="start" type="button">START GAME</button>
-      </div>
     </main>
 
-    <script>
-      const screen = document.getElementById("screen");
-      const startButton = document.getElementById("start");
-      const title = document.getElementById("title");
-      const subtitle = document.querySelector(".subtitle");
-      const eyebrow = document.querySelector(".eyebrow");
-      const status = document.querySelector(".status");
-      const warning = document.getElementById("warning");
-      const trackLabel = document.getElementById("track-label");
-      const trackName = document.getElementById("track-name");
-      const trackArtist = document.getElementById("track-artist");
-      const trackBpm = document.getElementById("track-bpm");
-      const trackLevel = document.getElementById("track-level");
-      const playState = document.getElementById("play-state");
-      const score = document.getElementById("score");
-      const combo = document.getElementById("combo");
-      let activated = false;
-      let phase = 0;
-
-      function enterPhase(nextPhase) {
-        if (nextPhase <= phase) return;
-        phase = nextPhase;
-        document.body.classList.remove("phase-one", "phase-two", "phase-three");
-        document.body.classList.add(["", "phase-one", "phase-two", "phase-three"][phase]);
-
-        if (phase === 1) {
-          subtitle.textContent = "♪ ENDLESS SUNSHINE / TRACK 01";
-          status.lastChild.textContent = "  TRACK LOADING";
-          playState.textContent = "SYNCING BEATMAP";
-        } else if (phase === 2) {
-          eyebrow.textContent = "RHYTHM ANALYSIS";
-          title.querySelector(".hell").textContent = "HELL";
-          subtitle.textContent = "ENDLESS SUNSHINE / 00:00:01";
-          status.lastChild.textContent = "  SIGNAL UNSTABLE";
-          warning.textContent = "DON'T MISS A BEAT";
-          trackLabel.textContent = "TRACK FILE // DAMAGED";
-          trackName.textContent = "Endless Hell";
-          trackArtist.textContent = "UNKNOWN / NO CREDIT";
-          trackBpm.textContent = "???";
-          trackLevel.textContent = "EX";
-          playState.textContent = "TIMING ERROR";
-          score.textContent = "SCORE -- -- --";
-          combo.textContent = "COMBO ???";
-        } else {
-          eyebrow.textContent = "NO SIGNAL";
-          subtitle.textContent = "IT'S STILL LISTENING";
-          status.lastChild.textContent = "  SIGNAL LOST";
-          warning.textContent = "KEEP THE BEAT";
-          startButton.textContent = "LISTEN";
-          trackLabel.textContent = "TRACK // NOT FOUND";
-          trackName.textContent = "DON'T LOOK BACK";
-          trackArtist.textContent = "UNLISTED / NO DATA";
-          trackBpm.textContent = "000";
-          trackLevel.textContent = "∞";
-          playState.textContent = "NO INPUT DETECTED";
-          score.textContent = "SCORE 000000";
-          combo.textContent = "COMBO 001";
-        }
-      }
-
-      function playWarningTone() {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContext) return;
-
-        const context = new AudioContext();
-        const gain = context.createGain();
-        gain.gain.setValueAtTime(0.0001, context.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.12, context.currentTime + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, context.currentTime + 1.15);
-        gain.connect(context.destination);
-
-        [55, 82.4, 110].forEach((frequency, index) => {
-          const oscillator = context.createOscillator();
-          oscillator.type = index === 1 ? "square" : "sawtooth";
-          oscillator.frequency.setValueAtTime(frequency, context.currentTime);
-          oscillator.frequency.exponentialRampToValueAtTime(
-            frequency * 0.55,
-            context.currentTime + 1.1
-          );
-          oscillator.connect(gain);
-          oscillator.start(context.currentTime + index * 0.05);
-          oscillator.stop(context.currentTime + 1.2);
-        });
-      }
-
-      function activate() {
-        if (activated) return;
-        activated = true;
-        enterPhase(3);
-        screen.classList.remove("activated");
-        void screen.offsetWidth;
-        screen.classList.add("activated");
-        playWarningTone();
-
-        window.setTimeout(() => {
-          screen.classList.remove("activated");
-          activated = false;
-        }, 1900);
-      }
-
-      window.setTimeout(() => enterPhase(1), 6000);
-      window.setTimeout(() => enterPhase(2), 12000);
-      window.setTimeout(() => enterPhase(3), 20000);
-
-      startButton.addEventListener("click", activate);
-      window.addEventListener("keydown", (event) => {
-        if (event.code === "Space" || event.code === "Enter") {
-          event.preventDefault();
-          activate();
-        }
-      });
-    </script>
   </body>
 </html>
