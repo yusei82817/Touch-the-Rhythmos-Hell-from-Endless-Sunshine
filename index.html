@@ -111,6 +111,7 @@
         background: rgba(23,24,27,.88);
         box-shadow: 0 10px 30px rgba(0,0,0,.24);
         backdrop-filter: blur(12px);
+        pointer-events: auto;
       }
 
       .mode-switch button {
@@ -562,6 +563,10 @@
     </style>
   </head>
   <body class="mode-company">
+    <div class="mode-switch" aria-label="サイト切り替え">
+      <button id="company-mode" type="button" class="active">COMPANY</button>
+      <button id="game-mode" type="button">GAME HP</button>
+    </div>
     <main class="screen" id="screen">
       <header class="topbar">
         <span>RHYTHMOS CLUB // VOL.01</span>
@@ -570,10 +575,6 @@
           <a href="#track-label">RELEASES</a>
           <a href="#subtitle">NEWS</a>
         </nav>
-        <div class="mode-switch" aria-label="サイト切り替え">
-          <button id="company-mode" type="button" class="active">COMPANY</button>
-          <button id="game-mode" type="button">GAME HP</button>
-        </div>
         <span class="status"><i></i><span id="status-text"> GOOD VIBES ONLY</span></span>
       </header>
 
