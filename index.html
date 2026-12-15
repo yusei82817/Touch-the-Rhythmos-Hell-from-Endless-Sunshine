@@ -30,6 +30,17 @@
         transition: background 4s ease, color 4s ease;
       }
 
+      body.mode-company {
+        overflow: auto;
+        color: #17181b;
+        background: #f4f1ea;
+      }
+
+      body.mode-company::before,
+      body.mode-company::after {
+        display: none;
+      }
+
       body::before {
         content: "";
         position: fixed;
@@ -84,6 +95,43 @@
       .topbar nav a {
         color: rgba(242,240,232,.72);
         text-decoration: none;
+      }
+
+      .mode-switch {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        z-index: 30;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px;
+        border: 1px solid rgba(242,240,232,.28);
+        border-radius: 999px;
+        background: rgba(23,24,27,.88);
+        box-shadow: 0 10px 30px rgba(0,0,0,.24);
+        backdrop-filter: blur(12px);
+      }
+
+      .mode-switch button {
+        height: 38px;
+        min-width: 104px;
+        padding: 0 14px;
+        border: 1px solid rgba(242,240,232,.35);
+        border-radius: 999px;
+        color: rgba(242,240,232,.72);
+        background: transparent;
+        font-family: "Courier New", monospace;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .06em;
+        cursor: pointer;
+      }
+
+      .mode-switch button.active {
+        border-color: var(--ink);
+        color: #17181b;
+        background: #f4f1ea;
       }
 
       .topbar::after {
@@ -339,6 +387,133 @@
         background:rgba(28,20,22,.94);
       }
 
+      .company-page {
+        display: none;
+        min-height: 100vh;
+        background: #f4f1ea;
+      }
+
+      body.mode-company .company-page { display: block; }
+      body.mode-company .screen { display: none; }
+
+      body.mode-company .mode-switch {
+        border-color: rgba(23,24,27,.16);
+        background: rgba(244,241,234,.94);
+      }
+
+      body.mode-company .mode-switch button {
+        border-color: rgba(23,24,27,.24);
+        color: #67666a;
+      }
+
+      body.mode-company .mode-switch button.active {
+        border-color: #17181b;
+        color: #fff;
+        background: #17181b;
+      }
+
+      .company-page .topbar {
+        color: #17181b;
+      }
+
+      .company-hero {
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 58% 42%;
+        padding-top: 76px;
+      }
+
+      .company-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 7vw;
+        border-right: 1px solid rgba(23,24,27,.13);
+      }
+
+      .company-copy .eyebrow {
+        color: #bd2d32;
+      }
+
+      .company-copy h2 {
+        max-width: 760px;
+        margin: 0;
+        font-size: clamp(52px,7vw,104px);
+        line-height: 1;
+        letter-spacing: -.055em;
+      }
+
+      .company-copy h2 em {
+        display: block;
+        color: #bd2d32;
+        font-family: Georgia, serif;
+        font-weight: 400;
+      }
+
+      .company-copy p {
+        max-width: 620px;
+        margin: 30px 0 0;
+        color: #67666a;
+        font-size: clamp(15px,1.3vw,20px);
+        line-height: 1.9;
+      }
+
+      .company-visual {
+        position: relative;
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background:
+          linear-gradient(rgba(23,24,27,.07) 1px,transparent 1px),
+          linear-gradient(90deg,rgba(23,24,27,.07) 1px,transparent 1px),
+          #e8e4d9;
+        background-size: 36px 36px;
+      }
+
+      .company-signal {
+        width: min(32vw,430px);
+        aspect-ratio: 1;
+        border: 1px solid rgba(23,24,27,.24);
+        border-radius: 50%;
+      }
+
+      .company-signal::before {
+        content: "";
+        display: block;
+        width: 72%;
+        height: 72%;
+        margin: 14%;
+        border: 1px solid rgba(189,45,50,.7);
+        border-radius: 50%;
+      }
+
+      .company-signal::after {
+        content: "";
+        position: absolute;
+        width: 38%;
+        aspect-ratio: 1;
+        margin: -55% 31%;
+        border-radius: 50%;
+        background: #bd2d32;
+      }
+
+      .company-section {
+        display: grid;
+        grid-template-columns: repeat(3,1fr);
+        border-top: 1px solid rgba(23,24,27,.13);
+      }
+
+      .company-card {
+        min-height: 220px;
+        padding: 34px;
+        border-right: 1px solid rgba(23,24,27,.13);
+      }
+
+      .company-card:last-child { border-right: 0; }
+      .company-card span { color:#bd2d32; font-family:"Courier New",monospace; font-size:11px; }
+      .company-card h3 { margin:48px 0 12px; }
+      .company-card p { margin:0; color:#67666a; line-height:1.8; }
+
       @keyframes record-spin { to { rotate:360deg; } }
       @keyframes note-drop {
         0% { top:-12px; opacity:0; }
@@ -360,6 +535,7 @@
         .topbar { top:20px; }
         .topbar nav { display:none; }
         .status { display:none; }
+        .mode-switch { right:16px; bottom:16px; }
         .main { grid-template-columns:58% 42%; padding-inline:5vw; }
         .copy { padding-left:0; }
         h1 { font-size:clamp(48px,15vw,72px); }
@@ -368,6 +544,13 @@
         .character { width:38vw; height:auto; }
         .track-card { width:100%; grid-template-columns:42px minmax(0,1fr) auto; gap:7px; }
         .record-art { width:42px; }
+        .company-hero { grid-template-columns:1fr; padding-top:64px; }
+        .company-copy { min-height:520px; padding:54px 24px; border-right:0; }
+        .company-copy h2 { font-size:clamp(48px,15vw,72px); }
+        .company-visual { min-height:360px; }
+        .company-signal { width:280px; }
+        .company-section { grid-template-columns:1fr; }
+        .company-card { border-right:0; border-bottom:1px solid rgba(23,24,27,.13); }
       }
 
       @media (prefers-reduced-motion:reduce) {
@@ -378,7 +561,7 @@
       }
     </style>
   </head>
-  <body>
+  <body class="mode-company">
     <main class="screen" id="screen">
       <header class="topbar">
         <span>RHYTHMOS CLUB // VOL.01</span>
@@ -387,6 +570,10 @@
           <a href="#track-label">RELEASES</a>
           <a href="#subtitle">NEWS</a>
         </nav>
+        <div class="mode-switch" aria-label="サイト切り替え">
+          <button id="company-mode" type="button" class="active">COMPANY</button>
+          <button id="game-mode" type="button">GAME HP</button>
+        </div>
         <span class="status"><i></i><span id="status-text"> GOOD VIBES ONLY</span></span>
       </header>
 
@@ -451,16 +638,73 @@
           </svg>
         </div>
       </section>
+    </main>
 
+    <main class="company-page" aria-label="会社サイト">
+      <section class="company-hero">
+        <div class="company-copy">
+          <p class="eyebrow">RHYTHMOS CORPORATION</p>
+          <h2>音の可能性を、<em>社会の設計へ。</em></h2>
+          <p>
+            インバーディ・ソーシーエで、
+            新たな世界の可能性を広げます
+          </p>
+        </div>
+        <div class="company-visual" aria-label="抽象的な企業ビジュアル">
+          <div class="company-signal"></div>
+        </div>
+      </section>
+      <section class="company-section" aria-label="事業内容">
+        <article class="company-card">
+          <span>01 / EXPERIENCE</span>
+          <h3>体験コンテンツ開発</h3>
+          <p>柔軟な発想由来の演出による未体験をお届けします</p>
+        </article>
+        <article class="company-card">
+          <span>02 / TECHNOLOGY</span>
+          <h3>ゲーム開発技術</h3>
+          <p>外部ライブラリを使用し、多種多様な開発に力を入れています</p>
+        </article>
+        <article class="company-card">
+          <span>03 / CREATIVE</span>
+          <h3>ブランド体験設計</h3>
+          <p>ブランドの世界観を演出とデザインで設計し、多様な領域へ展開します。</p>
+        </article>
+      </section>
     </main>
 
     <script>
       let phase = 0;
+      let phaseTimers = [];
+      const companyMode = document.getElementById("company-mode");
+      const gameMode = document.getElementById("game-mode");
+
+      function setMode(mode) {
+        document.body.classList.toggle("mode-company", mode === "company");
+        companyMode.classList.toggle("active", mode === "company");
+        gameMode.classList.toggle("active", mode === "game");
+        if (mode === "game") {
+          phase = 0;
+          document.body.classList.remove("phase-one","phase-two","phase-three");
+          phaseTimers.forEach(clearTimeout);
+          phaseTimers = [];
+          phaseTimers.push(window.setTimeout(() => enterPhase(1),6000));
+          phaseTimers.push(window.setTimeout(() => enterPhase(2),12000));
+          phaseTimers.push(window.setTimeout(() => enterPhase(3),20000));
+        } else {
+          phaseTimers.forEach(clearTimeout);
+          phaseTimers = [];
+        }
+      }
+
+      companyMode.addEventListener("click", () => setMode("company"));
+      gameMode.addEventListener("click", () => setMode("game"));
 
       function enterPhase(nextPhase) {
+        if (document.body.classList.contains("mode-company")) return;
         if (nextPhase <= phase) return;
         phase = nextPhase;
-        document.body.className = "";
+        document.body.classList.remove("phase-one","phase-two","phase-three");
         document.body.classList.add(["", "phase-one", "phase-two", "phase-three"][phase]);
 
         if (phase === 1) {
@@ -488,9 +732,6 @@
         }
       }
 
-      window.setTimeout(() => enterPhase(1), 6000);
-      window.setTimeout(() => enterPhase(2), 12000);
-      window.setTimeout(() => enterPhase(3), 20000);
     </script>
   </body>
 </html>
