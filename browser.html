@@ -225,6 +225,15 @@
       }
 
       .browser-note strong { color: var(--teal); }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0,0,0,0);
+        white-space: nowrap;
+      }
+
       @media (max-width: 850px) {
         .browser-layout { grid-template-columns: minmax(0,1fr); }
         .browser-side { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid var(--line); border-left: 0; }
@@ -396,11 +405,11 @@
       function addressToUrl(value) {
         const input = value.trim();
         if (!input) throw new Error("URLまたは検索語を入力してください。");
-        if (/^https?:\\/\\//i.test(input)) return normalizeUrl(input);
-        const looksLikeHost = !/\\s/.test(input) &&
-          (/^(localhost|(?:[\\w-]+\\.)+[a-z]{2,})(?::\\d+)?(?:\\/.*)?$/i.test(input) || /^\\d{1,3}(?:\\.\\d{1,3}){3}(?::\\d+)?(?:\\/.*)?$/.test(input));
+        if (/^https?:\/\//i.test(input)) return normalizeUrl(input);
+        const looksLikeHost = !/\s/.test(input) &&
+          (/^(localhost|(?:[\w-]+\.)+[a-z]{2,})(?::\d+)?(?:\/.*)?$/i.test(input) || /^\d{1,3}(?:\.\d{1,3}){3}(?::\d+)?(?:\/.*)?$/.test(input));
         if (looksLikeHost) return normalizeUrl(`https://${input}`);
-        if (/^[a-z][a-z\\d+.-]*:/i.test(input)) throw new Error("安全のためHTTPまたはHTTPS以外のURLは開けません。");
+        if (/^[a-z][a-z\d+.-]*:/i.test(input)) throw new Error("安全のためHTTPまたはHTTPS以外のURLは開けません。");
         return searchUrl(input);
       }
 
