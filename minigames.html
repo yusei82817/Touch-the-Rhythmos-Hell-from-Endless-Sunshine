@@ -1,0 +1,1260 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090b">
+    <title>MINI ARCADE / NEXUS WORLD: ZERO</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #09090b;
+        --panel: #151316;
+        --panel-2: #20191c;
+        --line: rgba(232, 225, 216, .14);
+        --ink: #f0ece5;
+        --muted: #a79e99;
+        --red: #bd3038;
+        --red-bright: #f35b63;
+        --green: #5de0a1;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 75% 0, rgba(125, 22, 32, .22), transparent 34rem),
+          linear-gradient(135deg, #09090b, #100e10 56%, #09090b);
+        font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      }
+
+      a { color: inherit; }
+
+      .site-header {
+        min-height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 14px max(4vw, 20px);
+        border-bottom: 1px solid var(--line);
+        background: rgba(8, 8, 10, .86);
+      }
+
+      .brand {
+        font: 700 12px "Courier New", monospace;
+        letter-spacing: .18em;
+        text-decoration: none;
+      }
+
+      .back-link {
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        font: 11px "Courier New", monospace;
+        letter-spacing: .1em;
+        text-decoration: none;
+      }
+
+      .page {
+        width: min(1240px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 46px 0 90px;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: var(--red-bright);
+        font: 700 11px "Courier New", monospace;
+        letter-spacing: .22em;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(36px, 6vw, 72px);
+        line-height: .96;
+        letter-spacing: -.055em;
+      }
+
+      h1 span {
+        display: block;
+        margin-top: 12px;
+        color: #b7aca5;
+        font: 400 .28em "Courier New", monospace;
+        letter-spacing: .16em;
+      }
+
+      .intro {
+        max-width: 700px;
+        margin: 18px 0 36px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .section-label {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        margin: 0 0 14px;
+      }
+
+      .section-label h2 {
+        margin: 0;
+        font: 700 13px "Courier New", monospace;
+        letter-spacing: .15em;
+      }
+
+      .section-label p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .game-menu {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 9px;
+        margin-bottom: 26px;
+      }
+
+      .game-choice {
+        min-height: 64px;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: linear-gradient(145deg, rgba(43, 30, 34, .82), rgba(17, 15, 17, .9));
+        text-align: left;
+        cursor: pointer;
+        transition: border-color .16s ease, transform .16s ease, background .16s ease;
+      }
+
+      .game-choice:hover { transform: translateY(-2px); border-color: rgba(243, 91, 99, .65); }
+      .game-choice[aria-pressed="true"] { border-color: var(--red-bright); background: #35191d; }
+
+      .game-choice small {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--red-bright);
+        font: 10px "Courier New", monospace;
+      }
+
+      .game-choice span { font-size: 12px; font-weight: 700; }
+
+      .game-panel {
+        overflow: hidden;
+        border: 1px solid rgba(243, 91, 99, .3);
+        background: linear-gradient(145deg, rgba(29, 23, 26, .96), rgba(14, 13, 15, .98));
+        box-shadow: 0 25px 80px rgba(0, 0, 0, .35);
+      }
+
+      .game-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .game-heading h2 {
+        margin: 0;
+        font-size: clamp(18px, 3vw, 26px);
+      }
+
+      .game-number {
+        color: var(--red-bright);
+        font: 12px "Courier New", monospace;
+      }
+
+      .game-instructions {
+        margin: 0;
+        padding: 16px 24px 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.7;
+      }
+
+      .game-status {
+        min-height: 26px;
+        margin: 0;
+        padding: 14px 24px 0;
+        color: #f2b5ae;
+        font: 13px/1.6 "Courier New", monospace;
+      }
+
+      .play-area {
+        min-height: 270px;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 16px;
+        padding: 24px;
+      }
+
+      button, input, select {
+        font: inherit;
+      }
+
+      .action-button, .choice-button {
+        min-height: 42px;
+        padding: 0 18px;
+        border: 1px solid rgba(243, 91, 99, .65);
+        color: var(--ink);
+        background: #4a1b21;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .action-button:hover, .choice-button:hover { background: #70252d; }
+      button:disabled { cursor: not-allowed; opacity: .5; }
+
+      .button-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 9px;
+      }
+
+      .game-input {
+        width: min(260px, 100%);
+        height: 44px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: #09090b;
+      }
+
+      .large-number {
+        color: var(--red-bright);
+        font: 700 clamp(38px, 8vw, 72px) "Courier New", monospace;
+      }
+
+      .reaction-button {
+        width: min(480px, 100%);
+        min-height: 150px;
+        border: 1px solid var(--line);
+        color: white;
+        background: #262024;
+        font-size: 18px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .reaction-button.go { color: #07180f; background: var(--green); }
+
+      .target-grid, .mole-grid, .lights-grid, .mines-grid {
+        display: grid;
+        gap: 6px;
+      }
+
+      .target-grid { grid-template-columns: repeat(5, 48px); }
+      .mole-grid { grid-template-columns: repeat(4, 58px); }
+      .target-cell, .mole-cell {
+        width: 48px;
+        height: 48px;
+        border: 1px solid var(--line);
+        background: #171417;
+        cursor: pointer;
+      }
+      .mole-cell { width: 58px; height: 58px; border-radius: 50%; }
+      .target-cell.is-target { border-color: var(--red-bright); background: #c7333b; box-shadow: 0 0 20px rgba(243, 91, 99, .4); }
+      .mole-cell.is-mole { background: #dc644c; box-shadow: inset 0 0 0 8px #3a2020; }
+
+      .simon-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 100px);
+        gap: 10px;
+      }
+      .simon-pad { width: 100px; height: 78px; border: 1px solid rgba(255,255,255,.2); opacity: .7; cursor: pointer; }
+      .simon-pad[data-color="0"] { background: #287c52; }
+      .simon-pad[data-color="1"] { background: #9c2a35; }
+      .simon-pad[data-color="2"] { background: #b08023; }
+      .simon-pad[data-color="3"] { background: #315a9a; }
+      .simon-pad.active { opacity: 1; box-shadow: 0 0 26px white; }
+
+      .board-3 {
+        display: grid;
+        grid-template-columns: repeat(3, 74px);
+        gap: 5px;
+      }
+      .board-3 button { width: 74px; height: 74px; border: 1px solid var(--line); background: #100e10; color: var(--ink); font-size: 28px; }
+
+      .letter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; max-width: 560px; }
+      .letter-row button { width: 34px; height: 34px; border: 1px solid var(--line); color: var(--ink); background: #191619; cursor: pointer; }
+      .letter-row button:disabled { opacity: .28; }
+      .word-display { color: var(--ink); font: 700 26px "Courier New", monospace; letter-spacing: .22em; }
+
+      .memory-grid { display: grid; grid-template-columns: repeat(4, 66px); gap: 8px; }
+      .memory-card { width: 66px; height: 62px; border: 1px solid var(--line); color: white; background: #302126; font-size: 22px; cursor: pointer; }
+      .memory-card.matched { color: var(--green); border-color: var(--green); }
+
+      .lights-grid { grid-template-columns: repeat(5, 44px); }
+      .lights-cell { width: 44px; height: 44px; border: 1px solid #44393d; background: #111; cursor: pointer; }
+      .lights-cell.on { background: #c13a40; box-shadow: 0 0 13px rgba(193,58,64,.55); }
+
+      .sliding-grid { display: grid; grid-template-columns: repeat(3, 68px); gap: 6px; }
+      .sliding-grid button { width: 68px; height: 68px; border: 1px solid var(--line); color: var(--ink); background: #392329; font-size: 22px; cursor: pointer; }
+      .sliding-grid button.blank { background: #09090b; border-style: dashed; }
+
+      .mines-grid { grid-template-columns: repeat(8, 34px); gap: 3px; }
+      .mine-cell { width: 34px; height: 34px; padding: 0; border: 1px solid #51474a; color: var(--ink); background: #2a2528; font: 700 12px "Courier New", monospace; cursor: pointer; }
+      .mine-cell.revealed { background: #131214; cursor: default; }
+      .mine-cell.flagged { color: #ff777d; }
+
+      .odd-grid { display: grid; grid-template-columns: repeat(5, 52px); gap: 7px; }
+      .odd-cell { width: 52px; height: 52px; border: 0; cursor: pointer; }
+
+      .snake-grid { display: grid; grid-template-columns: repeat(12, 20px); gap: 2px; padding: 8px; background: #08090a; border: 1px solid var(--line); }
+      .snake-cell { width: 20px; height: 20px; background: #1b181b; }
+      .snake-cell.body { background: #70b987; }
+      .snake-cell.head { background: #d3ef9d; }
+      .snake-cell.food { background: #e34750; border-radius: 50%; }
+      .snake-controls { display: grid; grid-template-columns: repeat(3, 48px); gap: 4px; }
+      .snake-controls button { width: 48px; height: 38px; border: 1px solid var(--line); color: white; background: #272024; }
+      .snake-controls button:nth-child(1) { grid-column: 2; }
+
+      .status-footer {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 14px 24px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font: 10px "Courier New", monospace;
+        letter-spacing: .08em;
+      }
+
+      @media (max-width: 900px) {
+        .game-menu { grid-template-columns: repeat(4, minmax(0,1fr)); }
+      }
+
+      @media (max-width: 600px) {
+        .page { width: min(100% - 24px, 520px); padding-top: 30px; }
+        .site-header { padding-inline: 14px; }
+        .game-menu { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 7px; }
+        .game-choice { min-height: 58px; }
+        .game-heading { padding: 16px; }
+        .game-instructions, .game-status { padding-inline: 16px; }
+        .play-area { min-height: 250px; padding: 18px 10px; }
+        .status-footer { padding-inline: 16px; }
+        .target-grid { grid-template-columns: repeat(5, 42px); }
+        .target-cell { width: 42px; height: 42px; }
+        .mines-grid { grid-template-columns: repeat(8, min(34px, 9vw)); }
+        .mine-cell { width: min(34px, 9vw); height: min(34px, 9vw); }
+        .snake-grid { grid-template-columns: repeat(12, min(20px, 4.5vw)); gap: 1px; }
+        .snake-cell { width: min(20px, 4.5vw); height: min(20px, 4.5vw); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .001ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">NEXUS WORLD: ZERO / MINI ARCADE</a>
+      <a class="back-link" href="index.html">← BACK TO SITE</a>
+    </header>
+
+    <main class="page">
+      <p class="eyebrow">NEXUS WORLD // SIDE ACTIVITIES</p>
+      <h1>MINI ARCADE<span>20 SMALL GAMES / ONE PAGE</span></h1>
+      <p class="intro">好きなミニゲームを選んでプレイ。ほとんどのゲームはマウス・タッチ対応、スネークは画面ボタンでも操作できます。</p>
+
+      <section aria-labelledby="catalog-title">
+        <div class="section-label">
+          <h2 id="catalog-title">GAME SELECT / 20</h2>
+          <p>番号を選択すると下のプレイエリアが切り替わります。</p>
+        </div>
+        <div class="game-menu" id="game-menu"></div>
+      </section>
+
+      <section class="game-panel" aria-labelledby="game-title">
+        <header class="game-heading">
+          <h2 id="game-title">REACTION TEST</h2>
+          <span class="game-number" id="game-number">01 / 20</span>
+        </header>
+        <p class="game-instructions" id="game-instructions"></p>
+        <p class="game-status" id="game-status" role="status" aria-live="polite"></p>
+        <div class="play-area" id="play-area"></div>
+        <footer class="status-footer">
+          <span>LOCAL PLAY / NO SIGN-IN</span>
+          <span>ESC: SELECT A GAME</span>
+        </footer>
+      </section>
+    </main>
+
+    <script>
+      const definitions = [
+        ["reaction", "Reaction Test", "合図が出たらすぐ押す反射神経テスト。"],
+        ["target", "Target Rush", "制限時間内に赤いターゲットをクリック。"],
+        ["sequence", "Sequence Recall", "色の順番を覚えて同じ順に入力。"],
+        ["guess", "Number Hunt", "1〜100の数字をヒントを頼りに当てる。"],
+        ["higher", "Higher / Lower", "次のカードが上か下かを予想。"],
+        ["rps", "Rock Paper Scissors", "先に3勝したほうが勝ち。"],
+        ["tictactoe", "Tic-Tac-Toe", "CPUより先に3つ並べよう。"],
+        ["hangman", "Hangman", "文字を選んで隠された英単語を当てる。"],
+        ["scramble", "Word Scramble", "並び替えられた英単語を元に戻す。"],
+        ["math", "Math Sprint", "30秒で計算問題に挑戦。"],
+        ["typing", "Typing Sprint", "表示された単語を時間内に入力。"],
+        ["color", "Color Match", "文字ではなく、文字色を選ぶ。"],
+        ["mole", "Whack-a-Mole", "出現するターゲットを叩こう。"],
+        ["memory", "Memory Pairs", "カードをめくって6組のペアを探す。"],
+        ["lights", "Lights Out", "隣接マスも反転するライトを消す。"],
+        ["sliding", "Sliding Puzzle", "数字タイルを1から順に並べる。"],
+        ["mines", "Minesweeper", "地雷を避けて安全なマスを開ける。"],
+        ["mastermind", "Code Breaker", "4桁のコードを10回以内に解読。"],
+        ["odd", "Odd One Out", "色の違う1マスを見つける。"],
+        ["snake", "Snake", "矢印キーまたは画面ボタンで餌を集める。"]
+      ];
+
+      const menu = document.getElementById("game-menu");
+      const playArea = document.getElementById("play-area");
+      const gameTitle = document.getElementById("game-title");
+      const gameNumber = document.getElementById("game-number");
+      const instructions = document.getElementById("game-instructions");
+      const gameStatus = document.getElementById("game-status");
+      let selectedId = "reaction";
+      let state = {};
+      let gameTimeouts = [];
+      let gameIntervals = [];
+      let snakeDirection = "right";
+
+      menu.innerHTML = definitions.map(([id, title], index) =>
+        `<button class="game-choice" type="button" data-game="${id}" aria-pressed="${id === selectedId}"><small>${String(index + 1).padStart(2, "0")} / ARCADE</small><span>${title}</span></button>`
+      ).join("");
+
+      const later = (callback, delay) => {
+        const timer = window.setTimeout(callback, delay);
+        gameTimeouts.push(timer);
+        return timer;
+      };
+
+      const every = (callback, delay) => {
+        const timer = window.setInterval(callback, delay);
+        gameIntervals.push(timer);
+        return timer;
+      };
+
+      function clearGameTimers() {
+        gameTimeouts.forEach(window.clearTimeout);
+        gameIntervals.forEach(window.clearInterval);
+        gameTimeouts = [];
+        gameIntervals = [];
+      }
+
+      function setStatus(message) {
+        gameStatus.textContent = message;
+      }
+
+      function setBoard(markup) {
+        playArea.innerHTML = markup;
+      }
+
+      function button(action, label, extra = "") {
+        return `<button class="action-button" type="button" data-action="${action}" ${extra}>${label}</button>`;
+      }
+
+      function form(inputMarkup, action, submitLabel) {
+        return `<form class="button-row" data-submit="${action}">${inputMarkup}<button class="action-button" type="submit">${submitLabel}</button></form>`;
+      }
+
+      function choose(max) {
+        return Math.floor(Math.random() * max);
+      }
+
+      function selectGame(id) {
+        const definition = definitions.find(game => game[0] === id);
+        const game = games[id];
+        if (!definition || !game) return;
+        clearGameTimers();
+        selectedId = id;
+        state = {};
+        snakeDirection = "right";
+        menu.querySelectorAll("[data-game]").forEach(card => {
+          card.setAttribute("aria-pressed", String(card.dataset.game === id));
+        });
+        gameTitle.textContent = definition[1];
+        gameNumber.textContent = `${String(definitions.findIndex(item => item[0] === id) + 1).padStart(2, "0")} / 20`;
+        instructions.textContent = definition[2];
+        setStatus("準備完了。ゲームを始めてください。");
+        game.start();
+      }
+
+      menu.addEventListener("click", event => {
+        const card = event.target.closest("[data-game]");
+        if (card) selectGame(card.dataset.game);
+      });
+
+      playArea.addEventListener("click", event => {
+        if (event.button !== 0) return;
+        const control = event.target.closest("[data-action]");
+        if (control) games[selectedId].action?.(control.dataset.action, control);
+      });
+
+      playArea.addEventListener("submit", event => {
+        const gameForm = event.target.closest("[data-submit]");
+        if (!gameForm) return;
+        event.preventDefault();
+        games[selectedId].submit?.(gameForm.dataset.submit, new FormData(gameForm));
+      });
+
+      playArea.addEventListener("contextmenu", event => {
+        const cell = event.target.closest("[data-mine]");
+        if (!cell || selectedId !== "mines" || state.over) return;
+        event.preventDefault();
+        games.mines.toggleFlag(Number(cell.dataset.mine));
+      });
+
+      const games = {
+        reaction: {
+          start() {
+            state = { phase: "idle", startedAt: 0 };
+            this.render();
+          },
+          render() {
+            const text = state.phase === "waiting" ? "WAIT FOR GREEN…" : state.phase === "go" ? "CLICK NOW!" : "START";
+            setBoard(`<button class="reaction-button ${state.phase === "go" ? "go" : ""}" type="button" data-action="${state.phase === "idle" || state.phase === "done" ? "arm-reaction" : "reaction-click"}">${text}</button>`);
+          },
+          action(action) {
+            if (action === "arm-reaction") {
+              state.phase = "waiting";
+              this.render();
+              setStatus("合図が出るまで待ってください。");
+              later(() => {
+                if (selectedId !== "reaction" || state.phase !== "waiting") return;
+                state.phase = "go";
+                state.startedAt = performance.now();
+                this.render();
+                setStatus("今！");
+              }, 900 + choose(2400));
+            } else if (action === "reaction-click") {
+              if (state.phase === "waiting") {
+                clearGameTimers();
+                state.phase = "done";
+                this.render();
+                setStatus("早すぎます。もう一度試してください。");
+              } else if (state.phase === "go") {
+                const ms = Math.round(performance.now() - state.startedAt);
+                state.phase = "done";
+                this.render();
+                setStatus(`反応時間: ${ms} ms`);
+              }
+            }
+          }
+        },
+
+        target: {
+          start() {
+            state = { running: false, score: 0, seconds: 15, target: choose(25) };
+            this.render();
+          },
+          render() {
+            setBoard(`${!state.running ? button("start-target", "15秒チャレンジ開始") : ""}
+              <div class="target-grid">${Array.from({ length: 25 }, (_, index) =>
+                `<button class="target-cell ${state.running && index === state.target ? "is-target" : ""}" type="button" data-action="hit-target" data-cell="${index}" aria-label="マス ${index + 1}"></button>`
+              ).join("")}</div>`);
+          },
+          action(action, control) {
+            if (action === "start-target") {
+              state = { running: true, score: 0, seconds: 15, target: choose(25) };
+              this.render();
+              setStatus("15秒間でターゲットを押してください。");
+              every(() => {
+                state.seconds -= 1;
+                if (state.seconds <= 0) {
+                  state.running = false;
+                  clearGameTimers();
+                  this.render();
+                  setStatus(`終了！スコア: ${state.score}`);
+                } else setStatus(`残り ${state.seconds} 秒 / スコア ${state.score}`);
+              }, 1000);
+            } else if (action === "hit-target" && state.running && Number(control.dataset.cell) === state.target) {
+              state.score += 1;
+              state.target = choose(25);
+              this.render();
+            }
+          }
+        },
+
+        sequence: {
+          start() {
+            state = { sequence: [choose(4)], position: 0, phase: "show", round: 1 };
+            this.showSequence();
+          },
+          showSequence() {
+            state.phase = "show";
+            state.position = 0;
+            const labels = ["緑", "赤", "黄", "青"];
+            setBoard(`<p>順番を覚えてください</p><p class="large-number">${state.sequence.map(index => labels[index]).join(" → ")}</p><div class="simon-grid">${labels.map((_, index) => `<button class="simon-pad" type="button" disabled data-color="${index}"></button>`).join("")}</div>`);
+            setStatus(`ラウンド ${state.round}`);
+            later(() => {
+              if (selectedId !== "sequence") return;
+              state.phase = "input";
+              this.renderInput();
+            }, Math.min(3000, 700 + state.sequence.length * 350));
+          },
+          renderInput() {
+            setBoard(`<p>同じ順番で押してください (${state.position + 1}/${state.sequence.length})</p><div class="simon-grid">${[0,1,2,3].map(index => `<button class="simon-pad" type="button" data-action="sequence-color" data-color="${index}" aria-label="色 ${index + 1}"></button>`).join("")}</div>`);
+          },
+          action(action, control) {
+            if (action === "restart-sequence") return this.start();
+            if (action !== "sequence-color" || state.phase !== "input") return;
+            if (Number(control.dataset.color) !== state.sequence[state.position]) {
+              state.phase = "done";
+              setStatus(`不正解。到達ラウンド: ${state.round}`);
+              setBoard(`${button("restart-sequence", "もう一度")}<p class="large-number">${state.round}</p>`);
+              return;
+            }
+            state.position += 1;
+            if (state.position === state.sequence.length) {
+              state.round += 1;
+              state.sequence.push(choose(4));
+              later(() => { if (selectedId === "sequence") this.showSequence(); }, 500);
+              setStatus("正解！");
+            } else this.renderInput();
+          }
+        },
+
+        guess: {
+          start() {
+            state = { secret: 1 + choose(100), attempts: 0, done: false };
+            this.render();
+          },
+          render() {
+            setBoard(`${state.done ? "" : form('<input class="game-input" name="guess" type="number" min="1" max="100" required placeholder="1〜100">', "submit-guess", "予想")}
+              <p>試行回数: ${state.attempts}</p>${state.done ? button("restart-guess", "新しい数字") : ""}`);
+          },
+          submit(action, data) {
+            if (action !== "submit-guess" || state.done) return;
+            const guess = Number(data.get("guess"));
+            if (!Number.isInteger(guess) || guess < 1 || guess > 100) {
+              setStatus("1〜100の整数を入力してください。");
+              return;
+            }
+            state.attempts += 1;
+            if (guess === state.secret) {
+              state.done = true;
+              setStatus(`正解！${state.attempts}回で当たりました。`);
+            } else setStatus(guess < state.secret ? "もっと大きい数字です。" : "もっと小さい数字です。");
+            this.render();
+          },
+          action(action) {
+            if (action === "restart-guess") this.start();
+          }
+        },
+
+        higher: {
+          start() {
+            state = { current: 1 + choose(13), streak: 0 };
+            this.render();
+          },
+          render() {
+            setBoard(`<p class="large-number">${state.current}</p><p>次のカードは？</p><div class="button-row">${button("higher-up", "HIGHER")} ${button("higher-down", "LOWER")}</div><p>連続正解: ${state.streak}</p>`);
+          },
+          action(action) {
+            if (!["higher-up", "higher-down"].includes(action)) return;
+            const next = 1 + choose(13);
+            const correct = next === state.current || (action === "higher-up" ? next > state.current : next < state.current);
+            state.streak = correct ? state.streak + (next === state.current ? 0 : 1) : 0;
+            const message = next === state.current ? "同じ数字でした。" : correct ? "正解！" : "残念。連続数がリセットされました。";
+            state.current = next;
+            this.render();
+            setStatus(`${message} 次のカード: ${next}`);
+          }
+        },
+
+        rps: {
+          start() {
+            state = { player: 0, cpu: 0, done: false };
+            this.render();
+          },
+          render() {
+            setBoard(`<p>あなた ${state.player} - ${state.cpu} CPU（先に3勝）</p><div class="button-row">${button("rps-rock", "✊ グー")} ${button("rps-paper", "✋ パー")} ${button("rps-scissors", "✌ チョキ")}</div>${state.done ? button("restart-rps", "再戦") : ""}`);
+          },
+          action(action) {
+            if (action === "restart-rps") return this.start();
+            if (state.done || !action.startsWith("rps-")) return;
+            const names = ["グー", "パー", "チョキ"];
+            const player = ["rps-rock", "rps-paper", "rps-scissors"].indexOf(action);
+            const cpu = choose(3);
+            const playerWins = (player - cpu + 3) % 3 === 1;
+            if (player !== cpu) {
+              if (playerWins) state.player += 1;
+              else state.cpu += 1;
+            }
+            state.done = state.player === 3 || state.cpu === 3;
+            this.render();
+            setStatus(player === cpu ? `引き分け: ${names[player]}。` : `${names[player]} vs ${names[cpu]} / ${playerWins ? "あなたの勝ち" : "CPUの勝ち"}`);
+            if (state.done) setStatus(state.player === 3 ? "あなたの勝利！" : "CPUの勝利。もう一度挑戦。");
+          }
+        },
+
+        tictactoe: {
+          start() {
+            state = { cells: Array(9).fill(""), done: false };
+            this.render();
+          },
+          winner(cells) {
+            const lines = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+            return lines.map(line => line.every(index => cells[index] && cells[index] === cells[line[0]]) ? cells[line[0]] : "").find(Boolean) || "";
+          },
+          render() {
+            setBoard(`<div class="board-3">${state.cells.map((cell, index) => `<button type="button" data-action="ttt-move" data-cell="${index}" ${cell || state.done ? "disabled" : ""}>${cell}</button>`).join("")}</div>${state.done ? button("restart-ttt", "もう一局") : ""}`);
+          },
+          action(action, control) {
+            if (action === "restart-ttt") return this.start();
+            if (action !== "ttt-move" || state.done) return;
+            const index = Number(control.dataset.cell);
+            if (state.cells[index]) return;
+            state.cells[index] = "X";
+            if (this.winner(state.cells) === "X") {
+              state.done = true;
+              setStatus("あなたの勝ち！");
+            } else if (state.cells.every(Boolean)) {
+              state.done = true;
+              setStatus("引き分けです。");
+            } else {
+              const empty = state.cells.map((value, i) => value ? -1 : i).filter(i => i >= 0);
+              const winningMove = this.findMove("O");
+              const blockingMove = this.findMove("X");
+              const cpuMove = winningMove ?? blockingMove ?? empty[choose(empty.length)];
+              state.cells[cpuMove] = "O";
+              if (this.winner(state.cells) === "O") {
+                state.done = true;
+                setStatus("CPUの勝ち。");
+              } else if (state.cells.every(Boolean)) {
+                state.done = true;
+                setStatus("引き分けです。");
+              } else setStatus("あなたの番です。");
+            }
+            this.render();
+          },
+          findMove(symbol) {
+            for (let index = 0; index < 9; index += 1) {
+              if (state.cells[index]) continue;
+              state.cells[index] = symbol;
+              const wins = this.winner(state.cells) === symbol;
+              state.cells[index] = "";
+              if (wins) return index;
+            }
+            return null;
+          }
+        },
+
+        hangman: {
+          words: ["NEXUS", "SHADOW", "SIGNAL", "PLANET", "GHOST", "MYSTERY"],
+          start() {
+            state = { word: this.words[choose(this.words.length)], guessed: [], mistakes: 0, done: false };
+            this.render();
+          },
+          render() {
+            const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            const display = [...state.word].map(letter => state.guessed.includes(letter) ? letter : "_").join(" ");
+            setBoard(`<p class="word-display">${display}</p><p>ミス: ${state.mistakes}/6</p><div class="letter-row">${[...alphabet].map(letter => `<button type="button" data-action="hang-letter" data-letter="${letter}" ${state.guessed.includes(letter) || state.done ? "disabled" : ""}>${letter}</button>`).join("")}</div>${state.done ? button("restart-hangman", "次の単語") : ""}`);
+          },
+          action(action, control) {
+            if (action === "restart-hangman") return this.start();
+            if (action !== "hang-letter" || state.done) return;
+            const letter = control.dataset.letter;
+            state.guessed.push(letter);
+            if (!state.word.includes(letter)) state.mistakes += 1;
+            const solved = [...state.word].every(character => state.guessed.includes(character));
+            state.done = solved || state.mistakes >= 6;
+            if (state.done) setStatus(solved ? "正解！" : `ゲーム終了。答えは ${state.word}`);
+            this.render();
+          }
+        },
+
+        scramble: {
+          words: ["planet", "window", "silver", "garden", "bridge", "puzzle"],
+          start() {
+            state = { score: 0, word: "" };
+            this.nextWord();
+          },
+          nextWord() {
+            state.word = this.words[choose(this.words.length)];
+            const letters = [...state.word];
+            for (let index = letters.length - 1; index > 0; index -= 1) {
+              const swap = choose(index + 1);
+              [letters[index], letters[swap]] = [letters[swap], letters[index]];
+            }
+            if (letters.join("") === state.word) letters.push(letters.shift());
+            state.scrambled = letters.join("");
+            this.render();
+          },
+          render() {
+            setBoard(`<p class="large-number">${state.scrambled}</p>${form('<input class="game-input" name="word" type="text" autocomplete="off" required placeholder="答えを入力">', "scramble-answer", "回答")}<p>正解数: ${state.score}</p>`);
+          },
+          submit(action, data) {
+            if (action !== "scramble-answer") return;
+            if (String(data.get("word")).trim().toLowerCase() === state.word) {
+              state.score += 1;
+              setStatus("正解！");
+              this.nextWord();
+            } else setStatus("違います。もう一度。");
+          }
+        },
+
+        math: {
+          start() {
+            state = { score: 0, remaining: 30, running: false, a: 0, b: 0, op: "+" };
+            this.newQuestion();
+            this.render();
+          },
+          newQuestion() {
+            state.op = ["+", "-", "×"][choose(3)];
+            state.a = 1 + choose(state.op === "×" ? 12 : 40);
+            state.b = state.op === "×" ? 1 + choose(12) : 1 + choose(40);
+            if (state.op === "-" && state.b > state.a) [state.a, state.b] = [state.b, state.a];
+          },
+          render() {
+            setBoard(`${!state.running ? button("start-math", "30秒スタート") : ""}
+              <p class="large-number">${state.a} ${state.op} ${state.b} = ?</p>
+              ${form('<input class="game-input" name="answer" type="number" required placeholder="答え">', "math-answer", "回答")}
+              <p>正解数: ${state.score} / 残り ${state.remaining} 秒</p>`);
+          },
+          action(action) {
+            if (action !== "start-math" || state.running) return;
+            if (state.remaining <= 0) {
+              state.score = 0;
+              state.remaining = 30;
+            }
+            state.running = true;
+            this.render();
+            every(() => {
+              state.remaining -= 1;
+              if (state.remaining <= 0) {
+                clearGameTimers();
+                state.running = false;
+                setStatus(`終了！正解数: ${state.score}`);
+                this.render();
+              } else setStatus(`正解数: ${state.score} / 残り ${state.remaining} 秒`);
+            }, 1000);
+          },
+          submit(action, data) {
+            if (action !== "math-answer" || !state.running) return;
+            const expected = state.op === "+" ? state.a + state.b : state.op === "-" ? state.a - state.b : state.a * state.b;
+            if (Number(data.get("answer")) === expected) {
+              state.score += 1;
+              setStatus("正解！");
+            } else setStatus(`不正解。答えは ${expected}`);
+            this.newQuestion();
+            this.render();
+          }
+        },
+
+        typing: {
+          words: ["shadow", "planet", "signal", "winter", "velvet", "silver", "window", "secret", "ember", "future"],
+          start() {
+            state = { count: 0, remaining: 30, running: false, word: "" };
+            this.nextWord();
+            this.render();
+          },
+          nextWord() { state.word = this.words[choose(this.words.length)]; },
+          render() {
+            setBoard(`${!state.running ? button("start-typing", "30秒スタート") : ""}
+              <p class="large-number">${state.word}</p>
+              ${form('<input class="game-input" name="typed" type="text" autocomplete="off" required placeholder="単語を入力">', "typing-answer", "確定")}
+              <p>入力数: ${state.count} / 残り ${state.remaining} 秒</p>`);
+          },
+          action(action) {
+            if (action !== "start-typing" || state.running) return;
+            if (state.remaining <= 0) {
+              state.count = 0;
+              state.remaining = 30;
+            }
+            state.running = true;
+            this.render();
+            every(() => {
+              state.remaining -= 1;
+              if (state.remaining <= 0) {
+                state.running = false;
+                clearGameTimers();
+                setStatus(`終了！${state.count}語 / 約${Math.round(state.count * 2)} WPM`);
+                this.render();
+              } else setStatus(`入力数: ${state.count} / 残り ${state.remaining} 秒`);
+            }, 1000);
+          },
+          submit(action, data) {
+            if (action !== "typing-answer" || !state.running) return;
+            if (String(data.get("typed")).trim().toLowerCase() === state.word) {
+              state.count += 1;
+              this.nextWord();
+              setStatus("OK");
+            } else setStatus("不一致。もう一度入力してください。");
+            this.render();
+          }
+        },
+
+        color: {
+          colors: [
+            { name: "RED", value: "#e84a55" }, { name: "BLUE", value: "#4b8ce8" },
+            { name: "GREEN", value: "#45c982" }, { name: "YELLOW", value: "#e6c94b" }
+          ],
+          start() {
+            state = { round: 0, score: 0, color: 0, word: 0, done: false };
+            this.nextRound();
+          },
+          nextRound() {
+            state.color = choose(4);
+            state.word = choose(4);
+            state.round += 1;
+            this.render();
+          },
+          render() {
+            const color = this.colors[state.color];
+            const word = this.colors[state.word].name;
+            setBoard(`<p>文字の意味ではなく、文字色は何色？</p><p class="large-number" style="color:${color.value}">${word}</p><div class="button-row">${this.colors.map((item, index) => button(`color-${index}`, item.name)).join("")}</div><p>${state.score} / ${state.round - 1} 正解</p>`);
+          },
+          action(action) {
+            if (action === "restart-color") return this.start();
+            if (!action.startsWith("color-")) return;
+            const answer = Number(action.slice(6));
+            const correct = answer === state.color;
+            if (correct) state.score += 1;
+            if (state.round >= 10) {
+              setStatus(`終了！10問中 ${state.score} 問正解。`);
+              setBoard(`${button("restart-color", "もう一度")}<p class="large-number">${state.score}/10</p>`);
+              return;
+            }
+            this.nextRound();
+            setStatus(correct ? "正解！" : `不正解。正しくは ${this.colors[state.color].name}`);
+          }
+        },
+
+        mole: {
+          start() {
+            state = { active: false, mole: -1, score: 0, remaining: 20 };
+            this.render();
+          },
+          render() {
+            setBoard(`${!state.active ? button("start-mole", "20秒スタート") : ""}
+              <div class="mole-grid">${Array.from({ length: 16 }, (_, index) => `<button class="mole-cell ${state.active && index === state.mole ? "is-mole" : ""}" type="button" data-action="hit-mole" data-cell="${index}" aria-label="穴 ${index + 1}"></button>`).join("")}</div>
+              <p>スコア ${state.score} / 残り ${state.remaining} 秒</p>`);
+          },
+          action(action, control) {
+            if (action === "start-mole" && !state.active) {
+              state.score = 0;
+              state.remaining = 20;
+              state.active = true;
+              state.mole = choose(16);
+              this.render();
+              every(() => {
+                state.remaining -= 1;
+                if (state.remaining <= 0) {
+                  state.active = false;
+                  clearGameTimers();
+                  setStatus(`終了！スコア: ${state.score}`);
+                }
+                this.render();
+              }, 1000);
+              every(() => {
+                if (state.active) {
+                  state.mole = choose(16);
+                  this.render();
+                }
+              }, 650);
+            } else if (action === "hit-mole" && state.active && Number(control.dataset.cell) === state.mole) {
+              state.score += 1;
+              state.mole = choose(16);
+              this.render();
+            }
+          }
+        },
+
+        memory: {
+          start() {
+            const symbols = ["A", "B", "C", "D", "E", "F"];
+            state = { cards: [...symbols, ...symbols].sort(() => Math.random() - 0.5), open: [], matched: [], moves: 0, locked: false };
+            this.render();
+          },
+          render() {
+            setBoard(`<div class="memory-grid">${state.cards.map((symbol, index) => {
+              const shown = state.open.includes(index) || state.matched.includes(index);
+              return `<button class="memory-card ${state.matched.includes(index) ? "matched" : ""}" type="button" data-action="flip-card" data-card="${index}" ${state.locked || shown ? "disabled" : ""}>${shown ? symbol : "?"}</button>`;
+            }).join("")}</div><p>手数: ${state.moves} / ペア: ${state.matched.length / 2}/6</p>`);
+          },
+          action(action, control) {
+            if (action !== "flip-card" || state.locked) return;
+            const index = Number(control.dataset.card);
+            if (state.open.includes(index) || state.matched.includes(index)) return;
+            state.open.push(index);
+            this.render();
+            if (state.open.length < 2) return;
+            state.moves += 1;
+            if (state.cards[state.open[0]] === state.cards[state.open[1]]) {
+              state.matched.push(...state.open);
+              state.open = [];
+              if (state.matched.length === state.cards.length) setStatus(`クリア！${state.moves}手`);
+              this.render();
+            } else {
+              state.locked = true;
+              later(() => {
+                if (selectedId !== "memory") return;
+                state.open = [];
+                state.locked = false;
+                this.render();
+              }, 700);
+            }
+          }
+        },
+
+        lights: {
+          start() {
+            state = { cells: Array(25).fill(false), moves: 0 };
+            for (let i = 0; i < 16; i += 1) this.toggle(choose(25));
+            state.moves = 0;
+            this.render();
+          },
+          toggle(index) {
+            const row = Math.floor(index / 5), col = index % 5;
+            [[0,0],[1,0],[-1,0],[0,1],[0,-1]].forEach(([dr,dc]) => {
+              const r = row + dr, c = col + dc;
+              if (r >= 0 && r < 5 && c >= 0 && c < 5) state.cells[r * 5 + c] = !state.cells[r * 5 + c];
+            });
+          },
+          render() {
+            setBoard(`<p>すべてのライトを消してください。</p><div class="lights-grid">${state.cells.map((on,index) => `<button class="lights-cell ${on ? "on" : ""}" type="button" data-action="toggle-light" data-cell="${index}" aria-label="ライト ${index + 1}"></button>`).join("")}</div><p>手数: ${state.moves}</p>${button("restart-lights", "シャッフル")}`);
+          },
+          action(action, control) {
+            if (action === "restart-lights") return this.start();
+            if (action !== "toggle-light") return;
+            this.toggle(Number(control.dataset.cell));
+            state.moves += 1;
+            this.render();
+            if (state.cells.every(value => !value)) setStatus(`クリア！${state.moves}手`);
+          }
+        },
+
+        sliding: {
+          start() {
+            state = { tiles: [1,2,3,4,5,6,7,8,0], moves: 0, done: false };
+            let blank = 8, previous = -1;
+            for (let i = 0; i < 80; i += 1) {
+              const neighbors = [blank - 3, blank + 3, blank % 3 ? blank - 1 : -1, blank % 3 < 2 ? blank + 1 : -1]
+                .filter(index => index >= 0 && index < 9 && index !== previous);
+              const next = neighbors[choose(neighbors.length)];
+              [state.tiles[blank], state.tiles[next]] = [state.tiles[next], state.tiles[blank]];
+              previous = blank;
+              blank = next;
+            }
+            this.render();
+          },
+          render() {
+            setBoard(`<div class="sliding-grid">${state.tiles.map((tile,index) => `<button class="${tile ? "" : "blank"}" type="button" data-action="slide-tile" data-cell="${index}" ${tile && !state.done ? "" : "disabled"}>${tile || ""}</button>`).join("")}</div><p>手数: ${state.moves}</p>${state.done ? button("restart-sliding", "もう一度") : ""}`);
+          },
+          action(action, control) {
+            if (action === "restart-sliding") return this.start();
+            if (action !== "slide-tile" || state.done) return;
+            const index = Number(control.dataset.cell), blank = state.tiles.indexOf(0);
+            const adjacent = Math.abs(Math.floor(index / 3) - Math.floor(blank / 3)) + Math.abs(index % 3 - blank % 3) === 1;
+            if (!adjacent) return;
+            [state.tiles[index], state.tiles[blank]] = [state.tiles[blank], state.tiles[index]];
+            state.moves += 1;
+            state.done = state.tiles.every((tile, position) => tile === (position + 1) % 9);
+            this.render();
+            if (state.done) setStatus(`クリア！${state.moves}手`);
+          }
+        },
+
+        mines: {
+          start() {
+            state = { mines: new Set(), numbers: Array(64).fill(0), revealed: new Set(), flags: new Set(), flagMode: false, over: false };
+            while (state.mines.size < 10) state.mines.add(choose(64));
+            state.mines.forEach(index => {
+              for (let row = Math.floor(index / 8) - 1; row <= Math.floor(index / 8) + 1; row += 1) {
+                for (let col = index % 8 - 1; col <= index % 8 + 1; col += 1) {
+                  const neighbor = row * 8 + col;
+                  if (row >= 0 && row < 8 && col >= 0 && col < 8 && !state.mines.has(neighbor)) state.numbers[neighbor] += 1;
+                }
+              }
+            });
+            this.render();
+          },
+          render() {
+            setBoard(`${button("mine-flag-mode", `旗モード: ${state.flagMode ? "ON" : "OFF"}`)}
+              <div class="mines-grid">${Array.from({ length: 64 }, (_, index) => {
+                const revealed = state.revealed.has(index), flagged = state.flags.has(index);
+                const content = revealed ? (state.mines.has(index) ? "✹" : state.numbers[index] || "") : flagged ? "⚑" : "";
+                return `<button class="mine-cell ${revealed ? "revealed" : ""} ${flagged ? "flagged" : ""}" type="button" data-action="mine-cell" data-mine="${index}" ${revealed || state.over ? "disabled" : ""}>${content}</button>`;
+              }).join("")}</div><p>旗: ${state.flags.size}/10 / 右クリックでも旗を立てられます</p>${state.over ? button("restart-mines", "新しい盤面") : ""}`);
+          },
+          toggleFlag(index) {
+            if (state.flags.has(index)) state.flags.delete(index);
+            else if (state.flags.size < 10) state.flags.add(index);
+            this.render();
+          },
+          reveal(index) {
+            if (state.revealed.has(index) || state.flags.has(index) || state.over) return;
+            state.revealed.add(index);
+            if (state.mines.has(index)) {
+              state.over = true;
+              setStatus("地雷に当たりました。");
+            } else if (state.numbers[index] === 0) {
+              const row = Math.floor(index / 8), col = index % 8;
+              for (let r = row - 1; r <= row + 1; r += 1) {
+                for (let c = col - 1; c <= col + 1; c += 1) {
+                  if (r >= 0 && r < 8 && c >= 0 && c < 8) this.reveal(r * 8 + c);
+                }
+              }
+            }
+            if (state.revealed.size === 54) {
+              state.over = true;
+              setStatus("クリア！地雷をすべて避けました。");
+            }
+            this.render();
+          },
+          action(action, control) {
+            if (action === "restart-mines") return this.start();
+            if (action === "mine-flag-mode") {
+              state.flagMode = !state.flagMode;
+              return this.render();
+            }
+            if (action !== "mine-cell") return;
+            const index = Number(control.dataset.mine);
+            if (state.flagMode) this.toggleFlag(index);
+            else this.reveal(index);
+          }
+        },
+
+        mastermind: {
+          start() {
+            state = { code: Array.from({ length: 4 }, () => 1 + choose(6)).join(""), attempts: 0, done: false };
+            this.render();
+          },
+          render() {
+            setBoard(`${form('<input class="game-input" name="code" type="text" inputmode="numeric" pattern="[1-6]{4}" maxlength="4" required placeholder="1〜6の数字を4桁">', "mastermind-guess", "推理")}
+              <p>試行: ${state.attempts}/10</p>${state.done ? button("restart-mastermind", "新しいコード") : ""}`);
+          },
+          submit(action, data) {
+            if (action !== "mastermind-guess" || state.done) return;
+            const guess = String(data.get("code")).trim();
+            if (!/^[1-6]{4}$/u.test(guess)) {
+              setStatus("1〜6の数字を4桁入力してください。");
+              return;
+            }
+            state.attempts += 1;
+            let exact = 0;
+            const remainingCode = [], remainingGuess = [];
+            for (let i = 0; i < 4; i += 1) {
+              if (guess[i] === state.code[i]) exact += 1;
+              else {
+                remainingCode.push(state.code[i]);
+                remainingGuess.push(guess[i]);
+              }
+            }
+            const partial = remainingGuess.reduce((count, digit) => {
+              const index = remainingCode.indexOf(digit);
+              if (index >= 0) {
+                remainingCode.splice(index, 1);
+                return count + 1;
+              }
+              return count;
+            }, 0);
+            state.done = exact === 4 || state.attempts >= 10;
+            setStatus(exact === 4 ? `解読成功！${state.attempts}回` : `一致位置 ${exact} / 数字のみ一致 ${partial}${state.done ? ` / 正解 ${state.code}` : ""}`);
+            this.render();
+          },
+          action(action) {
+            if (action === "restart-mastermind") this.start();
+          }
+        },
+
+        odd: {
+          start() {
+            state = { score: 0, odd: 0, hue: 0, difference: 24 };
+            this.nextRound();
+          },
+          nextRound() {
+            state.odd = choose(25);
+            state.hue = choose(360);
+            state.difference = Math.max(5, 24 - state.score);
+            this.render();
+          },
+          render() {
+            setBoard(`<p>色の違うマスを選択 / スコア ${state.score}</p><div class="odd-grid">${Array.from({ length: 25 }, (_, index) => `<button class="odd-cell" type="button" data-action="odd-pick" data-cell="${index}" style="background:hsl(${state.hue},55%,${index === state.odd ? 42 + state.difference : 42}%)" aria-label="色マス ${index + 1}"></button>`).join("")}</div>`);
+          },
+          action(action, control) {
+            if (action !== "odd-pick") return;
+            if (Number(control.dataset.cell) === state.odd) {
+              state.score += 1;
+              setStatus("正解！");
+              this.nextRound();
+            } else {
+              state.score = Math.max(0, state.score - 1);
+              setStatus("違います。もう一度。");
+              this.render();
+            }
+          }
+        },
+
+        snake: {
+          start() {
+            state = { snake: [{x:5,y:5},{x:4,y:5},{x:3,y:5}], food: {x:8,y:5}, score: 0, running: true, done: false };
+            snakeDirection = "right";
+            this.render();
+            setStatus("矢印キー / WASD または画面ボタンで操作。");
+            every(() => this.step(), 160);
+          },
+          render() {
+            const cells = Array.from({ length: 144 }, () => "empty");
+            state.snake.forEach((point, index) => { cells[point.y * 12 + point.x] = index === 0 ? "head" : "body"; });
+            cells[state.food.y * 12 + state.food.x] = "food";
+            setBoard(`<div class="snake-grid">${cells.map(type => `<span class="snake-cell ${type}"></span>`).join("")}</div>
+              <p>スコア: ${state.score}</p>
+              <div class="snake-controls"><button type="button" data-action="snake-up" aria-label="上">↑</button><button type="button" data-action="snake-left" aria-label="左">←</button><button type="button" data-action="snake-down" aria-label="下">↓</button><button type="button" data-action="snake-right" aria-label="右">→</button></div>
+              ${state.done ? button("restart-snake", "もう一度") : ""}`);
+          },
+          action(action) {
+            if (action === "restart-snake") return this.start();
+            const direction = action.replace("snake-", "");
+            if (!["up","down","left","right"].includes(direction)) return;
+            const opposites = { up:"down", down:"up", left:"right", right:"left" };
+            if (opposites[direction] !== snakeDirection) snakeDirection = direction;
+          },
+          step() {
+            if (!state.running) return;
+            const delta = { up:[0,-1], down:[0,1], left:[-1,0], right:[1,0] }[snakeDirection];
+            const head = { x: state.snake[0].x + delta[0], y: state.snake[0].y + delta[1] };
+            const eating = head.x === state.food.x && head.y === state.food.y;
+            const body = eating ? state.snake : state.snake.slice(0, -1);
+            if (head.x < 0 || head.x >= 12 || head.y < 0 || head.y >= 12 || body.some(point => point.x === head.x && point.y === head.y)) {
+              state.running = false;
+              state.done = true;
+              clearGameTimers();
+              setStatus(`ゲーム終了！スコア: ${state.score}`);
+              return this.render();
+            }
+            state.snake.unshift(head);
+            if (eating) {
+              state.score += 1;
+              do {
+                state.food = { x: choose(12), y: choose(12) };
+              } while (state.snake.some(point => point.x === state.food.x && point.y === state.food.y));
+            } else state.snake.pop();
+            this.render();
+          }
+        }
+      };
+
+      window.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+          document.getElementById("catalog-title").scrollIntoView({ behavior: "smooth" });
+          return;
+        }
+        if (selectedId !== "snake" || event.target.matches("input, textarea")) return;
+        const keyMap = { ArrowUp:"up", w:"up", ArrowDown:"down", s:"down", ArrowLeft:"left", a:"left", ArrowRight:"right", d:"right" };
+        const direction = keyMap[event.key];
+        if (!direction) return;
+        event.preventDefault();
+        games.snake.action(`snake-${direction}`);
+      });
+
+      selectGame(selectedId);
+    </script>
+  </body>
+</html>
