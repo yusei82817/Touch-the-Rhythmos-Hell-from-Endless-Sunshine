@@ -1001,15 +1001,6 @@
         transition: filter 4s ease;
       }
 
-      .mascot-happy,
-      .mascot-stare {
-        transition: opacity 4s ease;
-      }
-
-      .mascot-stare {
-        opacity: 0;
-      }
-
       body.phase-one .orbit {
         border-color: rgba(202, 166, 191, 0.55);
       }
@@ -1030,10 +1021,6 @@
 
       body.phase-two .character {
         filter: grayscale(0.62) saturate(0.6) drop-shadow(0 20px 20px rgba(0, 0, 0, 0.38));
-      }
-
-      body.phase-two .mascot-stare {
-        opacity: 0.42;
       }
 
       body.phase-three .stage {
@@ -1059,14 +1046,6 @@
 
       body.phase-three .character {
         filter: grayscale(1) brightness(0.48) contrast(1.2) drop-shadow(0 18px 22px rgba(0, 0, 0, 0.62));
-      }
-
-      body.phase-three .mascot-happy {
-        opacity: 0;
-      }
-
-      body.phase-three .mascot-stare {
-        opacity: 1;
       }
 
       .stage {
@@ -1542,7 +1521,7 @@
           <span class="music-note note-one">♪</span>
           <span class="music-note note-two">♫</span>
           <span class="music-note note-three">♪</span>
-          <svg class="character" viewBox="0 0 400 650" role="img" aria-label="Mio, a cat-like, nonhuman music mascot">
+          <svg class="character" viewBox="0 0 400 650" role="img" aria-label="Faceless nonhuman music mascot">
             <defs>
               <linearGradient id="hoodie" x1="0" x2="1" y1="0" y2="1">
                 <stop offset="0" stop-color="#ffacd0"/>
@@ -1559,18 +1538,6 @@
                 <stop offset=".52" stop-color="#83e9d2"/>
                 <stop offset="1" stop-color="#778bff"/>
               </linearGradient>
-              <radialGradient id="iris" cx=".35" cy=".25">
-                <stop offset="0" stop-color="#b9fff2"/>
-                <stop offset=".35" stop-color="#4dd3cd"/>
-                <stop offset="1" stop-color="#426baa"/>
-              </radialGradient>
-              <filter id="soft-glow" x="-80%" y="-80%" width="260%" height="260%">
-                <feGaussianBlur stdDeviation="4" result="blur"/>
-                <feMerge>
-                  <feMergeNode in="blur"/>
-                  <feMergeNode in="SourceGraphic"/>
-                </feMerge>
-              </filter>
             </defs>
             <ellipse cx="200" cy="618" rx="108" ry="17" fill="#7056a1" opacity=".16"/>
 
@@ -1602,36 +1569,10 @@
               <circle cx="105" cy="225" r="5" fill="#fff5f5"/>
               <circle cx="295" cy="225" r="5" fill="#fff5f5"/>
 
-              <path d="M111 207q-6-44 13-88l41 32q35-24 70 0l41-32q19 44 13 88v57q0 91-89 91-89 0-89-91z" fill="url(#fur)" stroke="#719eab" stroke-width="7"/>
-              <path d="m126 140 30 22q-24 17-37 37-6-31 7-59m148 0-30 22q24 17 37 37 6-31-7-59" fill="#ffb6d2" stroke="#cf89bf" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M137 193q13-25 29-34m97 34q-13-25-29-34" fill="none" stroke="#fff" stroke-width="7" opacity=".75"/>
-              <path d="M176 159q12-16 24 0 12-16 24 0" fill="none" stroke="#8c70c9" stroke-width="8" stroke-linecap="round"/>
-              <path d="M174 173q26 16 52 0" fill="none" stroke="#fff" stroke-width="5" opacity=".75"/>
-              <path d="M113 257l-19 8 20 10-17 11 27 4m163-33 19 8-20 10 17 11-27 4" fill="#c6eee7" stroke="#719eab" stroke-width="5" stroke-linejoin="round"/>
-
-              <g class="mascot-happy">
-                <path d="M137 230q20-27 43 0-21 22-43 0zm83 0q20-27 43 0-21 22-43 0z" fill="#fffdf7" stroke="#52617b" stroke-width="5"/>
-                <ellipse cx="160" cy="230" rx="12" ry="16" fill="url(#iris)"/>
-                <ellipse cx="240" cy="230" rx="12" ry="16" fill="url(#iris)"/>
-                <ellipse cx="160" cy="230" rx="4" ry="12" fill="#292443"/>
-                <ellipse cx="240" cy="230" rx="4" ry="12" fill="#292443"/>
-                <circle cx="155" cy="224" r="4" fill="white"/>
-                <circle cx="235" cy="224" r="4" fill="white"/>
-                <path d="M133 230q23-30 49-2m78 2q-23-30-49-2" fill="none" stroke="#52617b" stroke-width="6"/>
-                <path d="M124 253l-31-7m32 17-35 2m213-12 31-7m-32 17 35 2" fill="none" stroke="#719eab" stroke-width="4"/>
-                <ellipse cx="174" cy="266" rx="18" ry="13" fill="#fffaf0" stroke="#b3dcd8" stroke-width="3"/>
-                <ellipse cx="226" cy="266" rx="18" ry="13" fill="#fffaf0" stroke="#b3dcd8" stroke-width="3"/>
-                <path d="m193 254 7-5 7 5-7 7z" fill="#db7398" stroke="#9e557f" stroke-width="2"/>
-                <path d="M200 261v8m0 0q-10 12-19 1m19-1q10 12 19 1" fill="none" stroke="#69527e" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="162" cy="267" r="3" fill="#81b5a9"/>
-                <circle cx="238" cy="267" r="3" fill="#81b5a9"/>
-              </g>
-              <g class="mascot-stare">
-                <path d="M137 231h43m83 0h-43" stroke="#27191f" stroke-width="12" stroke-linecap="round"/>
-                <path d="M137 231h43m83 0h-43" stroke="#ef3948" stroke-width="5" stroke-linecap="round" filter="url(#soft-glow)"/>
-                <path d="m172 266 10 0m46 0 10 0" stroke="#4a292c" stroke-width="5" stroke-linecap="round"/>
-                <path d="M192 263h16" stroke="#302326" stroke-width="5" stroke-linecap="round"/>
-              </g>
+              <path d="M111 207q-6-44 13-88l41 32q35-24 70 0l41-32q19 44 13 88v57q0 91-89 91-89 0-89-91z" fill="#17191c" stroke="#719eab" stroke-width="7"/>
+              <path d="M138 205q62-38 124 0v55q0 54-62 54-62 0-62-54z" fill="#292c31" stroke="#9adfd7" stroke-width="7"/>
+              <path d="M151 224h98" stroke="#61d5cf" stroke-width="8" stroke-linecap="round" opacity=".65"/>
+              <path d="M151 241h98" stroke="#111318" stroke-width="18" stroke-linecap="round" opacity=".95"/>
             </g>
           </svg>
         </div>
