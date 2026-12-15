@@ -1,0 +1,41 @@
+<!doctype html>
+<html>
+  <head>
+    <meta cherset="UTF-8">
+    <title>Rhythmos | HES</title>
+  </head>
+  <body>
+    <div class="main">
+    <h1 id="replace1">
+      <strong>
+        Rhythmos<br>
+        Hell<br>
+        from<br>
+        Endless Sunshine
+      </strong>
+    </h1>
+    <button id="r0"></button>
+    </div>
+
+    <script>
+  let isLoggedIn = false; // 最初は false にしておく
+  const messageEl = document.getElementById("replace1");
+  const triggerBtn = document.getElementById("r0");
+
+  // ボタンが押されたのを検知する
+  triggerBtn.addEventListener("click", () => {
+    // すでにフラグが立っていたら何もしない（二重置換防止）
+    if (isLoggedIn) return;
+
+    isLoggedIn = true; // フラグを立てる
+
+    if (isLoggedIn && messageEl) {
+      messageEl.textContent = messageEl.textContent
+        .replace("Hell", "take you")
+        .replace("from", "to")
+        .replace("Endless Sunshine", "Endless hell");
+    }
+  });
+</script>
+  </body>
+</html>
