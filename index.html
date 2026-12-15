@@ -994,6 +994,8 @@
 
       .character {
         display: block;
+        height: auto;
+        aspect-ratio: 400 / 650;
         overflow: visible;
         filter: drop-shadow(0 20px 20px rgba(89, 61, 133, 0.2));
         transition: filter 4s ease;
@@ -1132,62 +1134,104 @@
           <span class="music-note note-one">♪</span>
           <span class="music-note note-two">♫</span>
           <span class="music-note note-three">♪</span>
-          <svg class="character" viewBox="0 0 360 620" role="img" aria-label="Headphone-wearing rhythm mascot">
+          <svg class="character" viewBox="0 0 400 650" role="img" aria-label="Mio, the Rhythmos Club mascot">
             <defs>
               <linearGradient id="hoodie" x1="0" x2="1" y1="0" y2="1">
-                <stop offset="0" stop-color="#ff9fc4"/>
-                <stop offset="0.52" stop-color="#bd8aef"/>
-                <stop offset="1" stop-color="#7c84e8"/>
+                <stop offset="0" stop-color="#ffacd0"/>
+                <stop offset=".48" stop-color="#c78af0"/>
+                <stop offset="1" stop-color="#7186e8"/>
               </linearGradient>
-              <linearGradient id="face" x1="0" x2="0.8" y1="0" y2="1">
-                <stop offset="0" stop-color="#fff5df"/>
-                <stop offset="1" stop-color="#ffd9c6"/>
+              <linearGradient id="face" x1=".15" x2=".8" y1="0" y2="1">
+                <stop offset="0" stop-color="#fff9e8"/>
+                <stop offset=".7" stop-color="#ffe2ce"/>
+                <stop offset="1" stop-color="#f8c7d0"/>
               </linearGradient>
-              <linearGradient id="headphones" x1="0" x2="1">
-                <stop offset="0" stop-color="#52d7dc"/>
-                <stop offset="1" stop-color="#7c8fff"/>
+              <linearGradient id="hair" x1=".1" x2=".9" y1="0" y2="1">
+                <stop offset="0" stop-color="#aa83ec"/>
+                <stop offset=".55" stop-color="#8265d2"/>
+                <stop offset="1" stop-color="#594b9d"/>
               </linearGradient>
-              <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="5" result="blur"/>
+              <linearGradient id="headphones" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#54dce0"/>
+                <stop offset=".52" stop-color="#83e9d2"/>
+                <stop offset="1" stop-color="#778bff"/>
+              </linearGradient>
+              <radialGradient id="iris" cx=".35" cy=".25">
+                <stop offset="0" stop-color="#b9fff2"/>
+                <stop offset=".35" stop-color="#4dd3cd"/>
+                <stop offset="1" stop-color="#426baa"/>
+              </radialGradient>
+              <filter id="soft-glow" x="-80%" y="-80%" width="260%" height="260%">
+                <feGaussianBlur stdDeviation="4" result="blur"/>
                 <feMerge>
                   <feMergeNode in="blur"/>
                   <feMergeNode in="SourceGraphic"/>
                 </feMerge>
               </filter>
             </defs>
-            <ellipse cx="180" cy="585" rx="112" ry="18" fill="#7056a1" opacity=".16"/>
-            <g class="mascot-happy">
-              <path d="M92 174C68 61 292 61 268 174" fill="none" stroke="#fff4f5" stroke-width="28" stroke-linecap="round"/>
-              <path d="M92 174C68 61 292 61 268 174" fill="none" stroke="url(#headphones)" stroke-width="17" stroke-linecap="round"/>
-              <rect x="71" y="158" width="38" height="72" rx="18" fill="#55cbd8" stroke="#fff4f5" stroke-width="7"/>
-              <rect x="251" y="158" width="38" height="72" rx="18" fill="#8a78e8" stroke="#fff4f5" stroke-width="7"/>
-              <path d="M120 144 99 72Q133 81 153 126M240 144l21-72q-34 9-54 54" fill="#ffb5ce" stroke="#a66dc6" stroke-width="7" stroke-linejoin="round"/>
-              <path d="M111 204c0-65 31-104 69-104s69 39 69 104v42c0 52-31 86-69 86s-69-34-69-86z" fill="url(#face)" stroke="#d995c1" stroke-width="5"/>
-              <path d="M111 185q12-69 70-79 50 8 68 69-27-5-42-34-25 34-96 44" fill="#8f6cd0" stroke="#7657b7" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M136 220q12-15 25 0M199 220q12-15 25 0" fill="none" stroke="#533d69" stroke-width="8" stroke-linecap="round"/>
-              <circle cx="145" cy="218" r="3" fill="white"/>
-              <circle cx="208" cy="218" r="3" fill="white"/>
-              <ellipse cx="128" cy="248" rx="13" ry="7" fill="#ff8daf" opacity=".7"/>
-              <ellipse cx="232" cy="248" rx="13" ry="7" fill="#ff8daf" opacity=".7"/>
-              <path d="M169 248q11 13 22 0" fill="none" stroke="#bd6682" stroke-width="5" stroke-linecap="round"/>
-              <path d="M67 414q4-94 70-104h86q66 10 70 104l15 140H52z" fill="url(#hoodie)" stroke="#fff1f4" stroke-width="8" stroke-linejoin="round"/>
-              <path d="M72 362 37 437q-8 20 12 30l29 13 45-84M288 362l35 75q8 20-12 30l-29 13-45-84" fill="#ed9ec5" stroke="#fff1f4" stroke-width="8" stroke-linejoin="round"/>
-              <path d="M180 316v205" stroke="#fff0d4" stroke-width="6" stroke-linecap="round" opacity=".75"/>
-              <path d="m180 365 8 15 17 2-12 12 3 17-16-8-16 8 3-17-12-12 17-2z" fill="#ffe687" stroke="#fff6d8" stroke-width="3"/>
-              <path d="M123 548q57 19 114 0" fill="none" stroke="#684e9f" stroke-width="8" stroke-linecap="round" opacity=".55"/>
-            </g>
-            <g class="mascot-stare">
-              <path d="M92 174C68 61 292 61 268 174" fill="none" stroke="#292226" stroke-width="28" stroke-linecap="round"/>
-              <rect x="71" y="158" width="38" height="72" rx="18" fill="#38272b"/>
-              <rect x="251" y="158" width="38" height="72" rx="18" fill="#38272b"/>
-              <path d="M120 144 99 72Q133 81 153 126M240 144l21-72q-34 9-54 54" fill="#4a3439" stroke="#211a1b" stroke-width="7" stroke-linejoin="round"/>
-              <path d="M111 204c0-65 31-104 69-104s69 39 69 104v42c0 52-31 86-69 86s-69-34-69-86z" fill="#8e7770" stroke="#34292a" stroke-width="5"/>
-              <path d="M111 185q12-69 70-79 50 8 68 69-27-5-42-34-25 34-96 44" fill="#30272c"/>
-              <path d="M137 220h18M205 220h18" stroke="#d53d40" stroke-width="8" stroke-linecap="round" filter="url(#soft-glow)"/>
-              <path d="M165 256h30" stroke="#302326" stroke-width="5" stroke-linecap="round"/>
-              <path d="M67 414q4-94 70-104h86q66 10 70 104l15 140H52z" fill="#242124" stroke="#181719" stroke-width="8" stroke-linejoin="round"/>
-              <path d="M72 362 37 437q-8 20 12 30l29 13 45-84M288 362l35 75q8 20-12 30l-29 13-45-84" fill="#302629" stroke="#181719" stroke-width="8" stroke-linejoin="round"/>
-              <path d="M180 316v205" stroke="#5b4143" stroke-width="5"/>
+            <ellipse cx="200" cy="618" rx="108" ry="17" fill="#7056a1" opacity=".16"/>
+
+            <g stroke-linecap="round" stroke-linejoin="round">
+              <path d="M145 507v67q0 18 18 18h29q15 0 13-17l-7-79z" fill="#554e91" stroke="#fff0f4" stroke-width="7"/>
+              <path d="M218 501l-1 75q0 19 17 19h27q17 0 14-18l-11-78z" fill="#554e91" stroke="#fff0f4" stroke-width="7"/>
+              <path d="M154 582q-29 0-40 19-4 9 6 13h78q13 0 8-13-7-18-28-19zM237 582q-28 0-37 18-5 11 8 14h75q11-4 5-15-9-17-31-17z" fill="#fff3dd" stroke="#ba8acb" stroke-width="6"/>
+              <path d="M127 602h24m9 0h18m66 0h24m9 0h17" stroke="#5ccfd3" stroke-width="5"/>
+
+              <path d="M115 366q-30 20-43 58l-25 61q-9 24 13 36 21 11 35-9l43-64M285 365q29 17 44 55l27 59q10 24-11 37-21 13-36-7l-47-62" fill="url(#hoodie)" stroke="#fff2f5" stroke-width="9"/>
+              <path d="M67 459q-7 17 9 27l18 11 15-24-31-22zM333 455q8 17-8 28l-18 12-16-24 31-23z" fill="#ffe6cb" stroke="#d78ab6" stroke-width="6"/>
+              <path d="M102 354q22-32 58-38h80q37 8 58 39l25 153q5 30-22 39-48 18-101 18-55 0-103-18-26-10-20-39z" fill="url(#hoodie)" stroke="#fff2f5" stroke-width="9"/>
+              <path d="M112 375q19-22 47-27M288 375q-17-21-46-27" fill="none" stroke="#fff" stroke-width="5" opacity=".45"/>
+              <path d="M165 320v215" fill="none" stroke="#fff3dc" stroke-width="6" opacity=".8"/>
+              <path d="M145 356q13 15 26 0M228 356q13 15 26 0" fill="none" stroke="#7859b3" stroke-width="6"/>
+              <path d="m200 399 9 18 20 3-14 14 3 20-18-9-18 9 4-20-15-14 20-3z" fill="#ffe27a" stroke="#fff7d6" stroke-width="4"/>
+              <circle cx="200" cy="435" r="6" fill="#fffaf0"/>
+              <path d="M111 495q22 15 44 5M289 495q-22 15-44 5" fill="none" stroke="#fff" stroke-width="5" opacity=".35"/>
+              <path d="M142 545q58 19 116 0" fill="none" stroke="#604d9e" stroke-width="8" opacity=".5"/>
+              <path d="M102 514q-7 13-1 26M298 514q7 13 1 26" fill="none" stroke="#fff" stroke-width="5" opacity=".45"/>
+
+              <path d="M91 188C72 57 328 57 309 188" fill="none" stroke="#fff5f5" stroke-width="34"/>
+              <path d="M91 188C72 57 328 57 309 188" fill="none" stroke="url(#headphones)" stroke-width="21"/>
+              <path d="M94 163q-8-64 39-91M306 163q8-64-39-91" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>
+              <path d="M124 143 108 78q34 4 57 46M276 143l16-65q-34 4-57 46" fill="#ffb9d2" stroke="#996bc3" stroke-width="8"/>
+              <path d="m124 119-7-25 26 13m133 12 7-25-26 13" fill="#ffd7df"/>
+              <path d="M75 164q0-16 17-20l18-3q17-3 20 14l5 65q1 18-17 20l-19 2q-18 2-20-16z" fill="#53d3d8" stroke="#fff5f5" stroke-width="8"/>
+              <path d="M325 164q0-16-17-20l-18-3q-17-3-20 14l-5 65q-1 18 17 20l19 2q18 2 20-16z" fill="#8c75e8" stroke="#fff5f5" stroke-width="8"/>
+              <rect x="92" y="177" width="26" height="38" rx="12" fill="url(#headphones)"/>
+              <rect x="282" y="177" width="26" height="38" rx="12" fill="url(#headphones)"/>
+              <circle cx="105" cy="225" r="5" fill="#fff5f5"/>
+              <circle cx="295" cy="225" r="5" fill="#fff5f5"/>
+
+              <path d="M111 209q0-103 89-103 88 0 89 103v54q0 95-89 95-89 0-89-95z" fill="url(#face)" stroke="#c889bf" stroke-width="6"/>
+              <path d="M112 203q7-82 68-96 51-12 91 30 19 21 20 66-32-3-49-33-24 31-70 31-31 0-60 17z" fill="url(#hair)" stroke="#654f9e" stroke-width="6"/>
+              <path d="M124 181q9-42 33-59-5 30 5 54 18-39 50-52-6 28 3 49 17-28 47-38 15 22 25 56-30-10-48-36-28 31-115 40z" fill="#a586e8" opacity=".72"/>
+              <path d="M118 281q-12 26-4 51M282 281q12 26 4 51" fill="none" stroke="#e9a1bc" stroke-width="5" opacity=".65"/>
+              <path d="m144 154 12-16 12 16m77 0 12-16 12 16" fill="none" stroke="#e5c4ff" stroke-width="5"/>
+              <path d="m154 135 7-13 8 13m82 0 7-13 8 13" fill="#ffe27a" stroke="#fff8d8" stroke-width="3"/>
+
+              <g class="mascot-happy">
+                <path d="M137 234q20-22 42 0" fill="#fffdf7" stroke="#644d79" stroke-width="5"/>
+                <path d="M221 234q20-22 42 0" fill="#fffdf7" stroke="#644d79" stroke-width="5"/>
+                <ellipse cx="160" cy="238" rx="13" ry="18" fill="url(#iris)"/>
+                <ellipse cx="244" cy="238" rx="13" ry="18" fill="url(#iris)"/>
+                <ellipse cx="160" cy="240" rx="6" ry="11" fill="#292443"/>
+                <ellipse cx="244" cy="240" rx="6" ry="11" fill="#292443"/>
+                <circle cx="155" cy="231" r="5" fill="white"/>
+                <circle cx="239" cy="231" r="5" fill="white"/>
+                <circle cx="165" cy="246" r="2.5" fill="#b9fff2"/>
+                <circle cx="249" cy="246" r="2.5" fill="#b9fff2"/>
+                <path d="M137 229q19-24 42 0M221 229q19-24 42 0" fill="none" stroke="#513e75" stroke-width="7" stroke-linecap="round"/>
+                <path d="M147 272q-18 8-32 0m138 0q18 8 32 0" fill="none" stroke="#ff8dab" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+                <path d="M194 267q6 7 12 0" fill="#d97896"/>
+                <path d="M188 278q12 15 25 0" fill="none" stroke="#a95879" stroke-width="4" stroke-linecap="round"/>
+                <path d="M160 199q10-8 20-2m42 2q10-6 20 2" fill="none" stroke="#69527e" stroke-width="4" stroke-linecap="round"/>
+                <path d="m119 256-11-4m174 4 11-4" stroke="#ff9db7" stroke-width="4" stroke-linecap="round"/>
+              </g>
+              <g class="mascot-stare">
+                <path d="M139 237h38M223 237h38" stroke="#27191f" stroke-width="12" stroke-linecap="round"/>
+                <path d="M139 237h38M223 237h38" stroke="#ef3948" stroke-width="5" stroke-linecap="round" filter="url(#soft-glow)"/>
+                <path d="m153 281 16 0m63 0 16 0" stroke="#4a292c" stroke-width="5" stroke-linecap="round"/>
+                <path d="M190 283h20" stroke="#302326" stroke-width="5" stroke-linecap="round"/>
+              </g>
             </g>
           </svg>
         </div>
