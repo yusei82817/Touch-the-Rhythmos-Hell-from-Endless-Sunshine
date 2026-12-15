@@ -1129,7 +1129,7 @@
             this.render();
           },
           render() {
-            setBoard(`${form('<input class="game-input" name="code" type="text" inputmode="numeric" pattern="[1-6]{4}" maxlength="4" required placeholder="1〜6の数字を4桁">', "mastermind-guess", "推理")}
+            setBoard(`${state.done ? "" : form('<input class="game-input" name="code" type="text" inputmode="numeric" pattern="[1-6]{4}" maxlength="4" required placeholder="1〜6の数字を4桁">', "mastermind-guess", "推理")}
               <p>試行: ${state.attempts}/10</p>${state.done ? button("restart-mastermind", "新しいコード") : ""}`);
           },
           submit(action, data) {

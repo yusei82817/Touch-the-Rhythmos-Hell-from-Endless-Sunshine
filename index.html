@@ -371,13 +371,22 @@
         line-height: 1.8;
       }
 
-      .tools-jump {
+      .tools-jump,
+      .minigames-jump {
         display: inline-block;
+        margin-right: 12px;
         margin-bottom: 22px;
         color: #e4b7b0;
         font: 700 11px "Courier New",monospace;
         letter-spacing: .1em;
         text-decoration: none;
+      }
+
+      .minigames-jump {
+        padding: 9px 12px;
+        border: 1px solid rgba(217,44,44,.55);
+        color: #f2d6d1;
+        background: rgba(91,25,31,.32);
       }
 
       .audio-lab-controls {
@@ -950,6 +959,7 @@
           音声ファイルはこの端末内で処理され、アップロードされません。
         </p>
         <a class="tools-jump" href="#site-tools">STUDIO TOOLS ↓</a>
+        <a class="minigames-jump" href="minigames.html">PLAY 20 MINI GAMES ↗</a>
         <div class="audio-lab-controls">
           <input id="audio-file" type="file" accept="audio/*" aria-label="解析する音源を選択">
           <audio id="audio-player" controls hidden></audio>
