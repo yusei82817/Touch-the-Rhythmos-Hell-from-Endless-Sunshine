@@ -896,6 +896,186 @@
         transform: translateY(-3px);
       }
 
+      .stage {
+        background:
+          radial-gradient(ellipse at 50% 70%, rgba(255, 255, 255, 0.34), transparent 58%),
+          radial-gradient(ellipse at 50% 100%, rgba(129, 95, 190, 0.1), transparent 42%);
+      }
+
+      .orbit {
+        position: absolute;
+        z-index: 1;
+        width: clamp(350px, 42vw, 660px);
+        aspect-ratio: 1;
+        border: 1px solid rgba(255, 255, 255, 0.58);
+        border-radius: 50%;
+        transform: rotate(-24deg) scaleY(0.44);
+        box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.08), inset 0 0 22px rgba(255, 255, 255, 0.12);
+        transition: border-color 4s ease, box-shadow 4s ease;
+      }
+
+      .orbit::before,
+      .orbit::after {
+        content: "";
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        border: 3px solid white;
+        border-radius: 50%;
+        background: #ff83ac;
+        box-shadow: 0 0 0 5px rgba(255, 131, 172, 0.15);
+      }
+
+      .orbit::before {
+        left: 16%;
+        top: 23%;
+      }
+
+      .orbit::after {
+        right: 12%;
+        bottom: 24%;
+        width: 8px;
+        height: 8px;
+        background: #64cfd0;
+      }
+
+      .orbit-two {
+        width: clamp(300px, 36vw, 570px);
+        transform: rotate(38deg) scaleY(0.42);
+        border-style: dashed;
+        border-color: rgba(255, 255, 255, 0.44);
+        animation: orbit-turn 32s linear infinite;
+      }
+
+      .orbit-two::before {
+        display: none;
+      }
+
+      .orbit-two::after {
+        right: 18%;
+        bottom: 19%;
+        background: #ffe083;
+      }
+
+      .music-note {
+        position: absolute;
+        z-index: 4;
+        color: #9a6de0;
+        font-family: Georgia, serif;
+        font-size: clamp(32px, 4vw, 58px);
+        font-weight: 700;
+        line-height: 1;
+        text-shadow: 2px 3px 0 white, 0 7px 18px rgba(110, 82, 166, 0.2);
+        animation: note-bob 3s ease-in-out infinite;
+        transition: color 4s ease, text-shadow 4s ease;
+      }
+
+      .note-one {
+        top: 19%;
+        left: 15%;
+        transform: rotate(-12deg);
+      }
+
+      .note-two {
+        top: 37%;
+        right: 8%;
+        color: #fa739e;
+        font-size: clamp(24px, 3vw, 42px);
+        animation-delay: -1.2s;
+      }
+
+      .note-three {
+        bottom: 20%;
+        left: 12%;
+        color: #31bfd0;
+        font-size: clamp(22px, 2.4vw, 34px);
+        animation-delay: -2s;
+      }
+
+      .character {
+        display: block;
+        overflow: visible;
+        filter: drop-shadow(0 20px 20px rgba(89, 61, 133, 0.2));
+        transition: filter 4s ease;
+      }
+
+      .mascot-happy,
+      .mascot-stare {
+        transition: opacity 4s ease;
+      }
+
+      .mascot-stare {
+        opacity: 0;
+      }
+
+      body.phase-one .orbit {
+        border-color: rgba(202, 166, 191, 0.55);
+      }
+
+      body.phase-two .stage {
+        background: radial-gradient(ellipse at 50% 70%, rgba(126, 91, 83, 0.14), transparent 58%);
+      }
+
+      body.phase-two .orbit {
+        border-color: rgba(185, 150, 135, 0.26);
+        box-shadow: 0 0 0 10px rgba(185, 150, 135, 0.025);
+      }
+
+      body.phase-two .music-note {
+        color: #b09a9b;
+        text-shadow: 2px 3px 0 rgba(30, 26, 29, 0.6);
+      }
+
+      body.phase-two .character {
+        filter: grayscale(0.62) saturate(0.6) drop-shadow(0 20px 20px rgba(0, 0, 0, 0.38));
+      }
+
+      body.phase-two .mascot-stare {
+        opacity: 0.42;
+      }
+
+      body.phase-three .stage {
+        background: radial-gradient(ellipse at 50% 70%, rgba(146, 44, 44, 0.08), transparent 58%);
+      }
+
+      body.phase-three .orbit {
+        border-color: rgba(178, 62, 62, 0.22);
+        box-shadow: 0 0 0 10px rgba(178, 62, 62, 0.025);
+      }
+
+      body.phase-three .orbit::before,
+      body.phase-three .orbit::after {
+        border-color: #3a2022;
+        background: #9c292d;
+        box-shadow: 0 0 12px rgba(217, 44, 44, 0.26);
+      }
+
+      body.phase-three .music-note {
+        color: #725352;
+        text-shadow: none;
+      }
+
+      body.phase-three .character {
+        filter: grayscale(1) brightness(0.48) contrast(1.2) drop-shadow(0 18px 22px rgba(0, 0, 0, 0.62));
+      }
+
+      body.phase-three .mascot-happy {
+        opacity: 0;
+      }
+
+      body.phase-three .mascot-stare {
+        opacity: 1;
+      }
+
+      @keyframes orbit-turn {
+        to { rotate: 360deg; }
+      }
+
+      @keyframes note-bob {
+        0%, 100% { translate: 0 0; rotate: -7deg; }
+        50% { translate: 0 -13px; rotate: 7deg; }
+      }
+
       @media (max-width: 760px) {
         body { overflow: auto; }
         .screen { min-height: 620px; }
@@ -910,7 +1090,9 @@
         .subtitle { letter-spacing: 0.18em; }
         .stage { height: 62vh; }
         .sun { width: 62vw; }
-        .character { width: 31vw; }
+        .character { width: 38vw; height: 54vh; }
+        .orbit { width: 76vw; }
+        .orbit-two { width: 66vw; }
         .controls { right: 5vw; bottom: 3vh; }
         .key { display: none; }
       }
@@ -945,11 +1127,69 @@
 
         <div class="stage" aria-hidden="true">
           <div class="sun"></div>
-          <div class="character">
-            <div class="hood"></div>
-            <div class="eyes"></div>
-            <div class="body"></div>
-          </div>
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <span class="music-note note-one">♪</span>
+          <span class="music-note note-two">♫</span>
+          <span class="music-note note-three">♪</span>
+          <svg class="character" viewBox="0 0 360 620" role="img" aria-label="Headphone-wearing rhythm mascot">
+            <defs>
+              <linearGradient id="hoodie" x1="0" x2="1" y1="0" y2="1">
+                <stop offset="0" stop-color="#ff9fc4"/>
+                <stop offset="0.52" stop-color="#bd8aef"/>
+                <stop offset="1" stop-color="#7c84e8"/>
+              </linearGradient>
+              <linearGradient id="face" x1="0" x2="0.8" y1="0" y2="1">
+                <stop offset="0" stop-color="#fff5df"/>
+                <stop offset="1" stop-color="#ffd9c6"/>
+              </linearGradient>
+              <linearGradient id="headphones" x1="0" x2="1">
+                <stop offset="0" stop-color="#52d7dc"/>
+                <stop offset="1" stop-color="#7c8fff"/>
+              </linearGradient>
+              <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="5" result="blur"/>
+                <feMerge>
+                  <feMergeNode in="blur"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <ellipse cx="180" cy="585" rx="112" ry="18" fill="#7056a1" opacity=".16"/>
+            <g class="mascot-happy">
+              <path d="M92 174C68 61 292 61 268 174" fill="none" stroke="#fff4f5" stroke-width="28" stroke-linecap="round"/>
+              <path d="M92 174C68 61 292 61 268 174" fill="none" stroke="url(#headphones)" stroke-width="17" stroke-linecap="round"/>
+              <rect x="71" y="158" width="38" height="72" rx="18" fill="#55cbd8" stroke="#fff4f5" stroke-width="7"/>
+              <rect x="251" y="158" width="38" height="72" rx="18" fill="#8a78e8" stroke="#fff4f5" stroke-width="7"/>
+              <path d="M120 144 99 72Q133 81 153 126M240 144l21-72q-34 9-54 54" fill="#ffb5ce" stroke="#a66dc6" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M111 204c0-65 31-104 69-104s69 39 69 104v42c0 52-31 86-69 86s-69-34-69-86z" fill="url(#face)" stroke="#d995c1" stroke-width="5"/>
+              <path d="M111 185q12-69 70-79 50 8 68 69-27-5-42-34-25 34-96 44" fill="#8f6cd0" stroke="#7657b7" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M136 220q12-15 25 0M199 220q12-15 25 0" fill="none" stroke="#533d69" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="145" cy="218" r="3" fill="white"/>
+              <circle cx="208" cy="218" r="3" fill="white"/>
+              <ellipse cx="128" cy="248" rx="13" ry="7" fill="#ff8daf" opacity=".7"/>
+              <ellipse cx="232" cy="248" rx="13" ry="7" fill="#ff8daf" opacity=".7"/>
+              <path d="M169 248q11 13 22 0" fill="none" stroke="#bd6682" stroke-width="5" stroke-linecap="round"/>
+              <path d="M67 414q4-94 70-104h86q66 10 70 104l15 140H52z" fill="url(#hoodie)" stroke="#fff1f4" stroke-width="8" stroke-linejoin="round"/>
+              <path d="M72 362 37 437q-8 20 12 30l29 13 45-84M288 362l35 75q8 20-12 30l-29 13-45-84" fill="#ed9ec5" stroke="#fff1f4" stroke-width="8" stroke-linejoin="round"/>
+              <path d="M180 316v205" stroke="#fff0d4" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+              <path d="m180 365 8 15 17 2-12 12 3 17-16-8-16 8 3-17-12-12 17-2z" fill="#ffe687" stroke="#fff6d8" stroke-width="3"/>
+              <path d="M123 548q57 19 114 0" fill="none" stroke="#684e9f" stroke-width="8" stroke-linecap="round" opacity=".55"/>
+            </g>
+            <g class="mascot-stare">
+              <path d="M92 174C68 61 292 61 268 174" fill="none" stroke="#292226" stroke-width="28" stroke-linecap="round"/>
+              <rect x="71" y="158" width="38" height="72" rx="18" fill="#38272b"/>
+              <rect x="251" y="158" width="38" height="72" rx="18" fill="#38272b"/>
+              <path d="M120 144 99 72Q133 81 153 126M240 144l21-72q-34 9-54 54" fill="#4a3439" stroke="#211a1b" stroke-width="7" stroke-linejoin="round"/>
+              <path d="M111 204c0-65 31-104 69-104s69 39 69 104v42c0 52-31 86-69 86s-69-34-69-86z" fill="#8e7770" stroke="#34292a" stroke-width="5"/>
+              <path d="M111 185q12-69 70-79 50 8 68 69-27-5-42-34-25 34-96 44" fill="#30272c"/>
+              <path d="M137 220h18M205 220h18" stroke="#d53d40" stroke-width="8" stroke-linecap="round" filter="url(#soft-glow)"/>
+              <path d="M165 256h30" stroke="#302326" stroke-width="5" stroke-linecap="round"/>
+              <path d="M67 414q4-94 70-104h86q66 10 70 104l15 140H52z" fill="#242124" stroke="#181719" stroke-width="8" stroke-linejoin="round"/>
+              <path d="M72 362 37 437q-8 20 12 30l29 13 45-84M288 362l35 75q8 20-12 30l-29 13-45-84" fill="#302629" stroke="#181719" stroke-width="8" stroke-linejoin="round"/>
+              <path d="M180 316v205" stroke="#5b4143" stroke-width="5"/>
+            </g>
+          </svg>
         </div>
       </section>
 
