@@ -1,0 +1,1236 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090b">
+    <title>NEXUS SOUND LAB / WEB DAW</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #09090b;
+        --panel: #151316;
+        --panel-raised: #20191c;
+        --line: rgba(232, 225, 216, .14);
+        --ink: #f0ece5;
+        --muted: #a79e99;
+        --red: #bd3038;
+        --red-bright: #f35b63;
+        --teal: #69d6c6;
+        --yellow: #e8c66c;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 74% 0, rgba(125, 22, 32, .2), transparent 38rem),
+          linear-gradient(135deg, #09090b, #100e10 56%, #09090b);
+        font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      }
+
+      button, input, select { font: inherit; }
+      button { color: inherit; }
+      a { color: inherit; }
+
+      .site-header {
+        min-height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 14px max(4vw, 20px);
+        border-bottom: 1px solid var(--line);
+        background: rgba(8, 8, 10, .86);
+      }
+
+      .brand {
+        font: 700 12px "Courier New", monospace;
+        letter-spacing: .18em;
+        text-decoration: none;
+      }
+
+      .header-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
+      .header-links a {
+        padding: 9px 12px;
+        border: 1px solid var(--line);
+        font: 11px "Courier New", monospace;
+        letter-spacing: .08em;
+        text-decoration: none;
+      }
+
+      .page {
+        width: min(1400px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 42px 0 80px;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: var(--red-bright);
+        font: 700 11px "Courier New", monospace;
+        letter-spacing: .22em;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(36px, 6vw, 68px);
+        line-height: .96;
+        letter-spacing: -.055em;
+      }
+
+      h1 span {
+        display: block;
+        margin-top: 12px;
+        color: #b7aca5;
+        font: 400 .28em "Courier New", monospace;
+        letter-spacing: .16em;
+      }
+
+      .intro {
+        max-width: 760px;
+        margin: 18px 0 28px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .studio {
+        border: 1px solid rgba(243, 91, 99, .32);
+        background: linear-gradient(145deg, rgba(29, 23, 26, .97), rgba(14, 13, 15, .99));
+        box-shadow: 0 25px 80px rgba(0, 0, 0, .35);
+      }
+
+      .transport {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        padding: 16px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(9, 8, 10, .65);
+      }
+
+      .transport-buttons { display: flex; gap: 8px; }
+
+      .control-button {
+        min-height: 38px;
+        padding: 0 14px;
+        border: 1px solid rgba(243, 91, 99, .55);
+        background: #35191d;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .control-button:hover { background: #542127; }
+      .control-button.primary { color: #071411; border-color: var(--teal); background: var(--teal); }
+      .control-button.primary:hover { background: #8be6da; }
+      .control-button:disabled { cursor: wait; opacity: .55; }
+
+      .transport-field {
+        display: grid;
+        gap: 5px;
+        color: var(--muted);
+        font: 10px "Courier New", monospace;
+        letter-spacing: .08em;
+      }
+
+      .bpm-control { display: flex; align-items: center; gap: 7px; }
+      .bpm-control input[type="number"] {
+        width: 72px;
+        height: 34px;
+        padding: 0 7px;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: #0c0b0d;
+      }
+
+      input[type="range"] { accent-color: var(--red-bright); }
+      .bpm-slider { width: 100px; }
+      .small-range { width: 95px; }
+
+      .transport select, .project-name {
+        height: 34px;
+        padding: 0 8px;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: #0c0b0d;
+      }
+
+      .project-name { width: 125px; }
+      .master-control { margin-left: auto; }
+      .loop-field { display: flex; align-items: center; gap: 7px; }
+      .loop-field input { accent-color: var(--teal); }
+
+      .status-line {
+        min-height: 39px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 8px 16px;
+        border-bottom: 1px solid var(--line);
+        color: #e5b3ad;
+        font: 11px/1.5 "Courier New", monospace;
+      }
+
+      .status-line #status { min-width: 0; }
+      .status-line #position { color: var(--teal); white-space: nowrap; }
+
+      .section-heading {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 18px 16px 10px;
+      }
+
+      .section-heading h2 {
+        margin: 0;
+        font: 700 12px "Courier New", monospace;
+        letter-spacing: .14em;
+      }
+
+      .section-heading p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .sequencer-wrap { overflow-x: auto; padding: 0 16px 20px; }
+      .sequencer { min-width: 990px; }
+      .step-ruler, .track-row {
+        display: grid;
+        grid-template-columns: 196px repeat(16, minmax(0, 1fr));
+        gap: 5px;
+      }
+
+      .step-ruler { margin-bottom: 7px; }
+      .step-ruler span {
+        color: #857c78;
+        font: 10px "Courier New", monospace;
+        text-align: center;
+      }
+
+      .track-row {
+        align-items: center;
+        min-height: 60px;
+        padding: 7px 0;
+        border-top: 1px solid rgba(232, 225, 216, .08);
+      }
+
+      .track-meta {
+        display: grid;
+        grid-template-columns: minmax(62px, 1fr) 35px minmax(55px, .7fr);
+        align-items: center;
+        gap: 6px;
+        padding-right: 7px;
+      }
+
+      .track-name { overflow: hidden; font-size: 12px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+      .track-name small { display: block; margin-top: 3px; color: var(--muted); font: 9px "Courier New", monospace; }
+
+      .mute-button {
+        width: 34px;
+        height: 30px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        background: #161316;
+        font: 700 10px "Courier New", monospace;
+        cursor: pointer;
+      }
+
+      .mute-button[aria-pressed="true"] { color: #101010; border-color: var(--yellow); background: var(--yellow); }
+      .track-volume { width: 100%; accent-color: var(--teal); }
+      .steps { display: contents; }
+
+      .step {
+        width: 100%;
+        min-width: 0;
+        height: 38px;
+        padding: 0;
+        border: 1px solid rgba(232, 225, 216, .12);
+        background: #171417;
+        cursor: pointer;
+        transition: background .1s, box-shadow .1s, transform .1s;
+      }
+
+      .step[data-step="0"], .step[data-step="4"], .step[data-step="8"], .step[data-step="12"] { border-left-color: rgba(243, 91, 99, .48); }
+      .step.active { border-color: var(--track-color); background: color-mix(in srgb, var(--track-color) 74%, #181316); }
+      .step.active[data-step="0"], .step.active[data-step="4"], .step.active[data-step="8"], .step.active[data-step="12"] { box-shadow: inset 0 3px 0 rgba(255,255,255,.48); }
+      .step.playing { outline: 2px solid #fff; outline-offset: 1px; }
+      .step:hover { transform: translateY(-1px); border-color: var(--track-color); }
+
+      .arrangement-wrap, .piano-roll-wrap { overflow-x: auto; padding: 0 16px 20px; }
+      .arrangement { min-width: 990px; }
+      .bar-ruler, .arrangement-row {
+        display: grid;
+        grid-template-columns: 196px repeat(16, minmax(0, 1fr));
+        gap: 5px;
+      }
+      .bar-ruler { margin-bottom: 7px; }
+      .bar-ruler span { color: #857c78; font: 10px "Courier New", monospace; text-align: center; }
+      .arrangement-row { align-items: center; min-height: 45px; padding: 5px 0; border-top: 1px solid rgba(232,225,216,.08); }
+      .arrangement-name { color: var(--muted); font: 700 10px "Courier New", monospace; }
+      .bar-cell {
+        height: 30px;
+        border: 1px solid rgba(232,225,216,.13);
+        background: #171417;
+        cursor: pointer;
+      }
+      .bar-cell.active { border-color: var(--track-color); background: color-mix(in srgb, var(--track-color) 66%, #181316); }
+      .bar-cell.playing-bar { outline: 2px solid #fff; outline-offset: 1px; }
+      .bar-cell:disabled { cursor: default; opacity: .4; }
+
+      .piano-roll { min-width: 760px; }
+      .piano-ruler, .piano-row {
+        display: grid;
+        grid-template-columns: 58px repeat(16, 36px);
+        gap: 3px;
+      }
+      .piano-ruler { margin-bottom: 5px; }
+      .piano-ruler span { color: #857c78; font: 9px "Courier New", monospace; text-align: center; }
+      .piano-row { min-height: 24px; }
+      .piano-label {
+        padding-right: 5px;
+        color: #a79e99;
+        font: 10px/22px "Courier New", monospace;
+        text-align: right;
+      }
+      .piano-row.root-key .piano-label { color: var(--teal); font-weight: 700; }
+      .piano-cell {
+        height: 22px;
+        border: 1px solid rgba(232,225,216,.09);
+        background: #171417;
+        cursor: pointer;
+      }
+      .piano-cell.black-key { background: #0e0d0f; }
+      .piano-cell.active { border-color: var(--teal); background: #29786d; }
+      .piano-cell.playing { outline: 1px solid white; }
+      .piano-cell:hover { border-color: var(--teal); }
+
+      .studio-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 16px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font: 10px "Courier New", monospace;
+      }
+
+      .help-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 18px;
+      }
+
+      .help-card {
+        padding: 16px;
+        border: 1px solid var(--line);
+        background: rgba(21, 19, 22, .72);
+      }
+
+      .help-card h2 {
+        margin: 0 0 8px;
+        color: var(--teal);
+        font: 700 11px "Courier New", monospace;
+        letter-spacing: .1em;
+      }
+
+      .help-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+      .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+
+      @media (max-width: 760px) {
+        .site-header { align-items: flex-start; flex-direction: column; padding: 14px 16px; }
+        .page { width: calc(100% - 24px); padding-top: 30px; }
+        .transport { align-items: stretch; }
+        .transport-buttons { width: 100%; }
+        .transport-buttons button { flex: 1; }
+        .master-control { margin-left: 0; }
+        .help-grid { grid-template-columns: 1fr; }
+        .status-line { align-items: flex-start; flex-direction: column; gap: 3px; }
+        .step-ruler, .track-row, .bar-ruler, .arrangement-row { grid-template-columns: 150px repeat(16, 36px); }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .001ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">NEXUS SOUND LAB / WEB DAW</a>
+      <nav class="header-links" aria-label="ページナビゲーション">
+        <a href="index.html">← HOME</a>
+        <a href="minigames.html">MINI GAMES ↗</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <p class="eyebrow">NEXUS WORLD // LOCAL MUSIC WORKSTATION</p>
+      <h1>WEB DAW<span>MAKE A LOOP / SAVE A PROJECT / EXPORT WAV</span></h1>
+      <p class="intro">パターン制作から曲のアレンジまでできる、ブラウザー内完結のワークステーションです。ステップシーケンサー、ベースのピアノロール、16小節のアレンジ、ミキサーFX、JSON保存とWAV書き出しに対応。音声データは外部へ送信されません。</p>
+
+      <section class="studio" aria-label="ウェブDAW">
+        <div class="transport">
+          <div class="transport-buttons">
+            <button class="control-button primary" id="play-button" type="button">▶ PLAY</button>
+            <button class="control-button" id="stop-button" type="button" disabled>■ STOP</button>
+          </div>
+          <label class="transport-field">TEMPO
+            <span class="bpm-control">
+              <input id="bpm-number" type="number" min="40" max="220" value="120" aria-label="テンポ BPM">
+              <span>BPM</span>
+              <input class="bpm-slider" id="bpm-slider" type="range" min="40" max="220" value="120" aria-label="テンポスライダー">
+            </span>
+          </label>
+          <label class="transport-field">SWING
+            <span class="bpm-control"><input class="small-range" id="swing-control" type="range" min="0" max="45" value="0" aria-label="スウィング量"><span id="swing-value">0%</span></span>
+          </label>
+          <label class="transport-field">SONG LENGTH
+            <select id="song-length" aria-label="曲の長さ">
+              <option value="4">4 BARS</option><option value="8" selected>8 BARS</option><option value="16">16 BARS</option>
+            </select>
+          </label>
+          <label class="transport-field loop-field"><input id="loop-song" type="checkbox" checked> LOOP SONG</label>
+          <label class="transport-field">BASS ROOT
+            <select id="root-note" aria-label="ベースのルート音">
+              <option value="36">C2</option><option value="38">D2</option><option value="40">E2</option>
+              <option value="41">F2</option><option value="43">G2</option><option value="45">A2</option>
+              <option value="47">B2</option><option value="48">C3</option>
+            </select>
+          </label>
+          <label class="transport-field">PROJECT
+            <input class="project-name" id="project-name" type="text" maxlength="40" value="Untitled Loop" aria-label="プロジェクト名">
+          </label>
+          <label class="transport-field master-control">MASTER
+            <span class="bpm-control"><input class="small-range" id="master-volume" type="range" min="0" max="100" value="75" aria-label="マスター音量"><span id="master-value">75%</span></span>
+          </label>
+        </div>
+
+        <div class="transport" aria-label="プロジェクト操作">
+          <button class="control-button" id="save-button" type="button">SAVE LOCAL</button>
+          <button class="control-button" id="load-button" type="button">LOAD LOCAL</button>
+          <button class="control-button" id="export-project-button" type="button">EXPORT JSON</button>
+          <button class="control-button" id="import-project-button" type="button">IMPORT JSON</button>
+          <input class="visually-hidden" id="project-file" type="file" accept="application/json,.json" aria-label="読み込むプロジェクトJSON">
+          <button class="control-button" id="export-wav-button" type="button">EXPORT WAV</button>
+          <label class="transport-field">DELAY
+            <span class="bpm-control"><input class="small-range" id="delay-control" type="range" min="0" max="60" value="18" aria-label="ディレイ量"><span id="delay-value">18%</span></span>
+          </label>
+          <label class="transport-field">REVERB
+            <span class="bpm-control"><input class="small-range" id="reverb-control" type="range" min="0" max="60" value="12" aria-label="リバーブ量"><span id="reverb-value">12%</span></span>
+          </label>
+          <button class="control-button" id="clear-button" type="button">CLEAR</button>
+          <button class="control-button" id="random-button" type="button">RANDOM</button>
+        </div>
+
+        <div class="status-line">
+          <span id="status" role="status" aria-live="polite">準備完了。PLAYを押すと音声エンジンが起動します。</span>
+          <span id="position">STOPPED / BAR 1</span>
+        </div>
+
+        <div class="section-heading">
+          <h2>STEP SEQUENCER / 1 BAR LOOP</h2>
+          <p>マスをクリックして発音ステップを設定</p>
+        </div>
+        <div class="sequencer-wrap">
+          <div class="sequencer" id="sequencer" aria-label="16ステップシーケンサー"></div>
+        </div>
+        <div class="section-heading">
+          <h2>PIANO ROLL / BASS NOTES</h2>
+          <p>音程と発音ステップを編集</p>
+        </div>
+        <div class="piano-roll-wrap">
+          <div class="piano-roll" id="piano-roll" aria-label="ベースのピアノロール"></div>
+        </div>
+        <div class="section-heading">
+          <h2>ARRANGEMENT / 16 BARS</h2>
+          <p>マスをクリックして各小節のパターンを有効化</p>
+        </div>
+        <div class="arrangement-wrap">
+          <div class="arrangement" id="arrangement" aria-label="曲のアレンジメント"></div>
+        </div>
+        <footer class="studio-footer">
+          <span>5 TRACKS / 16 STEPS / 16 BARS / MASTER FX</span>
+          <span>PROJECT DATA STAYS IN THIS BROWSER</span>
+        </footer>
+      </section>
+
+      <section class="help-grid" aria-label="使い方">
+        <article class="help-card"><h2>01 / ARRANGE</h2><p>ステップで1小節のパターンを作り、アレンジ欄で各トラックのクリップを小節ごとに配置します。</p></article>
+        <article class="help-card"><h2>02 / EDIT & MIX</h2><p>ピアノロールでベース音を入力。テンポ、スウィング、音量、ディレイ、リバーブも調整できます。</p></article>
+        <article class="help-card"><h2>03 / EXPORT</h2><p>JSONでプロジェクトを保存・読み込み。WAVは設定した曲尺でオフラインレンダリングします。</p></article>
+      </section>
+    </main>
+
+    <script>
+      const stepCount = 16;
+      const trackDefinitions = [
+        { id: "kick", name: "KICK", type: "DRUM / SUB", color: "#e6535b", volume: 0.9, pattern: [0,4,8,12] },
+        { id: "snare", name: "SNARE", type: "DRUM / NOISE", color: "#e8c66c", volume: 0.7, pattern: [4,12] },
+        { id: "hat", name: "HI-HAT", type: "NOISE / HIGH", color: "#69d6c6", volume: 0.48, pattern: [0,2,4,6,8,10,12,14] },
+        { id: "clap", name: "CLAP", type: "NOISE / SNAP", color: "#b28be8", volume: 0.45, pattern: [12] },
+        { id: "bass", name: "BASS", type: "SYNTH / SAW", color: "#73a9f5", volume: 0.58, pattern: [0,3,6,8,11,14] }
+      ];
+
+      const tracks = trackDefinitions.map(definition => ({
+        ...definition,
+        steps: Array.from({ length: stepCount }, (_, index) => definition.pattern.includes(index)),
+        bars: Array.from({ length: 16 }, (_, index) => index < 8),
+        notes: definition.id === "bass"
+          ? [0,0,7,0,3,0,7,5,0,0,10,0,7,5,3,0]
+          : null,
+        muted: false
+      }));
+
+      const sequencer = document.getElementById("sequencer");
+      const arrangement = document.getElementById("arrangement");
+      const pianoRoll = document.getElementById("piano-roll");
+      const playButton = document.getElementById("play-button");
+      const stopButton = document.getElementById("stop-button");
+      const bpmNumber = document.getElementById("bpm-number");
+      const bpmSlider = document.getElementById("bpm-slider");
+      const swingControl = document.getElementById("swing-control");
+      const songLengthControl = document.getElementById("song-length");
+      const loopSongControl = document.getElementById("loop-song");
+      const rootNote = document.getElementById("root-note");
+      const masterVolume = document.getElementById("master-volume");
+      const delayControl = document.getElementById("delay-control");
+      const reverbControl = document.getElementById("reverb-control");
+      const statusElement = document.getElementById("status");
+      const positionElement = document.getElementById("position");
+      const projectName = document.getElementById("project-name");
+      const projectFile = document.getElementById("project-file");
+      const wavButton = document.getElementById("export-wav-button");
+
+      let bpm = 120;
+      let swing = 0;
+      let masterLevel = 0.75;
+      let delayLevel = 0.18;
+      let reverbLevel = 0.12;
+      let audioContext = null;
+      let masterGain = null;
+      let effectGains = null;
+      let trackGains = new Map();
+      let isPlaying = false;
+      let isStarting = false;
+      let currentStep = 0;
+      let currentBar = 0;
+      let nextStepTime = 0;
+      let songEndTime = null;
+      let schedulerId = 0;
+      let animationId = 0;
+      let playbackStartedAt = 0;
+      const noiseCache = new WeakMap();
+      const impulseCache = new WeakMap();
+
+      function setStatus(message) {
+        statusElement.textContent = message;
+      }
+
+      function renderSequencer() {
+        const ruler = `<div class="step-ruler"><span></span>${Array.from({ length: stepCount }, (_, index) => `<span>${String(index + 1).padStart(2, "0")}</span>`).join("")}</div>`;
+        const rows = tracks.map(track => `
+          <div class="track-row" style="--track-color:${track.color}">
+            <div class="track-meta">
+              <span class="track-name">${track.name}<small>${track.type}</small></span>
+              <button class="mute-button" type="button" data-action="mute" data-track="${track.id}" aria-pressed="${track.muted}" aria-label="${track.name} mute">${track.muted ? "MUTE" : "M"}</button>
+              <input class="track-volume" type="range" min="0" max="100" value="${Math.round(track.volume * 100)}" data-action="volume" data-track="${track.id}" aria-label="${track.name} volume">
+            </div>
+            ${track.steps.map((active, index) => `<button class="step ${active ? "active" : ""}" type="button" data-action="step" data-track="${track.id}" data-step="${index}" aria-label="${track.name}, step ${index + 1}" aria-pressed="${active}"></button>`).join("")}
+          </div>`).join("");
+        sequencer.innerHTML = ruler + rows;
+      }
+
+      function noteName(offset) {
+        const midi = Number(rootNote.value) + offset;
+        const names = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+        return `${names[(midi % 12 + 12) % 12]}${Math.floor(midi / 12) - 1}`;
+      }
+
+      function renderPianoRoll() {
+        const bass = tracks.find(track => track.id === "bass");
+        const ruler = `<div class="piano-ruler"><span></span>${Array.from({ length: stepCount }, (_, index) => `<span>${String(index + 1).padStart(2, "0")}</span>`).join("")}</div>`;
+        const rows = Array.from({ length: 25 }, (_, index) => 12 - index).map(offset => {
+          const black = [1,3,6,8,10].includes((Number(rootNote.value) + offset) % 12);
+          const cells = bass.notes.map((note, step) => {
+            const active = bass.steps[step] && note === offset;
+            return `<button class="piano-cell ${black ? "black-key" : ""} ${active ? "active" : ""}" type="button" data-action="note" data-pitch="${offset}" data-step="${step}" aria-label="${noteName(offset)}, step ${step + 1}" aria-pressed="${active}"></button>`;
+          }).join("");
+          return `<div class="piano-row ${offset === 0 ? "root-key" : ""}"><span class="piano-label">${noteName(offset)}</span>${cells}</div>`;
+        }).join("");
+        pianoRoll.innerHTML = ruler + rows;
+      }
+
+      function renderArrangement() {
+        const ruler = `<div class="bar-ruler"><span></span>${Array.from({ length: 16 }, (_, index) => `<span>${String(index + 1).padStart(2, "0")}</span>`).join("")}</div>`;
+        const rows = tracks.map(track => `
+          <div class="arrangement-row" style="--track-color:${track.color}">
+            <span class="arrangement-name">${track.name}</span>
+            ${track.bars.map((active, index) => `<button class="bar-cell ${active ? "active" : ""}" type="button" data-action="bar" data-track="${track.id}" data-bar="${index}" aria-label="${track.name}, bar ${index + 1}" aria-pressed="${active}"></button>`).join("")}
+          </div>`).join("");
+        arrangement.innerHTML = ruler + rows;
+      }
+
+      function setPlayingStep(index) {
+        sequencer.querySelectorAll(".step.playing").forEach(step => step.classList.remove("playing"));
+        sequencer.querySelectorAll(`.step[data-step="${index}"]`).forEach(step => step.classList.add("playing"));
+        pianoRoll.querySelectorAll(".piano-cell.playing").forEach(step => step.classList.remove("playing"));
+        pianoRoll.querySelectorAll(`.piano-cell[data-step="${index}"]`).forEach(step => step.classList.add("playing"));
+      }
+
+      function setPlayingBar(index) {
+        arrangement.querySelectorAll(".bar-cell.playing-bar").forEach(bar => bar.classList.remove("playing-bar"));
+        arrangement.querySelectorAll(`.bar-cell[data-bar="${index}"]`).forEach(bar => bar.classList.add("playing-bar"));
+      }
+
+      function updateTrackGain(track) {
+        const gain = trackGains.get(track.id);
+        if (gain) gain.gain.setTargetAtTime(track.muted ? 0 : track.volume, audioContext.currentTime, 0.015);
+      }
+
+      function setMasterGain(value) {
+        masterLevel = value;
+        document.getElementById("master-value").textContent = `${Math.round(value * 100)}%`;
+        if (masterGain && audioContext) masterGain.gain.setTargetAtTime(value, audioContext.currentTime, 0.015);
+      }
+
+      function midiToFrequency(note) {
+        return 440 * Math.pow(2, (note - 69) / 12);
+      }
+
+      function getNoiseBuffer(context) {
+        if (noiseCache.has(context)) return noiseCache.get(context);
+        const length = context.sampleRate;
+        const buffer = context.createBuffer(1, length, context.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let index = 0; index < length; index += 1) data[index] = Math.random() * 2 - 1;
+        noiseCache.set(context, buffer);
+        return buffer;
+      }
+
+      function getImpulseBuffer(context) {
+        if (impulseCache.has(context)) return impulseCache.get(context);
+        const length = Math.ceil(context.sampleRate * 2.2);
+        const impulse = context.createBuffer(2, length, context.sampleRate);
+        for (let channel = 0; channel < 2; channel += 1) {
+          const samples = impulse.getChannelData(channel);
+          for (let index = 0; index < length; index += 1) {
+            const decay = Math.pow(1 - index / length, 2.4);
+            samples[index] = (Math.random() * 2 - 1) * decay * 0.3;
+          }
+        }
+        impulseCache.set(context, impulse);
+        return impulse;
+      }
+
+      function connectMasterEffects(context, input) {
+        const dry = context.createGain();
+        dry.gain.value = 1;
+        input.connect(dry);
+        dry.connect(context.destination);
+
+        const delay = context.createDelay(1);
+        const feedback = context.createGain();
+        const delayReturn = context.createGain();
+        delay.delayTime.value = 0.28;
+        feedback.gain.value = 0.26;
+        delayReturn.gain.value = delayLevel;
+        input.connect(delay);
+        delay.connect(feedback);
+        feedback.connect(delay);
+        delay.connect(delayReturn);
+        delayReturn.connect(context.destination);
+
+        const reverb = context.createConvolver();
+        const reverbReturn = context.createGain();
+        reverb.buffer = getImpulseBuffer(context);
+        reverbReturn.gain.value = reverbLevel;
+        input.connect(reverb);
+        reverb.connect(reverbReturn);
+        reverbReturn.connect(context.destination);
+
+        return { delay: delayReturn.gain, reverb: reverbReturn.gain };
+      }
+
+      function setEffectLevel(effect, value) {
+        const level = Number(value) / 100;
+        if (effect === "delay") {
+          delayLevel = level;
+          document.getElementById("delay-value").textContent = `${Math.round(value)}%`;
+        } else {
+          reverbLevel = level;
+          document.getElementById("reverb-value").textContent = `${Math.round(value)}%`;
+        }
+        const gain = effectGains?.[effect];
+        if (gain && audioContext) gain.setTargetAtTime(level, audioContext.currentTime, 0.02);
+      }
+
+      function scheduleNoise(context, destination, time, duration, peak, filterType, frequency) {
+        const source = context.createBufferSource();
+        const filter = context.createBiquadFilter();
+        const envelope = context.createGain();
+        source.buffer = getNoiseBuffer(context);
+        filter.type = filterType;
+        filter.frequency.setValueAtTime(frequency, time);
+        envelope.gain.setValueAtTime(0.0001, time);
+        envelope.gain.linearRampToValueAtTime(peak, time + 0.004);
+        envelope.gain.exponentialRampToValueAtTime(0.0001, time + duration);
+        source.connect(filter);
+        filter.connect(envelope);
+        envelope.connect(destination);
+        source.start(time);
+        source.stop(time + duration + 0.01);
+      }
+
+      function scheduleSound(context, destination, trackId, time, step, bassOffset = 0) {
+        if (trackId === "kick") {
+          const oscillator = context.createOscillator();
+          const envelope = context.createGain();
+          oscillator.type = "sine";
+          oscillator.frequency.setValueAtTime(145, time);
+          oscillator.frequency.exponentialRampToValueAtTime(42, time + 0.14);
+          envelope.gain.setValueAtTime(0.9, time);
+          envelope.gain.exponentialRampToValueAtTime(0.0001, time + 0.24);
+          oscillator.connect(envelope);
+          envelope.connect(destination);
+          oscillator.start(time);
+          oscillator.stop(time + 0.26);
+          return;
+        }
+
+        if (trackId === "snare") {
+          scheduleNoise(context, destination, time, 0.19, 0.52, "highpass", 1500);
+          const oscillator = context.createOscillator();
+          const envelope = context.createGain();
+          oscillator.type = "triangle";
+          oscillator.frequency.setValueAtTime(185, time);
+          envelope.gain.setValueAtTime(0.3, time);
+          envelope.gain.exponentialRampToValueAtTime(0.0001, time + 0.11);
+          oscillator.connect(envelope);
+          envelope.connect(destination);
+          oscillator.start(time);
+          oscillator.stop(time + 0.12);
+          return;
+        }
+
+        if (trackId === "hat") {
+          scheduleNoise(context, destination, time, 0.055, 0.28, "highpass", 7200);
+          return;
+        }
+
+        if (trackId === "clap") {
+          [0, 0.018, 0.038].forEach(offset => scheduleNoise(context, destination, time + offset, 0.085, 0.24, "bandpass", 1900));
+          return;
+        }
+
+        if (trackId === "bass") {
+          const root = Number(rootNote.value);
+          const oscillator = context.createOscillator();
+          const filter = context.createBiquadFilter();
+          const envelope = context.createGain();
+          oscillator.type = "sawtooth";
+          oscillator.frequency.setValueAtTime(midiToFrequency(root + bassOffset), time);
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(900, time);
+          envelope.gain.setValueAtTime(0.0001, time);
+          envelope.gain.linearRampToValueAtTime(0.34, time + 0.008);
+          envelope.gain.exponentialRampToValueAtTime(0.0001, time + 0.19);
+          oscillator.connect(filter);
+          filter.connect(envelope);
+          envelope.connect(destination);
+          oscillator.start(time);
+          oscillator.stop(time + 0.21);
+        }
+      }
+
+      async function ensureAudioContext() {
+        if (audioContext) {
+          if (audioContext.state === "suspended") await audioContext.resume();
+          return;
+        }
+        const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextConstructor) throw new Error("このブラウザーはWeb Audio APIに対応していません。");
+        audioContext = new AudioContextConstructor();
+        masterGain = audioContext.createGain();
+        masterGain.gain.value = masterLevel;
+        effectGains = connectMasterEffects(audioContext, masterGain);
+        tracks.forEach(track => {
+          const gain = audioContext.createGain();
+          gain.gain.value = track.muted ? 0 : track.volume;
+          gain.connect(masterGain);
+          trackGains.set(track.id, gain);
+        });
+        await audioContext.resume();
+      }
+
+      function stepDuration(step) {
+        const straight = 60 / bpm / 4;
+        const amount = swing / 100;
+        return straight * (step % 2 === 0 ? 1 + amount : 1 - amount);
+      }
+
+      function scheduleAhead() {
+        if (!audioContext || !isPlaying) return;
+        if (songEndTime !== null) {
+          if (audioContext.currentTime >= songEndTime) finishPlayback();
+          return;
+        }
+        const horizon = audioContext.currentTime + 0.12;
+        while (nextStepTime < horizon && isPlaying) {
+          const scheduledIndex = currentStep;
+          tracks.forEach(track => {
+            if (track.bars[currentBar] && track.steps[scheduledIndex] && !track.muted) {
+              scheduleSound(audioContext, trackGains.get(track.id), track.id, nextStepTime, scheduledIndex, track.notes?.[scheduledIndex] ?? 0);
+            }
+          });
+          nextStepTime += stepDuration(currentStep);
+          currentStep += 1;
+          if (currentStep >= stepCount) {
+            currentStep = 0;
+            currentBar += 1;
+            const songLength = Number(songLengthControl.value);
+            if (currentBar >= songLength) {
+              if (loopSongControl.checked) currentBar = 0;
+              else songEndTime = nextStepTime;
+            }
+          }
+          if (songEndTime !== null) break;
+        }
+      }
+
+      function animatePlayhead() {
+        if (!isPlaying || !audioContext) return;
+        const elapsed = Math.max(0, audioContext.currentTime - playbackStartedAt);
+        const totalSteps = Math.floor(elapsed / (60 / bpm / 4));
+        const songLength = Number(songLengthControl.value);
+        const estimatedBar = loopSongControl.checked
+          ? Math.floor(totalSteps / stepCount) % songLength
+          : Math.min(Math.floor(totalSteps / stepCount), songLength - 1);
+        const estimatedStep = totalSteps % stepCount;
+        setPlayingStep(estimatedStep);
+        setPlayingBar(estimatedBar);
+        positionElement.textContent = `PLAYING / BAR ${String(estimatedBar + 1).padStart(2, "0")} / STEP ${String(estimatedStep + 1).padStart(2, "0")}`;
+        animationId = window.requestAnimationFrame(animatePlayhead);
+      }
+
+      function finishPlayback() {
+        if (schedulerId) window.clearInterval(schedulerId);
+        if (animationId) window.cancelAnimationFrame(animationId);
+        schedulerId = 0;
+        animationId = 0;
+        isPlaying = false;
+        playButton.disabled = false;
+        stopButton.disabled = true;
+        positionElement.textContent = `COMPLETE / ${songLengthControl.value} BARS`;
+        setStatus("アレンジを最後まで再生しました。");
+      }
+
+      async function startPlayback() {
+        if (isPlaying || isStarting) return;
+        isStarting = true;
+        playButton.disabled = true;
+        try {
+          await ensureAudioContext();
+          isPlaying = true;
+          currentStep = 0;
+          currentBar = 0;
+          songEndTime = null;
+          nextStepTime = audioContext.currentTime + 0.05;
+          playbackStartedAt = nextStepTime;
+          scheduleAhead();
+          schedulerId = window.setInterval(scheduleAhead, 25);
+          stopButton.disabled = false;
+          setStatus("再生中。各トラックのステップを編集できます。");
+          animationId = window.requestAnimationFrame(animatePlayhead);
+        } catch (error) {
+          playButton.disabled = false;
+          setStatus(error instanceof Error ? error.message : "オーディオを開始できませんでした。");
+        } finally {
+          isStarting = false;
+        }
+      }
+
+      function stopPlayback() {
+        if (schedulerId) window.clearInterval(schedulerId);
+        if (animationId) window.cancelAnimationFrame(animationId);
+        schedulerId = 0;
+        animationId = 0;
+        isPlaying = false;
+        currentStep = 0;
+        currentBar = 0;
+        songEndTime = null;
+        sequencer.querySelectorAll(".step.playing").forEach(step => step.classList.remove("playing"));
+        pianoRoll.querySelectorAll(".piano-cell.playing").forEach(step => step.classList.remove("playing"));
+        arrangement.querySelectorAll(".bar-cell.playing-bar").forEach(bar => bar.classList.remove("playing-bar"));
+        playButton.disabled = false;
+        stopButton.disabled = true;
+        positionElement.textContent = "STOPPED / BAR 1";
+        setStatus("停止しました。");
+      }
+
+      function updateBpm(value) {
+        const parsed = Number(value);
+        if (!Number.isFinite(parsed) || parsed < 40 || parsed > 220) {
+          setStatus("テンポは40〜220 BPMで指定してください。");
+          bpmNumber.value = String(bpm);
+          bpmSlider.value = String(bpm);
+          return;
+        }
+        bpm = Math.round(parsed);
+        bpmNumber.value = String(bpm);
+        bpmSlider.value = String(bpm);
+      }
+
+      function projectData() {
+        return {
+          format: "nexus-web-daw",
+          version: 2,
+          name: projectName.value.trim().slice(0, 40) || "Untitled Loop",
+          bpm,
+          swing,
+          root: Number(rootNote.value),
+          master: masterLevel,
+          delay: delayLevel,
+          reverb: reverbLevel,
+          length: Number(songLengthControl.value),
+          loop: loopSongControl.checked,
+          tracks: tracks.map(({ id, steps, bars, notes, muted, volume }) => ({
+            id, steps: [...steps], bars: [...bars], notes: notes ? [...notes] : undefined, muted, volume
+          }))
+        };
+      }
+
+      function loadProject(data) {
+        if (!data || data.format !== "nexus-web-daw" || ![1, 2].includes(data.version) || !Array.isArray(data.tracks)) {
+          throw new Error("このファイルは対応していないDAWプロジェクトです。");
+        }
+        if (!Number.isInteger(data.bpm) || data.bpm < 40 || data.bpm > 220) throw new Error("プロジェクトのテンポが不正です。");
+        if (!Number.isFinite(data.swing) || data.swing < 0 || data.swing > 45) throw new Error("プロジェクトのスウィング値が不正です。");
+        if (!Number.isFinite(data.master) || data.master < 0 || data.master > 1) throw new Error("プロジェクトのマスター音量が不正です。");
+        const allowedRootNotes = [...rootNote.options].map(option => Number(option.value));
+        if (!allowedRootNotes.includes(data.root)) throw new Error("プロジェクトのベース音が不正です。");
+        if (data.tracks.length !== tracks.length) throw new Error("プロジェクトのトラック数が一致しません。");
+        const length = data.version === 1 ? 8 : data.length;
+        const delay = data.version === 1 ? delayLevel : data.delay;
+        const reverb = data.version === 1 ? reverbLevel : data.reverb;
+        const loop = data.version === 1 ? true : data.loop;
+        if (![4, 8, 16].includes(length)) throw new Error("プロジェクトの曲尺が不正です。");
+        if (!Number.isFinite(delay) || delay < 0 || delay > 0.6 || !Number.isFinite(reverb) || reverb < 0 || reverb > 0.6) {
+          throw new Error("プロジェクトのエフェクト量が不正です。");
+        }
+        if (typeof loop !== "boolean") throw new Error("プロジェクトのループ設定が不正です。");
+        const defaultBassNotes = [0,0,7,0,3,0,7,5,0,0,10,0,7,5,3,0];
+
+        const validatedTracks = tracks.map((track, index) => {
+          const saved = data.tracks[index];
+          if (!saved || saved.id !== track.id || !Array.isArray(saved.steps) || saved.steps.length !== stepCount ||
+              !saved.steps.every(step => typeof step === "boolean") || typeof saved.muted !== "boolean" ||
+              !Number.isFinite(saved.volume) || saved.volume < 0 || saved.volume > 1) {
+            throw new Error(`トラック「${track.name}」のデータが不正です。`);
+          }
+          const bars = data.version === 1 ? Array(16).fill(true) : saved.bars;
+          if (!Array.isArray(bars) || bars.length !== 16 || !bars.every(bar => typeof bar === "boolean")) {
+            throw new Error(`トラック「${track.name}」のアレンジデータが不正です。`);
+          }
+          let notes = null;
+          if (track.id === "bass") {
+            notes = data.version === 1
+              ? saved.steps.map((active, step) => active ? defaultBassNotes[step] : null)
+              : saved.notes;
+            if (!Array.isArray(notes) || notes.length !== stepCount ||
+                !notes.every(note => note === null || (Number.isInteger(note) && note >= -12 && note <= 12))) {
+              throw new Error("BASSの音程データが不正です。");
+            }
+            notes = notes.map((note, step) => saved.steps[step] ? note ?? 0 : null);
+          }
+          return { steps: [...saved.steps], bars: [...bars], notes, muted: saved.muted, volume: saved.volume };
+        });
+
+        validatedTracks.forEach((saved, index) => {
+          tracks[index].steps = saved.steps;
+          tracks[index].bars = saved.bars;
+          tracks[index].notes = saved.notes;
+          tracks[index].muted = saved.muted;
+          tracks[index].volume = saved.volume;
+          updateTrackGain(tracks[index]);
+        });
+        bpm = data.bpm;
+        swing = data.swing;
+        rootNote.value = String(data.root);
+        projectName.value = String(data.name || "Untitled Loop").slice(0, 40);
+        bpmNumber.value = bpmSlider.value = String(bpm);
+        swingControl.value = String(swing);
+        document.getElementById("swing-value").textContent = `${swing}%`;
+        songLengthControl.value = String(length);
+        loopSongControl.checked = loop;
+        document.getElementById("master-volume").value = String(Math.round(data.master * 100));
+        setMasterGain(data.master);
+        delayControl.value = String(Math.round(delay * 100));
+        reverbControl.value = String(Math.round(reverb * 100));
+        setEffectLevel("delay", delay * 100);
+        setEffectLevel("reverb", reverb * 100);
+        renderSequencer();
+        renderPianoRoll();
+        renderArrangement();
+      }
+
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function safeFilename(name, extension) {
+        const safe = name.trim().replace(/[\\/:*?"<>|]+/g, "-").slice(0, 40) || "nexus-loop";
+        return `${safe}.${extension}`;
+      }
+
+      function getOfflineContextConstructor() {
+        return window.OfflineAudioContext || window.webkitOfflineAudioContext;
+      }
+
+      function renderWav() {
+        const OfflineContext = getOfflineContextConstructor();
+        if (!OfflineContext) throw new Error("このブラウザーはオフライン音声レンダリングに対応していません。");
+        const sampleRate = 44100;
+        const bars = Number(songLengthControl.value);
+        const seconds = (60 / bpm) * 4 * bars + 3;
+        const context = new OfflineContext(2, Math.ceil(seconds * sampleRate), sampleRate);
+        const master = context.createGain();
+        master.gain.value = masterLevel;
+        connectMasterEffects(context, master);
+        const offlineGains = new Map();
+        tracks.forEach(track => {
+          const gain = context.createGain();
+          gain.gain.value = track.muted ? 0 : track.volume;
+          gain.connect(master);
+          offlineGains.set(track.id, gain);
+        });
+
+        let time = 0;
+        for (let bar = 0; bar < bars; bar += 1) {
+          for (let step = 0; step < stepCount; step += 1) {
+            tracks.forEach(track => {
+              if (track.bars[bar] && track.steps[step] && !track.muted) {
+                scheduleSound(context, offlineGains.get(track.id), track.id, time, step, track.notes?.[step] ?? 0);
+              }
+            });
+            time += stepDuration(step);
+          }
+        }
+        return context.startRendering().then(audioBuffer => audioBufferToWav(audioBuffer));
+      }
+
+      function audioBufferToWav(audioBuffer) {
+        const channels = Math.min(2, audioBuffer.numberOfChannels);
+        const frames = audioBuffer.length;
+        const bytesPerSample = 2;
+        const dataSize = frames * channels * bytesPerSample;
+        const buffer = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buffer);
+        const writeText = (offset, text) => {
+          for (let index = 0; index < text.length; index += 1) view.setUint8(offset + index, text.charCodeAt(index));
+        };
+        writeText(0, "RIFF");
+        view.setUint32(4, 36 + dataSize, true);
+        writeText(8, "WAVE");
+        writeText(12, "fmt ");
+        view.setUint32(16, 16, true);
+        view.setUint16(20, 1, true);
+        view.setUint16(22, channels, true);
+        view.setUint32(24, audioBuffer.sampleRate, true);
+        view.setUint32(28, audioBuffer.sampleRate * channels * bytesPerSample, true);
+        view.setUint16(32, channels * bytesPerSample, true);
+        view.setUint16(34, 16, true);
+        writeText(36, "data");
+        view.setUint32(40, dataSize, true);
+        const channelData = Array.from({ length: channels }, (_, index) => audioBuffer.getChannelData(index));
+        let offset = 44;
+        for (let frame = 0; frame < frames; frame += 1) {
+          for (let channel = 0; channel < channels; channel += 1) {
+            const sample = Math.max(-1, Math.min(1, channelData[channel][frame]));
+            view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
+            offset += bytesPerSample;
+          }
+        }
+        return new Blob([buffer], { type: "audio/wav" });
+      }
+
+      function exportProject() {
+        const data = projectData();
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        downloadBlob(blob, safeFilename(data.name, "json"));
+        setStatus("プロジェクトJSONを書き出しました。");
+      }
+
+      function saveLocal() {
+        try {
+          localStorage.setItem("nexus-web-daw-project", JSON.stringify(projectData()));
+          setStatus("このブラウザーにプロジェクトを保存しました。");
+        } catch (error) {
+          setStatus(`保存できませんでした: ${error instanceof Error ? error.message : "ストレージにアクセスできません。"}`);
+        }
+      }
+
+      function loadLocal() {
+        try {
+          const saved = localStorage.getItem("nexus-web-daw-project");
+          if (!saved) {
+            setStatus("保存されたプロジェクトがありません。");
+            return;
+          }
+          loadProject(JSON.parse(saved));
+          setStatus("プロジェクトを読み込みました。");
+        } catch (error) {
+          setStatus(`読み込みに失敗しました: ${error instanceof Error ? error.message : "保存データを確認してください。"}`);
+        }
+      }
+
+      async function exportWav() {
+        wavButton.disabled = true;
+        setStatus(`${songLengthControl.value}小節分のWAVをレンダリングしています…`);
+        try {
+          const blob = await renderWav();
+          downloadBlob(blob, safeFilename(projectName.value, "wav"));
+          setStatus(`WAVを書き出しました（${songLengthControl.value}小節）。`);
+        } catch (error) {
+          setStatus(`WAVを書き出せませんでした: ${error instanceof Error ? error.message : "レンダリングに失敗しました。"}`);
+        } finally {
+          wavButton.disabled = false;
+        }
+      }
+
+      sequencer.addEventListener("click", event => {
+        const control = event.target.closest("[data-action]");
+        if (!control) return;
+        const track = tracks.find(item => item.id === control.dataset.track);
+        if (!track) return;
+        if (control.dataset.action === "step") {
+          const index = Number(control.dataset.step);
+          if (!Number.isInteger(index) || index < 0 || index >= stepCount) return;
+          track.steps[index] = !track.steps[index];
+          if (track.id === "bass") {
+            if (track.steps[index]) track.notes[index] ??= 0;
+            else track.notes[index] = null;
+            renderPianoRoll();
+          }
+          control.classList.toggle("active", track.steps[index]);
+          control.setAttribute("aria-pressed", String(track.steps[index]));
+        } else if (control.dataset.action === "mute") {
+          track.muted = !track.muted;
+          control.setAttribute("aria-pressed", String(track.muted));
+          control.textContent = track.muted ? "MUTE" : "M";
+          updateTrackGain(track);
+        }
+      });
+
+      sequencer.addEventListener("input", event => {
+        const control = event.target.closest('[data-action="volume"]');
+        if (!control) return;
+        const track = tracks.find(item => item.id === control.dataset.track);
+        if (!track) return;
+        track.volume = Number(control.value) / 100;
+        updateTrackGain(track);
+      });
+
+      arrangement.addEventListener("click", event => {
+        const control = event.target.closest('[data-action="bar"]');
+        if (!control) return;
+        const track = tracks.find(item => item.id === control.dataset.track);
+        const index = Number(control.dataset.bar);
+        if (!track || !Number.isInteger(index) || index < 0 || index >= 16) return;
+        track.bars[index] = !track.bars[index];
+        control.classList.toggle("active", track.bars[index]);
+        control.setAttribute("aria-pressed", String(track.bars[index]));
+      });
+
+      pianoRoll.addEventListener("click", event => {
+        const control = event.target.closest('[data-action="note"]');
+        if (!control) return;
+        const bass = tracks.find(track => track.id === "bass");
+        const step = Number(control.dataset.step);
+        const pitch = Number(control.dataset.pitch);
+        if (!Number.isInteger(step) || step < 0 || step >= stepCount || !Number.isInteger(pitch) || pitch < -12 || pitch > 12) return;
+        if (bass.steps[step] && bass.notes[step] === pitch) {
+          bass.steps[step] = false;
+          bass.notes[step] = null;
+        } else {
+          bass.steps[step] = true;
+          bass.notes[step] = pitch;
+        }
+        renderSequencer();
+        renderPianoRoll();
+      });
+
+      playButton.addEventListener("click", startPlayback);
+      stopButton.addEventListener("click", stopPlayback);
+      bpmNumber.addEventListener("change", () => updateBpm(bpmNumber.value));
+      bpmSlider.addEventListener("input", () => updateBpm(bpmSlider.value));
+      swingControl.addEventListener("input", () => {
+        swing = Number(swingControl.value);
+        document.getElementById("swing-value").textContent = `${swing}%`;
+      });
+      masterVolume.addEventListener("input", () => setMasterGain(Number(masterVolume.value) / 100));
+      delayControl.addEventListener("input", () => setEffectLevel("delay", delayControl.value));
+      reverbControl.addEventListener("input", () => setEffectLevel("reverb", reverbControl.value));
+      rootNote.addEventListener("change", renderPianoRoll);
+      document.getElementById("save-button").addEventListener("click", saveLocal);
+      document.getElementById("load-button").addEventListener("click", loadLocal);
+      document.getElementById("export-project-button").addEventListener("click", exportProject);
+      document.getElementById("import-project-button").addEventListener("click", () => projectFile.click());
+      document.getElementById("export-wav-button").addEventListener("click", exportWav);
+      document.getElementById("clear-button").addEventListener("click", () => {
+        tracks.forEach(track => {
+          track.steps = Array(stepCount).fill(false);
+          if (track.notes) track.notes = Array(stepCount).fill(null);
+        });
+        renderSequencer();
+        renderPianoRoll();
+        setStatus("すべてのトラックをクリアしました。");
+      });
+      document.getElementById("random-button").addEventListener("click", () => {
+        tracks.forEach((track, trackIndex) => {
+          track.steps = Array.from({ length: stepCount }, (_, index) =>
+            Math.random() < (trackIndex === 2 ? 0.58 : trackIndex === 0 ? 0.32 : 0.2)
+          );
+          if (track.id === "bass") {
+            track.notes = track.steps.map(active => active ? Math.floor(Math.random() * 25) - 12 : null);
+          }
+        });
+        renderSequencer();
+        renderPianoRoll();
+        setStatus("ランダムパターンを作成しました。");
+      });
+
+      projectFile.addEventListener("change", async () => {
+        const [file] = projectFile.files;
+        if (!file) return;
+        try {
+          loadProject(JSON.parse(await file.text()));
+          setStatus("プロジェクトJSONを読み込みました。");
+        } catch (error) {
+          setStatus(`インポートに失敗しました: ${error instanceof Error ? error.message : "ファイルを確認してください。"}`);
+        } finally {
+          projectFile.value = "";
+        }
+      });
+
+      renderSequencer();
+      renderPianoRoll();
+      renderArrangement();
+    </script>
+  </body>
+</html>

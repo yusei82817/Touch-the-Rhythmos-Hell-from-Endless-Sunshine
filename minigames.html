@@ -50,6 +50,8 @@
         text-decoration: none;
       }
 
+      .header-links { display: flex; flex-wrap: wrap; gap: 8px; }
+
       .back-link {
         padding: 10px 14px;
         border: 1px solid var(--line);
@@ -356,7 +358,10 @@
   <body>
     <header class="site-header">
       <a class="brand" href="index.html">NEXUS WORLD: ZERO / MINI ARCADE</a>
-      <a class="back-link" href="index.html">← BACK TO SITE</a>
+      <nav class="header-links" aria-label="ページナビゲーション">
+        <a class="back-link" href="daw.html">OPEN WEB DAW</a>
+        <a class="back-link" href="index.html">← BACK TO SITE</a>
+      </nav>
     </header>
 
     <main class="page">
