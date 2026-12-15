@@ -870,14 +870,98 @@
         const scene = new THREE.Scene();
         const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 80);
         camera.position.set(0, 0, 10);
+        const shaderScene = new THREE.Scene();
+        const shaderCamera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
 
         const renderer = new THREE.WebGLRenderer({
           canvas: sceneCanvas,
           alpha: true,
-          antialias: true
+          antialias: false,
+          powerPreference: "low-power"
         });
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.setClearColor(0x000000, 0);
+
+        const shaderMaterial = new THREE.ShaderMaterial({
+          uniforms: {
+            uTime: { value: 0 },
+            uResolution: { value: new THREE.Vector2(1, 1) },
+            uAudio: { value: 0 }
+          },
+          vertexShader: `
+            varying vec2 vUv;
+            void main() {
+              vUv = uv;
+              gl_Position = vec4(position.xy, 0.0, 1.0);
+            }
+          `,
+          fragmentShader: `
+            precision highp float;
+            varying vec2 vUv;
+            uniform float uTime;
+            uniform float uAudio;
+            uniform vec2 uResolution;
+
+            float hash21(vec2 p) {
+              p = fract(p * vec2(123.34, 456.21));
+              p += dot(p, p + 45.32);
+              return fract(p.x * p.y);
+            }
+
+            float noise(vec2 p) {
+              vec2 i = floor(p);
+              vec2 f = fract(p);
+              f = f * f * (3.0 - 2.0 * f);
+              return mix(
+                mix(hash21(i), hash21(i + vec2(1.0, 0.0)), f.x),
+                mix(hash21(i + vec2(0.0, 1.0)), hash21(i + vec2(1.0, 1.0)), f.x),
+                f.y
+              );
+            }
+
+            float fbm(vec2 p) {
+              float value = 0.0;
+              float amplitude = 0.5;
+              for (int octave = 0; octave < 4; octave++) {
+                value += noise(p) * amplitude;
+                p = p * 2.03 + 13.7;
+                amplitude *= 0.5;
+              }
+              return value;
+            }
+
+            void main() {
+              float aspect = uResolution.x / max(uResolution.y, 1.0);
+              vec2 p = (vUv - 0.5) * vec2(aspect, 1.0);
+              vec2 moon = vec2(aspect * 0.17, 0.025);
+              float distanceToMoon = length(p - moon);
+              float radius = 0.225 + uAudio * 0.012;
+              float disc = 1.0 - smoothstep(radius - 0.004, radius + 0.004, distanceToMoon);
+              float corona = exp(-abs(distanceToMoon - radius * 1.08) * 25.0);
+              float cloud = fbm(p * 7.0 + vec2(0.0, -uTime * 0.025));
+              float blood = smoothstep(0.25, 0.78, cloud + (1.0 - distanceToMoon) * 0.3);
+              float scan = sin(vUv.y * uResolution.y * 1.1 + uTime * 3.0) * 0.5 + 0.5;
+              float tear = smoothstep(0.996, 1.0, hash21(vec2(floor(vUv.y * 90.0), floor(uTime * 5.0))));
+              float glitch = step(0.997, hash21(vec2(floor(vUv.y * 160.0), floor(uTime * 9.0))));
+
+              vec3 color = vec3(0.012, 0.008, 0.01);
+              color += vec3(0.12, 0.008, 0.02) * cloud * (1.0 - smoothstep(0.1, 0.9, distanceToMoon));
+              color = mix(color, vec3(0.24, 0.018, 0.027) + blood * vec3(0.12, 0.015, 0.012), disc);
+              color += corona * vec3(0.24, 0.018, 0.025) * (0.55 + uAudio);
+              color += tear * vec3(0.12, 0.008, 0.014);
+              color += glitch * vec3(0.1, 0.025, 0.03) * step(0.55, scan);
+              float vignette = 1.0 - smoothstep(0.18, 0.95, length((vUv - 0.5) * vec2(aspect, 1.0)));
+              color *= vignette;
+              float alpha = clamp(0.3 + disc * 0.32 + corona * 0.25 + cloud * 0.12, 0.0, 0.78);
+              gl_FragColor = vec4(color, alpha);
+            }
+          `,
+          transparent: true,
+          depthTest: false,
+          depthWrite: false
+        });
+        const shaderPlane = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), shaderMaterial);
+        shaderScene.add(shaderPlane);
 
         const orb = new THREE.Mesh(
           new THREE.SphereGeometry(1.6, 40, 32),
@@ -944,6 +1028,7 @@
           renderer.setSize(width, height, false);
           camera.aspect = width / height;
           camera.updateProjectionMatrix();
+          shaderMaterial.uniforms.uResolution.value.set(width, height);
         }
 
         const pointer = { x: 0, y: 0 };
@@ -958,7 +1043,10 @@
         });
         window.addEventListener("resize", resize);
         resize();
-        return { scene, camera, renderer, orb, rings, slabs, particles, pointer };
+        return {
+          scene, camera, renderer, orb, rings, slabs, particles, pointer,
+          shaderScene, shaderCamera, shaderMaterial
+        };
       }
 
       async function startScene() {
@@ -972,6 +1060,8 @@
             return;
           }
           const seconds = time * 0.001;
+          sceneState.shaderMaterial.uniforms.uTime.value = seconds;
+          sceneState.shaderMaterial.uniforms.uAudio.value = audioPulse;
           sceneState.camera.position.x += (sceneState.pointer.x * 0.48 - sceneState.camera.position.x) * 0.025;
           sceneState.camera.position.y += (-sceneState.pointer.y * 0.32 - sceneState.camera.position.y) * 0.025;
           sceneState.camera.lookAt(0, 0, -1);
@@ -984,6 +1074,9 @@
             slab.position.y = slab.userData.baseY + Math.sin(seconds * 0.45 + index) * 0.08;
           });
           sceneState.particles.rotation.y = Math.sin(seconds * 0.12) * 0.035;
+          sceneState.renderer.clear();
+          sceneState.renderer.render(sceneState.shaderScene, sceneState.shaderCamera);
+          sceneState.renderer.clearDepth();
           sceneState.renderer.render(sceneState.scene, sceneState.camera);
           sceneFrame = requestAnimationFrame(animate);
         };
