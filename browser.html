@@ -1,0 +1,613 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090b">
+    <title>NEXUS EXPLORER / SEARCH BROWSER</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #09090b;
+        --panel: #151316;
+        --panel-2: #20191c;
+        --line: rgba(232, 225, 216, .14);
+        --ink: #f0ece5;
+        --muted: #a79e99;
+        --red: #bd3038;
+        --red-bright: #f35b63;
+        --teal: #69d6c6;
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 74% 0, rgba(125, 22, 32, .2), transparent 38rem),
+          linear-gradient(135deg, #09090b, #100e10 56%, #09090b);
+        font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+      }
+
+      button, input, select { font: inherit; }
+      button, a { -webkit-tap-highlight-color: transparent; }
+      a { color: inherit; }
+
+      .site-header {
+        min-height: 70px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 14px max(4vw, 20px);
+        border-bottom: 1px solid var(--line);
+        background: rgba(8, 8, 10, .86);
+      }
+
+      .brand {
+        font: 700 12px "Courier New", monospace;
+        letter-spacing: .18em;
+        text-decoration: none;
+      }
+
+      .header-links { display: flex; flex-wrap: wrap; gap: 8px; }
+      .header-links a {
+        padding: 9px 12px;
+        border: 1px solid var(--line);
+        font: 11px "Courier New", monospace;
+        letter-spacing: .08em;
+        text-decoration: none;
+      }
+
+      .page { width: min(1380px, calc(100% - 40px)); margin: 0 auto; padding: 42px 0 80px; }
+      .eyebrow { margin: 0 0 12px; color: var(--red-bright); font: 700 11px "Courier New", monospace; letter-spacing: .22em; }
+      h1 { margin: 0; font-size: clamp(36px, 6vw, 68px); line-height: .96; letter-spacing: -.055em; }
+      h1 span { display: block; margin-top: 12px; color: #b7aca5; font: 400 .28em "Courier New", monospace; letter-spacing: .16em; }
+      .intro { max-width: 860px; margin: 18px 0 28px; color: var(--muted); line-height: 1.8; }
+
+      .browser-shell {
+        overflow: hidden;
+        border: 1px solid rgba(243, 91, 99, .32);
+        background: linear-gradient(145deg, rgba(29, 23, 26, .97), rgba(14, 13, 15, .99));
+        box-shadow: 0 25px 80px rgba(0,0,0,.35);
+      }
+
+      .search-bar {
+        display: grid;
+        grid-template-columns: minmax(150px, 210px) minmax(0, 1fr) auto;
+        gap: 9px;
+        padding: 14px;
+        border-bottom: 1px solid var(--line);
+        background: rgba(9,8,10,.65);
+      }
+
+      .search-bar input, .search-bar select, .address-form input {
+        min-width: 0;
+        height: 44px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: 0;
+        color: var(--ink);
+        background: #0c0b0d;
+      }
+
+      .search-bar input:focus, .search-bar select:focus, .address-form input:focus {
+        outline: 1px solid var(--teal);
+        border-color: var(--teal);
+      }
+
+      .action-button {
+        min-height: 40px;
+        padding: 0 14px;
+        border: 1px solid rgba(243,91,99,.55);
+        color: var(--ink);
+        background: #35191d;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .action-button:hover { background: #542127; }
+      .action-button.primary { color: #071411; border-color: var(--teal); background: var(--teal); }
+      .action-button.primary:hover { background: #8be6da; }
+      .action-button:disabled { cursor: not-allowed; opacity: .48; }
+
+      .browser-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; }
+      .browser-main { min-width: 0; }
+      .browser-toolbar {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--line);
+        background: #171417;
+      }
+
+      .tool-button {
+        width: 38px;
+        height: 36px;
+        flex: 0 0 auto;
+        border: 1px solid var(--line);
+        color: var(--ink);
+        background: #211c20;
+        cursor: pointer;
+      }
+
+      .tool-button:hover { border-color: var(--red-bright); }
+      .address-form { display: flex; flex: 1; min-width: 0; gap: 7px; }
+      .address-form input { width: 100%; height: 36px; border-radius: 20px; }
+      .address-form button { min-width: 70px; }
+      .external-link {
+        display: inline-flex;
+        min-height: 36px;
+        align-items: center;
+        padding: 0 10px;
+        border: 1px solid rgba(105,214,198,.45);
+        color: var(--teal);
+        font: 10px "Courier New", monospace;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .browser-status {
+        min-height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 8px 13px;
+        border-bottom: 1px solid var(--line);
+        color: #e5b3ad;
+        font: 11px/1.5 "Courier New", monospace;
+      }
+
+      .browser-status span:last-child { color: var(--muted); text-align: right; }
+      .viewport-wrap { position: relative; min-height: 64vh; background: #fff; }
+      .web-view { display: block; width: 100%; height: 64vh; min-height: 460px; border: 0; background: #fff; }
+      .view-placeholder {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 10px;
+        padding: 24px;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 50% 30%, rgba(125,22,32,.16), transparent 28rem),
+          #0e0d0f;
+        text-align: center;
+      }
+
+      .view-placeholder[hidden] { display: none; }
+      .view-placeholder strong { font: 700 15px "Courier New", monospace; letter-spacing: .12em; }
+      .view-placeholder p { max-width: 550px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+      .browser-side {
+        min-width: 0;
+        border-left: 1px solid var(--line);
+        background: rgba(10,9,11,.5);
+      }
+
+      .side-section { padding: 15px; border-bottom: 1px solid var(--line); }
+      .side-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+      .side-heading h2 { margin: 0; font: 700 11px "Courier New", monospace; letter-spacing: .12em; }
+      .text-button { padding: 4px 7px; border: 1px solid var(--line); color: var(--muted); background: transparent; font-size: 10px; cursor: pointer; }
+      .text-button:hover { color: var(--ink); border-color: var(--red-bright); }
+      .saved-list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+      .saved-item { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 5px; align-items: center; }
+      .saved-open {
+        min-width: 0;
+        padding: 8px;
+        overflow: hidden;
+        border: 1px solid rgba(232,225,216,.08);
+        color: var(--ink);
+        background: #171417;
+        text-align: left;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+      .saved-open:hover { border-color: var(--teal); }
+      .saved-remove { width: 29px; height: 29px; border: 1px solid var(--line); color: var(--muted); background: transparent; cursor: pointer; }
+      .saved-empty { color: var(--muted); font-size: 11px; line-height: 1.6; }
+
+      .browser-note {
+        margin: 14px 0 0;
+        padding: 13px 15px;
+        border: 1px solid var(--line);
+        color: var(--muted);
+        background: rgba(21,19,22,.72);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      .browser-note strong { color: var(--teal); }
+      @media (max-width: 850px) {
+        .browser-layout { grid-template-columns: minmax(0,1fr); }
+        .browser-side { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); border-top: 1px solid var(--line); border-left: 0; }
+        .side-section { min-width: 0; }
+        .side-section:first-child { border-right: 1px solid var(--line); }
+      }
+
+      @media (max-width: 620px) {
+        .site-header { align-items: flex-start; flex-direction: column; padding: 14px 16px; }
+        .page { width: calc(100% - 24px); padding-top: 30px; }
+        .search-bar { grid-template-columns: 1fr auto; }
+        .search-bar select { grid-column: 1 / -1; }
+        .browser-toolbar { flex-wrap: wrap; }
+        .address-form { flex-basis: calc(100% - 100px); }
+        .external-link { flex: 1; justify-content: center; }
+        .browser-status { align-items: flex-start; flex-direction: column; gap: 4px; }
+        .browser-status span:last-child { text-align: left; }
+        .viewport-wrap, .web-view { min-height: 52vh; height: 52vh; }
+        .browser-side { grid-template-columns: 1fr; }
+        .side-section:first-child { border-right: 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html">NEXUS EXPLORER / SEARCH BROWSER</a>
+      <nav class="header-links" aria-label="ページナビゲーション">
+        <a href="index.html">← HOME</a>
+        <a href="daw.html">WEB DAW</a>
+        <a href="minigames.html">MINI GAMES</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <p class="eyebrow">NEXUS WORLD // WEB ACCESS</p>
+      <h1>SEARCH BROWSER<span>SEARCH THE WEB / OPEN PAGES / KEEP YOUR SHORTCUTS</span></h1>
+      <p class="intro">検索エンジンを選んで検索するか、URLを入力してページを開けます。表示領域に対応していないサイトは「外部タブで開く」を使ってください。</p>
+
+      <section class="browser-shell" aria-label="検索ブラウザー">
+        <form class="search-bar" id="search-form">
+          <label class="visually-hidden" for="search-engine">検索エンジン</label>
+          <select id="search-engine">
+            <option value="duckduckgo">DuckDuckGo</option>
+            <option value="google">Google</option>
+            <option value="bing">Bing</option>
+            <option value="brave">Brave Search</option>
+          </select>
+          <label class="visually-hidden" for="search-query">検索語</label>
+          <input id="search-query" type="search" autocomplete="off" placeholder="検索語を入力">
+          <button class="action-button primary" type="submit">SEARCH</button>
+        </form>
+
+        <div class="browser-layout">
+          <section class="browser-main" aria-label="ブラウザー表示領域">
+            <div class="browser-toolbar">
+              <button class="tool-button" id="back-button" type="button" aria-label="戻る" disabled>←</button>
+              <button class="tool-button" id="forward-button" type="button" aria-label="進む" disabled>→</button>
+              <button class="tool-button" id="reload-button" type="button" aria-label="再読み込み" disabled>↻</button>
+              <form class="address-form" id="address-form">
+                <label class="visually-hidden" for="address">URLまたは検索語</label>
+                <input id="address" type="text" inputmode="url" autocomplete="url" placeholder="https://example.com または検索語">
+                <button class="action-button" type="submit">GO</button>
+              </form>
+              <a class="external-link" id="external-link" href="https://duckduckgo.com/" target="_blank" rel="noopener noreferrer">↗ OPEN EXTERNAL</a>
+              <button class="tool-button" id="bookmark-button" type="button" aria-label="ブックマークに追加" disabled>☆</button>
+            </div>
+            <div class="browser-status">
+              <span id="browser-status" role="status" aria-live="polite">検索語かURLを入力してください。</span>
+              <span id="current-host">NEXUS EXPLORER</span>
+            </div>
+            <div class="viewport-wrap">
+              <iframe
+                class="web-view"
+                id="web-view"
+                title="ウェブページ表示領域"
+                referrerpolicy="no-referrer"
+                sandbox="allow-forms allow-scripts allow-popups allow-popups-to-escape-sandbox allow-downloads"
+                src="about:blank"></iframe>
+              <div class="view-placeholder" id="view-placeholder">
+                <strong>NEXUS EXPLORER</strong>
+                <p>検索エンジンを選んで検索を開始。閲覧ページはこの領域に読み込みます。外部サイトの埋め込み制限や互換性により、表示できない場合があります。</p>
+              </div>
+            </div>
+          </section>
+
+          <aside class="browser-side">
+            <section class="side-section">
+              <div class="side-heading">
+                <h2>BOOKMARKS</h2>
+                <button class="text-button" id="add-bookmark-button" type="button" disabled>現在のページを保存</button>
+              </div>
+              <ul class="saved-list" id="bookmark-list"></ul>
+            </section>
+            <section class="side-section">
+              <div class="side-heading">
+                <h2>RECENT HISTORY</h2>
+                <button class="text-button" id="clear-history-button" type="button">消去</button>
+              </div>
+              <ul class="saved-list" id="history-list"></ul>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <p class="browser-note"><strong>エンジンについて:</strong> このHTMLにChromiumやGeckoを同梱することはできないため、表示には利用中のブラウザーエンジンを使います。外部サイトがiframe表示を禁止している場合、このページの制限を回避せず、新しいタブで開く形になります。履歴とブックマークはこのブラウザーのローカルストレージに保存されます。</p>
+    </main>
+
+    <script>
+      const engines = {
+        duckduckgo: { name: "DuckDuckGo", url: "https://duckduckgo.com/", key: "q" },
+        google: { name: "Google", url: "https://www.google.com/search", key: "q" },
+        bing: { name: "Bing", url: "https://www.bing.com/search", key: "q" },
+        brave: { name: "Brave Search", url: "https://search.brave.com/search", key: "q" }
+      };
+
+      const searchForm = document.getElementById("search-form");
+      const searchEngine = document.getElementById("search-engine");
+      const searchQuery = document.getElementById("search-query");
+      const addressForm = document.getElementById("address-form");
+      const addressInput = document.getElementById("address");
+      const webView = document.getElementById("web-view");
+      const placeholder = document.getElementById("view-placeholder");
+      const status = document.getElementById("browser-status");
+      const currentHost = document.getElementById("current-host");
+      const externalLink = document.getElementById("external-link");
+      const backButton = document.getElementById("back-button");
+      const forwardButton = document.getElementById("forward-button");
+      const reloadButton = document.getElementById("reload-button");
+      const bookmarkButton = document.getElementById("bookmark-button");
+      const addBookmarkButton = document.getElementById("add-bookmark-button");
+      const bookmarkList = document.getElementById("bookmark-list");
+      const historyList = document.getElementById("history-list");
+      const clearHistoryButton = document.getElementById("clear-history-button");
+
+      const storageKeys = {
+        bookmarks: "nexus-explorer-bookmarks",
+        history: "nexus-explorer-history"
+      };
+      let bookmarks = [];
+      let history = [];
+      let navigationStack = [];
+      let navigationIndex = -1;
+      let currentUrl = "";
+
+      function setStatus(message) {
+        status.textContent = message;
+      }
+
+      function normalizeUrl(value) {
+        let parsed;
+        try {
+          parsed = new URL(value);
+        } catch {
+          throw new Error("URLを確認してください。");
+        }
+        if (!["http:", "https:"].includes(parsed.protocol) || parsed.username || parsed.password) {
+          throw new Error("HTTPまたはHTTPSのURLのみ開けます。");
+        }
+        return parsed.href;
+      }
+
+      function searchUrl(query) {
+        const engine = engines[searchEngine.value];
+        const url = new URL(engine.url);
+        url.searchParams.set(engine.key, query);
+        return url.href;
+      }
+
+      function addressToUrl(value) {
+        const input = value.trim();
+        if (!input) throw new Error("URLまたは検索語を入力してください。");
+        if (/^https?:\\/\\//i.test(input)) return normalizeUrl(input);
+        const looksLikeHost = !/\\s/.test(input) &&
+          (/^(localhost|(?:[\\w-]+\\.)+[a-z]{2,})(?::\\d+)?(?:\\/.*)?$/i.test(input) || /^\\d{1,3}(?:\\.\\d{1,3}){3}(?::\\d+)?(?:\\/.*)?$/.test(input));
+        if (looksLikeHost) return normalizeUrl(`https://${input}`);
+        if (/^[a-z][a-z\\d+.-]*:/i.test(input)) throw new Error("安全のためHTTPまたはHTTPS以外のURLは開けません。");
+        return searchUrl(input);
+      }
+
+      function saveCollection(key, items) {
+        try {
+          localStorage.setItem(key, JSON.stringify(items));
+          return true;
+        } catch (error) {
+          setStatus(`ローカル保存に失敗しました: ${error instanceof Error ? error.message : "ストレージを利用できません。"}`);
+          return false;
+        }
+      }
+
+      function readCollection(key) {
+        try {
+          const value = localStorage.getItem(key);
+          if (!value) return [];
+          const parsed = JSON.parse(value);
+          if (!Array.isArray(parsed)) throw new Error("保存形式が正しくありません。");
+          return parsed.filter(item => {
+            if (!item || typeof item.url !== "string" || typeof item.title !== "string") return false;
+            try {
+              item.url = normalizeUrl(item.url);
+              return true;
+            } catch {
+              return false;
+            }
+          });
+        } catch (error) {
+          setStatus(`保存データを読み込めませんでした: ${error instanceof Error ? error.message : "ストレージを確認してください。"}`);
+          return [];
+        }
+      }
+
+      function updateNavigationControls() {
+        backButton.disabled = navigationIndex <= 0;
+        forwardButton.disabled = navigationIndex < 0 || navigationIndex >= navigationStack.length - 1;
+        reloadButton.disabled = !currentUrl;
+        bookmarkButton.disabled = !currentUrl;
+        addBookmarkButton.disabled = !currentUrl;
+      }
+
+      function renderList(container, items, type) {
+        container.replaceChildren();
+        if (!items.length) {
+          const empty = document.createElement("li");
+          empty.className = "saved-empty";
+          empty.textContent = type === "bookmark" ? "保存したページはありません。" : "閲覧履歴はありません。";
+          container.append(empty);
+          return;
+        }
+
+        items.forEach((item, index) => {
+          const row = document.createElement("li");
+          row.className = "saved-item";
+          const open = document.createElement("button");
+          open.className = "saved-open";
+          open.type = "button";
+          open.dataset.openUrl = item.url;
+          open.textContent = item.title || item.url;
+          open.title = item.url;
+          row.append(open);
+
+          const remove = document.createElement("button");
+          remove.className = "saved-remove";
+          remove.type = "button";
+          remove.dataset.removeType = type;
+          remove.dataset.removeIndex = String(index);
+          remove.setAttribute("aria-label", type === "bookmark" ? "ブックマークを削除" : "履歴を削除");
+          remove.textContent = "×";
+          row.append(remove);
+          container.append(row);
+        });
+      }
+
+      function renderSavedLists() {
+        renderList(bookmarkList, bookmarks, "bookmark");
+        renderList(historyList, history, "history");
+      }
+
+      function rememberVisit(url) {
+        const parsed = new URL(url);
+        history = [{ title: parsed.hostname + parsed.pathname, url, visitedAt: Date.now() }, ...history.filter(item => item.url !== url)].slice(0, 40);
+        saveCollection(storageKeys.history, history);
+        renderSavedLists();
+      }
+
+      function navigate(url, { record = true, addHistory = true } = {}) {
+        let safeUrl;
+        try {
+          safeUrl = normalizeUrl(url);
+        } catch (error) {
+          setStatus(error instanceof Error ? error.message : "URLを開けません。");
+          return false;
+        }
+        if (record) {
+          navigationStack = navigationStack.slice(0, navigationIndex + 1);
+          navigationStack.push(safeUrl);
+          navigationIndex = navigationStack.length - 1;
+        }
+        currentUrl = safeUrl;
+        addressInput.value = safeUrl;
+        externalLink.href = safeUrl;
+        externalLink.hidden = false;
+        currentHost.textContent = new URL(safeUrl).host;
+        placeholder.hidden = true;
+        webView.src = safeUrl;
+        setStatus("ページを読み込み要求しました。表示できない場合は外部タブをお試しください。");
+        if (addHistory) rememberVisit(safeUrl);
+        updateNavigationControls();
+        return true;
+      }
+
+      function search(query) {
+        const text = query.trim();
+        if (!text) {
+          setStatus("検索語を入力してください。");
+          searchQuery.focus();
+          return;
+        }
+        const url = searchUrl(text);
+        navigate(url);
+      }
+
+      searchForm.addEventListener("submit", event => {
+        event.preventDefault();
+        search(searchQuery.value);
+      });
+
+      addressForm.addEventListener("submit", event => {
+        event.preventDefault();
+        try {
+          const url = addressToUrl(addressInput.value);
+          navigate(url);
+        } catch (error) {
+          setStatus(error instanceof Error ? error.message : "入力を確認してください。");
+        }
+      });
+
+      backButton.addEventListener("click", () => {
+        if (navigationIndex <= 0) return;
+        navigationIndex -= 1;
+        navigate(navigationStack[navigationIndex], { record: false });
+      });
+
+      forwardButton.addEventListener("click", () => {
+        if (navigationIndex >= navigationStack.length - 1) return;
+        navigationIndex += 1;
+        navigate(navigationStack[navigationIndex], { record: false });
+      });
+
+      reloadButton.addEventListener("click", () => {
+        if (currentUrl) navigate(currentUrl, { record: false, addHistory: false });
+      });
+
+      function addBookmark() {
+        if (!currentUrl) return;
+        const title = new URL(currentUrl).hostname;
+        if (bookmarks.some(item => item.url === currentUrl)) {
+          setStatus("このページはすでにブックマーク済みです。");
+          return;
+        }
+        bookmarks = [{ title, url: currentUrl }, ...bookmarks].slice(0, 80);
+        if (saveCollection(storageKeys.bookmarks, bookmarks)) {
+          renderSavedLists();
+          setStatus("ブックマークに保存しました。");
+        }
+      }
+
+      bookmarkButton.addEventListener("click", addBookmark);
+      addBookmarkButton.addEventListener("click", addBookmark);
+      clearHistoryButton.addEventListener("click", () => {
+        history = [];
+        if (saveCollection(storageKeys.history, history)) {
+          renderSavedLists();
+          setStatus("閲覧履歴を消去しました。");
+        }
+      });
+
+      document.addEventListener("click", event => {
+        const open = event.target.closest("[data-open-url]");
+        if (open) {
+          navigate(open.dataset.openUrl);
+          return;
+        }
+        const remove = event.target.closest("[data-remove-type]");
+        if (!remove) return;
+        const index = Number(remove.dataset.removeIndex);
+        if (!Number.isInteger(index)) return;
+        const type = remove.dataset.removeType;
+        if (type === "bookmark") {
+          bookmarks.splice(index, 1);
+          if (saveCollection(storageKeys.bookmarks, bookmarks)) renderSavedLists();
+        } else if (type === "history") {
+          history.splice(index, 1);
+          if (saveCollection(storageKeys.history, history)) renderSavedLists();
+        }
+      });
+
+      webView.addEventListener("load", () => {
+        if (currentUrl) setStatus("表示領域に読み込みました。サイト側の埋め込み制限がある場合は外部タブで開いてください。");
+      });
+
+      bookmarks = readCollection(storageKeys.bookmarks);
+      history = readCollection(storageKeys.history);
+      renderSavedLists();
+      updateNavigationControls();
+    </script>
+  </body>
+</html>
