@@ -436,8 +436,18 @@
         place-items: center;
       }
 
+      .scene-3d {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+      }
+
       .sun {
         position: absolute;
+        z-index: 0;
         width: clamp(260px,31vw,520px);
         aspect-ratio: 1;
         border-radius: 50%;
@@ -457,6 +467,15 @@
         filter: grayscale(.55) contrast(1.12) drop-shadow(18px 12px 18px rgba(0,0,0,.72));
         animation: sway 5s ease-in-out infinite;
         transition: filter 4s ease;
+      }
+
+      .scene-status {
+        position: absolute;
+        right: 0;
+        bottom: -24px;
+        color: rgba(242,240,232,.48);
+        font: 9px "Courier New", monospace;
+        letter-spacing: .12em;
       }
 
       body.phase-two {
@@ -720,6 +739,7 @@
         </div>
 
         <div class="stage" aria-hidden="true">
+          <canvas class="scene-3d" id="scene-3d"></canvas>
           <div class="sun"></div>
           <svg class="character" viewBox="0 0 400 650" role="img" aria-label="Faceless nonhuman music mascot">
             <defs>
@@ -757,6 +777,26 @@
         </div>
       </section>
     </main>
+
+    <section class="audio-lab" aria-labelledby="audio-lab-title">
+      <div class="audio-lab-inner">
+        <p class="eyebrow">LOCAL AUDIO / WASM ANALYSIS</p>
+        <h2 id="audio-lab-title">SIGNAL ANALYZER</h2>
+        <p class="audio-lab-intro">
+          音源を選ぶと、波形を表示し、Pyodide（WebAssembly上のPython）でテンポと音量を解析します。
+          音声ファイルはこの端末内で処理され、アップロードされません。
+        </p>
+        <div class="audio-lab-controls">
+          <input id="audio-file" type="file" accept="audio/*" aria-label="解析する音源を選択">
+          <audio id="audio-player" controls hidden></audio>
+          <button id="analyze-audio" type="button" disabled>WASMで解析</button>
+        </div>
+        <canvas class="audio-waveform" id="audio-waveform" width="1200" height="160" aria-label="選択した音源の波形"></canvas>
+        <p class="audio-result" id="audio-result" role="status" aria-live="polite">
+          音源を選択してください（最大30MB）。
+        </p>
+      </div>
+    </section>
 
     <main class="company-page" aria-label="会社サイト">
       <section class="company-hero">
