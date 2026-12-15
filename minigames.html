@@ -611,6 +611,7 @@
             }
             state.position += 1;
             if (state.position === state.sequence.length) {
+              state.phase = "show";
               state.round += 1;
               state.sequence.push(choose(4));
               later(() => { if (selectedId === "sequence") this.showSequence(); }, 500);
@@ -887,6 +888,7 @@
               setStatus("OK");
             } else setStatus("不一致。もう一度入力してください。");
             this.render();
+            playArea.querySelector('input[name="typed"]')?.focus();
           }
         },
 
@@ -1232,9 +1234,16 @@
             state.snake.unshift(head);
             if (eating) {
               state.score += 1;
-              do {
-                state.food = { x: choose(12), y: choose(12) };
-              } while (state.snake.some(point => point.x === state.food.x && point.y === state.food.y));
+              const freeCells = Array.from({ length: 144 }, (_, index) => ({ x: index % 12, y: Math.floor(index / 12) }))
+                .filter(point => !state.snake.some(segment => segment.x === point.x && segment.y === point.y));
+              if (!freeCells.length) {
+                state.running = false;
+                state.done = true;
+                clearGameTimers();
+                setStatus(`盤面を埋めました！スコア: ${state.score}`);
+                return this.render();
+              }
+              state.food = freeCells[choose(freeCells.length)];
             } else state.snake.pop();
             this.render();
           }
