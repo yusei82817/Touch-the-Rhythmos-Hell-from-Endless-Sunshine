@@ -700,8 +700,8 @@
   </head>
   <body class="mode-company">
     <div class="mode-switch" aria-label="サイト切り替え">
-      <button id="company-mode" type="button" class="active">COMPANY</button>
-      <button id="game-mode" type="button">GAME HP</button>
+      <button id="company-mode" type="button" class="active" aria-pressed="true">COMPANY</button>
+      <button id="game-mode" type="button" aria-pressed="false">GAME HP</button>
     </div>
     <main class="screen" id="screen">
       <header class="topbar">
@@ -1187,9 +1187,20 @@ analyze_audio(_audio_samples, _audio_sample_rate)
         document.body.classList.toggle("mode-company", mode === "company");
         companyMode.classList.toggle("active", mode === "company");
         gameMode.classList.toggle("active", mode === "game");
+        companyMode.setAttribute("aria-pressed", String(mode === "company"));
+        gameMode.setAttribute("aria-pressed", String(mode === "game"));
         if (mode === "game") {
           phase = 0;
           document.body.classList.remove("phase-one","phase-two","phase-three");
+          document.getElementById("eyebrow").textContent = "NEW RELEASE";
+          document.getElementById("hell").textContent = "ZERO";
+          document.getElementById("subtitle").textContent = "♪ A NEW MUSICAL WORLD";
+          document.getElementById("status-text").textContent = " GOOD VIBES ONLY";
+          document.getElementById("track-label").textContent = "FEATURED RELEASE / 01";
+          document.getElementById("track-name").textContent = "Endless Sunshine";
+          document.getElementById("track-artist").textContent = "RHYTHMOS ORIGINAL / NEO POP";
+          document.getElementById("track-bpm").textContent = "POP";
+          document.getElementById("track-level").textContent = "DIGITAL";
           phaseTimers.forEach(clearTimeout);
           phaseTimers = [];
           phaseTimers.push(window.setTimeout(() => enterPhase(1),6000));
