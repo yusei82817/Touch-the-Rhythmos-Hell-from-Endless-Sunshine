@@ -1276,6 +1276,12 @@ analyze_audio(_audio_samples, _audio_sample_rate)
         }
       });
 
+      audioPlayer.addEventListener("pause", () => {
+        audioPulse = 0;
+        if (playbackFrame) cancelAnimationFrame(playbackFrame);
+        playbackFrame = 0;
+      });
+
       function setMode(mode) {
         document.body.classList.toggle("mode-company", mode === "company");
         companyMode.classList.toggle("active", mode === "company");
