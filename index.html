@@ -371,6 +371,15 @@
         line-height: 1.8;
       }
 
+      .tools-jump {
+        display: inline-block;
+        margin-bottom: 22px;
+        color: #e4b7b0;
+        font: 700 11px "Courier New",monospace;
+        letter-spacing: .1em;
+        text-decoration: none;
+      }
+
       .audio-lab-controls {
         display: flex;
         flex-wrap: wrap;
@@ -426,6 +435,108 @@
         color: #837b77;
         font-size: 11px;
         line-height: 1.7;
+      }
+
+      .site-tools {
+        display: none;
+        padding: 64px max(5vw,24px) 100px;
+        color: #e8e1d8;
+        background: #141113;
+        border-top: 1px solid rgba(217,44,44,.3);
+      }
+
+      body:not(.mode-company) .site-tools { display: block; }
+
+      .site-tools-inner {
+        width: min(1120px,100%);
+        margin: 0 auto;
+      }
+
+      .site-tools h2 {
+        margin: 0 0 10px;
+        font-size: clamp(26px,3vw,40px);
+      }
+
+      .tools-intro {
+        margin: 0 0 28px;
+        color: #a9a09a;
+        line-height: 1.7;
+      }
+
+      .tool-grid {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 14px;
+      }
+
+      .tool-card {
+        min-width: 0;
+        padding: 22px;
+        border: 1px solid rgba(217,44,44,.25);
+        background: linear-gradient(145deg,rgba(49,33,36,.72),rgba(17,15,17,.92));
+      }
+
+      .tool-card h3 {
+        margin: 0 0 16px;
+        font: 700 13px "Courier New",monospace;
+        letter-spacing: .12em;
+      }
+
+      .tool-card label {
+        display: grid;
+        gap: 7px;
+        color: #c5b9b2;
+        font-size: 12px;
+      }
+
+      .tool-fields {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: end;
+        gap: 9px;
+      }
+
+      .tool-card input,
+      .tool-card select {
+        min-width: 0;
+        height: 40px;
+        padding: 0 10px;
+        border: 1px solid rgba(232,225,216,.25);
+        border-radius: 0;
+        color: #f2f0e8;
+        background: #100e0f;
+        font: 14px "Courier New",monospace;
+      }
+
+      .tool-card input[type="number"] { width: 110px; }
+      .tool-card input[type="range"] { width: min(280px,100%); padding: 0; }
+      .tool-card select { width: 68px; }
+
+      .tool-card button {
+        min-height: 40px;
+        padding: 0 14px;
+        border: 1px solid #aa3035;
+        color: #f6e8e4;
+        background: #54191d;
+        font: 700 11px "Courier New",monospace;
+        letter-spacing: .06em;
+        cursor: pointer;
+      }
+
+      .tool-card button:hover { background: #78252a; }
+
+      .tool-result {
+        min-height: 22px;
+        margin: 14px 0 0;
+        color: #d6a5a0;
+        font: 13px/1.6 "Courier New",monospace;
+      }
+
+      .tool-card-wide { grid-column: 1 / -1; }
+
+      .tool-value {
+        color: #f0c4bd;
+        font: 700 24px "Courier New",monospace;
       }
 
       .stage {
@@ -688,6 +799,8 @@
         .company-signal { width:280px; }
         .company-section { grid-template-columns:1fr; }
         .company-card { border-right:0; border-bottom:1px solid rgba(23,24,27,.13); }
+        .tool-grid { grid-template-columns:1fr; }
+        .tool-card-wide { grid-column:auto; }
       }
 
       @media (prefers-reduced-motion:reduce) {
@@ -710,6 +823,7 @@
           <a href="#title">ABOUT</a>
           <a href="#track-label">RELEASES</a>
           <a href="#subtitle">NEWS</a>
+          <a href="#site-tools">TOOLS</a>
         </nav>
         <span class="status"><i></i><span id="status-text"> GOOD VIBES ONLY</span></span>
       </header>
@@ -786,6 +900,7 @@
           音源を選ぶと、波形を表示し、Pyodide（WebAssembly上のPython）でテンポと音量を解析します。
           音声ファイルはこの端末内で処理され、アップロードされません。
         </p>
+        <a class="tools-jump" href="#site-tools">STUDIO TOOLS ↓</a>
         <div class="audio-lab-controls">
           <input id="audio-file" type="file" accept="audio/*" aria-label="解析する音源を選択">
           <audio id="audio-player" controls hidden></audio>
@@ -795,6 +910,74 @@
         <p class="audio-result" id="audio-result" role="status" aria-live="polite">
           音源を選択してください（最大30MB）。
         </p>
+      </div>
+    </section>
+
+    <section class="site-tools" id="site-tools" aria-labelledby="site-tools-title">
+      <div class="site-tools-inner">
+        <p class="eyebrow">MUSIC DESK / UTILITIES</p>
+        <h2 id="site-tools-title">STUDIO TOOLS</h2>
+        <p class="tools-intro">制作やリスニングに使える小さなツール。すべてこのページ内で動作します。</p>
+
+        <div class="tool-grid">
+          <article class="tool-card">
+            <h3>01 / CALCULATOR</h3>
+            <div class="tool-fields">
+              <label>数値 A<input id="calc-a" type="number" step="any" value="168"></label>
+              <label>演算<select id="calc-op" aria-label="演算子">
+                <option value="+">＋</option>
+                <option value="-">−</option>
+                <option value="*">×</option>
+                <option value="/">÷</option>
+              </select></label>
+              <label>数値 B<input id="calc-b" type="number" step="any" value="4"></label>
+              <button id="calc-run" type="button">計算</button>
+            </div>
+            <p class="tool-result" id="calc-result" role="status" aria-live="polite">結果: 172</p>
+          </article>
+
+          <article class="tool-card">
+            <h3>02 / TAP TEMPO</h3>
+            <div class="tool-fields">
+              <button id="tempo-tap" type="button">タップして計測</button>
+              <button id="tempo-reset" type="button">リセット</button>
+              <span class="tool-value" id="tempo-value">-- BPM</span>
+            </div>
+            <p class="tool-result" id="tempo-result" role="status" aria-live="polite">4回以上タップすると平均テンポを表示します。</p>
+          </article>
+
+          <article class="tool-card">
+            <h3>03 / METRONOME</h3>
+            <div class="tool-fields">
+              <label>テンポ <span id="metro-value">120 BPM</span>
+                <input id="metro-bpm" type="range" min="40" max="240" value="120">
+              </label>
+              <button id="metro-toggle" type="button" aria-pressed="false">開始</button>
+            </div>
+            <p class="tool-result" id="metro-result" role="status" aria-live="polite">音声はボタン操作後に再生されます。</p>
+          </article>
+
+          <article class="tool-card">
+            <h3>04 / COUNTDOWN</h3>
+            <div class="tool-fields">
+              <label>秒数<input id="timer-seconds" type="number" min="1" max="3599" value="60"></label>
+              <span class="tool-value" id="timer-display">01:00</span>
+              <button id="timer-start" type="button">開始</button>
+              <button id="timer-reset" type="button">リセット</button>
+            </div>
+            <p class="tool-result" id="timer-result" role="status" aria-live="polite">カウントダウン待機中</p>
+          </article>
+
+          <article class="tool-card tool-card-wide">
+            <h3>05 / NOTE ↔ FREQUENCY</h3>
+            <div class="tool-fields">
+              <label>MIDIノート番号<input id="note-number" type="number" min="0" max="127" value="69"></label>
+              <span class="tool-value" id="note-frequency">A4 / 440.00 Hz</span>
+              <button id="note-play" type="button">基準音を再生</button>
+            </div>
+            <p class="tool-result" id="note-result" role="status" aria-live="polite">MIDIノート番号から音名と周波数を変換します。</p>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -881,6 +1064,7 @@
         });
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
         renderer.setClearColor(0x000000, 0);
+        renderer.autoClear = false;
 
         const shaderMaterial = new THREE.ShaderMaterial({
           uniforms: {
@@ -1282,6 +1466,237 @@ analyze_audio(_audio_samples, _audio_sample_rate)
         playbackFrame = 0;
       });
 
+      document.getElementById("calc-run").addEventListener("click", () => {
+        const left = document.getElementById("calc-a").valueAsNumber;
+        const right = document.getElementById("calc-b").valueAsNumber;
+        const operator = document.getElementById("calc-op").value;
+        const result = document.getElementById("calc-result");
+        if (!Number.isFinite(left) || !Number.isFinite(right)) {
+          result.textContent = "エラー: 2つの数値を入力してください。";
+          return;
+        }
+        if (operator === "/" && right === 0) {
+          result.textContent = "エラー: 0では割れません。";
+          return;
+        }
+        const value = operator === "+" ? left + right
+          : operator === "-" ? left - right
+            : operator === "*" ? left * right
+              : left / right;
+        if (!Number.isFinite(value)) {
+          result.textContent = "エラー: 計算結果が範囲外です。";
+          return;
+        }
+        result.textContent = `結果: ${Number(value.toPrecision(10))}`;
+      });
+
+      const tempoTaps = [];
+      const tempoValue = document.getElementById("tempo-value");
+      const tempoResult = document.getElementById("tempo-result");
+      document.getElementById("tempo-tap").addEventListener("click", () => {
+        const now = performance.now();
+        if (tempoTaps.length && now - tempoTaps[tempoTaps.length - 1] > 2000) tempoTaps.length = 0;
+        tempoTaps.push(now);
+        if (tempoTaps.length > 9) tempoTaps.shift();
+        if (tempoTaps.length < 4) {
+          tempoValue.textContent = "-- BPM";
+          tempoResult.textContent = `タップ ${tempoTaps.length}/4`;
+          return;
+        }
+        const intervals = tempoTaps.slice(1).map((time, index) => time - tempoTaps[index]);
+        const average = intervals.reduce((sum, interval) => sum + interval, 0) / intervals.length;
+        const bpm = Math.round(60000 / average);
+        tempoValue.textContent = `${bpm} BPM`;
+        tempoResult.textContent = `直近${intervals.length}拍の平均 / ${average.toFixed(0)} ms`;
+      });
+
+      document.getElementById("tempo-reset").addEventListener("click", () => {
+        tempoTaps.length = 0;
+        tempoValue.textContent = "-- BPM";
+        tempoResult.textContent = "4回以上タップすると平均テンポを表示します。";
+      });
+
+      const metronomeInput = document.getElementById("metro-bpm");
+      const metronomeValue = document.getElementById("metro-value");
+      const metronomeButton = document.getElementById("metro-toggle");
+      const metronomeResult = document.getElementById("metro-result");
+      let metronomeContext;
+      let metronomeTimer;
+      let metronomeBeat = 0;
+      let metronomeRunning = false;
+
+      metronomeInput.addEventListener("input", () => {
+        metronomeValue.textContent = `${metronomeInput.value} BPM`;
+        if (metronomeRunning) metronomeResult.textContent = `${metronomeInput.value} BPMで再生中`;
+      });
+
+      function playMetronomeClick() {
+        const oscillator = metronomeContext.createOscillator();
+        const gain = metronomeContext.createGain();
+        const now = metronomeContext.currentTime;
+        oscillator.type = "sine";
+        oscillator.frequency.setValueAtTime(metronomeBeat % 4 === 0 ? 1320 : 880, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.16, now + 0.004);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+        oscillator.connect(gain);
+        gain.connect(metronomeContext.destination);
+        oscillator.start(now);
+        oscillator.stop(now + 0.07);
+        metronomeBeat += 1;
+      }
+
+      function scheduleMetronomeBeat() {
+        if (!metronomeRunning) return;
+        playMetronomeClick();
+        metronomeTimer = window.setTimeout(
+          scheduleMetronomeBeat,
+          60000 / Number(metronomeInput.value)
+        );
+      }
+
+      function stopMetronome() {
+        metronomeRunning = false;
+        window.clearTimeout(metronomeTimer);
+        metronomeButton.textContent = "開始";
+        metronomeButton.setAttribute("aria-pressed", "false");
+      }
+
+      metronomeButton.addEventListener("click", async () => {
+        if (metronomeRunning) {
+          stopMetronome();
+          metronomeResult.textContent = "停止しました。";
+          return;
+        }
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) throw new Error("このブラウザーはWeb Audioに対応していません。");
+          if (!metronomeContext) metronomeContext = new AudioContextClass();
+          await metronomeContext.resume();
+          metronomeBeat = 0;
+          metronomeRunning = true;
+          metronomeButton.textContent = "停止";
+          metronomeButton.setAttribute("aria-pressed", "true");
+          metronomeResult.textContent = `${metronomeInput.value} BPMで再生中`;
+          scheduleMetronomeBeat();
+        } catch (error) {
+          stopMetronome();
+          metronomeResult.textContent = `再生エラー: ${error.message}`;
+        }
+      });
+
+      const timerInput = document.getElementById("timer-seconds");
+      const timerDisplay = document.getElementById("timer-display");
+      const timerResult = document.getElementById("timer-result");
+      const timerStartButton = document.getElementById("timer-start");
+      let timerRemaining = 0;
+      let timerDeadline = 0;
+      let timerInterval;
+
+      function displayTimer(milliseconds) {
+        const totalSeconds = Math.ceil(milliseconds / 1000);
+        const minutes = Math.floor(totalSeconds / 60).toString().padStart(2, "0");
+        const seconds = (totalSeconds % 60).toString().padStart(2, "0");
+        timerDisplay.textContent = `${minutes}:${seconds}`;
+      }
+
+      function pauseTimer() {
+        timerRemaining = Math.max(0, timerDeadline - performance.now());
+        window.clearInterval(timerInterval);
+        timerInterval = undefined;
+        timerStartButton.textContent = "再開";
+        timerResult.textContent = "一時停止中";
+      }
+
+      timerStartButton.addEventListener("click", () => {
+        if (timerInterval) {
+          pauseTimer();
+          return;
+        }
+        if (timerRemaining <= 0) {
+          const seconds = timerInput.valueAsNumber;
+          if (!Number.isInteger(seconds) || seconds < 1 || seconds > 3599) {
+            timerResult.textContent = "エラー: 1〜3599秒で指定してください。";
+            return;
+          }
+          timerRemaining = seconds * 1000;
+        }
+        timerDeadline = performance.now() + timerRemaining;
+        timerStartButton.textContent = "一時停止";
+        timerResult.textContent = "カウントダウン中";
+        timerInterval = window.setInterval(() => {
+          timerRemaining = Math.max(0, timerDeadline - performance.now());
+          displayTimer(timerRemaining);
+          if (timerRemaining === 0) {
+            window.clearInterval(timerInterval);
+            timerInterval = undefined;
+            timerStartButton.textContent = "開始";
+            timerResult.textContent = "時間になりました。";
+          }
+        }, 100);
+      });
+
+      document.getElementById("timer-reset").addEventListener("click", () => {
+        window.clearInterval(timerInterval);
+        timerInterval = undefined;
+        timerRemaining = 0;
+        timerStartButton.textContent = "開始";
+        displayTimer(Math.max(0, timerInput.valueAsNumber || 0) * 1000);
+        timerResult.textContent = "カウントダウン待機中";
+      });
+
+      const noteInput = document.getElementById("note-number");
+      const noteFrequency = document.getElementById("note-frequency");
+      const noteResult = document.getElementById("note-result");
+      const noteNames = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
+      let toneContext;
+      let activeTone;
+
+      function getNoteFrequency() {
+        const midi = noteInput.valueAsNumber;
+        if (!Number.isInteger(midi) || midi < 0 || midi > 127) {
+          noteResult.textContent = "エラー: MIDIノート番号は0〜127で指定してください。";
+          return null;
+        }
+        const frequency = 440 * 2 ** ((midi - 69) / 12);
+        const note = `${noteNames[midi % 12]}${Math.floor(midi / 12) - 1}`;
+        noteFrequency.textContent = `${note} / ${frequency.toFixed(2)} Hz`;
+        noteResult.textContent = "MIDIノート番号から音名と周波数を変換します。";
+        return frequency;
+      }
+
+      noteInput.addEventListener("input", getNoteFrequency);
+      document.getElementById("note-play").addEventListener("click", async () => {
+        const frequency = getNoteFrequency();
+        if (frequency === null) return;
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) throw new Error("このブラウザーはWeb Audioに対応していません。");
+          if (!toneContext) toneContext = new AudioContextClass();
+          await toneContext.resume();
+          if (activeTone) activeTone.stop();
+          const oscillator = toneContext.createOscillator();
+          const gain = toneContext.createGain();
+          const now = toneContext.currentTime;
+          oscillator.type = "sine";
+          oscillator.frequency.setValueAtTime(frequency, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.8);
+          oscillator.connect(gain);
+          gain.connect(toneContext.destination);
+          oscillator.onended = () => {
+            if (activeTone === oscillator) activeTone = undefined;
+          };
+          oscillator.start(now);
+          oscillator.stop(now + 0.82);
+          activeTone = oscillator;
+          noteResult.textContent = `基準音を再生中: ${frequency.toFixed(2)} Hz`;
+        } catch (error) {
+          noteResult.textContent = `再生エラー: ${error.message}`;
+        }
+      });
+
       function setMode(mode) {
         document.body.classList.toggle("mode-company", mode === "company");
         companyMode.classList.toggle("active", mode === "company");
@@ -1313,6 +1728,7 @@ analyze_audio(_audio_samples, _audio_sample_rate)
           phaseTimers.forEach(clearTimeout);
           phaseTimers = [];
           audioPlayer.pause();
+          stopMetronome();
           if (sceneFrame) cancelAnimationFrame(sceneFrame);
           sceneFrame = 0;
         }
